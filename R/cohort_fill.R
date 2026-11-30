@@ -46,7 +46,6 @@
 #'   cohort_set_order() |>
 #'   table()
 #' @export
-#' @template x-arg-call
 
 # When length(labels) == 0 and there are no levels to fill,
 # returns an empty factor.

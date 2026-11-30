@@ -56,7 +56,6 @@
 #' - [period_coarsen()] Period equivalent of `age_coarsen()`
 #' - [cohort_coarsen()] Cohort equivalent of `age_coarsen()`
 #' @export
-#' @template x-arg-call
 
 age_coarsen <- function(labels,
                        breaks,
@@ -120,7 +119,8 @@ age_coarsen <- function(labels,
 #' - [period_coarsen_to()] Period equivalent of `age_coarsen_to()`
 #' - [cohort_coarsen_to()] Cohort equivalent of `age_coarsen_to()`
 #' @export
-#' @template x-arg-call-to
+#' @param to_arg For developers. Name of `to` to use in error and warning
+#' messages. Defaults to the expression supplied for `to`.
 
 age_coarsen_to <- function(labels,
                            to,
@@ -187,7 +187,6 @@ age_coarsen_to <- function(labels,
 #' age_coarsen_five(labels_no_open)
 #' age_coarsen_five(labels_no_open, open_right = TRUE)
 #' @export
-#' @template x-arg-call
 
 age_coarsen_five <- function(labels,
                             open_right = NULL,

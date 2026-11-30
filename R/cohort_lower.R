@@ -166,8 +166,8 @@
 #' ## names of 'labels' are kept
 #' cohorts <- c(parents = "1960-1970", children = "1990-2000")
 #' cohort_lower(cohorts)
+#' @inheritParams age_lower
 #' @export
-#' @template x-arg-call
 
 # When length(labels) == 0, returns numeric(0).
 cohort_lower <- function(labels,

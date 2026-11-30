@@ -54,7 +54,6 @@
 #' df |>
 #'   filter(!period_is_subtotal(period))
 #' @export
-#' @template x-arg-call
 
 # When length(labels) == 0, returns logical(0).
 period_is_subtotal <- function(labels,

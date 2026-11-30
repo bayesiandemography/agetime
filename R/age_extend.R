@@ -34,7 +34,6 @@
 #' age_extend(labels, n = 2, width = 10)
 #' age_extend(labels, n = 2, include_labels = FALSE)
 #' @export
-#' @template x-arg-call
 
 # When length(labels) == 0, throws an error (no interval to extend from).
 age_extend <- function(labels,

@@ -79,7 +79,6 @@
 #' - [age_coarsen()] Age group equivalent of `period_coarsen()`
 #' - [cohort_coarsen()] Cohort equivalent of `period_coarsen()`
 #' @export
-#' @template x-arg-call
 
 period_coarsen <- function(labels,
                           breaks,
@@ -156,8 +155,8 @@ period_coarsen <- function(labels,
 #' - [period_standard()] Clean existing labels
 #' - [age_coarsen_to()] Age equivalent of `period_coarsen_to()`
 #' - [cohort_coarsen_to()] Cohort equivalent of `period_coarsen_to()`
+#' @inheritParams age_coarsen_to
 #' @export
-#' @template x-arg-call-to
 
 period_coarsen_to <- function(labels,
                               to,
@@ -241,7 +240,6 @@ period_coarsen_to <- function(labels,
 #' @inheritSection period_coarsen The `open_left` argument
 #' @inheritSection period_coarsen The `open_right` argument
 #' @export
-#' @template x-arg-call
 
 period_coarsen_five <- function(labels,
                                offset = 0,

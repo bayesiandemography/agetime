@@ -31,7 +31,6 @@
 #' labels <- c("2020-2025", "<1990", "Total", NA, "2025-2050")
 #' cohort_set_order(labels)
 #' @export
-#' @template x-arg-call
 
 # When length(labels) == 0 and there are no levels to order,
 # returns an empty factor.

@@ -28,7 +28,6 @@
 #' labels <- c("2020-2025", "2025-2030", "2030")
 #' period_set_open_right(labels, at = 2030)
 #' @export
-#' @template x-arg-call
 
 period_set_open_left <- function(labels,
                                     at,

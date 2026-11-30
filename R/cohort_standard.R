@@ -27,7 +27,6 @@
 #' labels <- c("2025to2030", "1910--1915", " < 2022 ", "all")
 #' cohort_standard(labels)
 #' @export
-#' @template x-arg-call
 cohort_standard <- function(labels,
                             interpret_single = c("lower", "upper"),
                             interpret_multi = NULL,

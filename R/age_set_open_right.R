@@ -21,7 +21,6 @@
 #' age_set_open_right(labels, at = 50)
 #' age_set_open_right(c("0-4", "60-64"), at = 70)
 #' @export
-#' @template x-arg-call
 
 age_set_open_right <- function(labels,
                                   at,

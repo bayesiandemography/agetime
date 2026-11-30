@@ -66,7 +66,6 @@
 #'             "0-14", "15+", "15-64", "65+", "Missing")
 #' levels(age_set_order_tree(labels))
 #' @export
-#' @template x-arg-call
 age_set_order_tree <- function(labels,
                                interpret_fail = c("error", "warn", "silent"),
                                x_arg = rlang::caller_arg(labels),

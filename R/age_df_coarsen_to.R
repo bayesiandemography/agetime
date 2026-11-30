@@ -58,13 +58,9 @@
 #' @param interpret_fail Action if a label cannot be interpreted:
 #' `"error"` (the default), `"warn"`, or `"silent"`. Uninterpretable
 #' labels cannot be coarsened even when parsing messages are suppressed.
-#' @param data_arg,to_arg Names of `data` and `to` used in error and
+#' @param data_arg,to_arg For developers. Names of `data` and `to` used in error and
 #' warning messages. Default to the expressions supplied for the frames.
-#' @param call Execution environment of the function to name in errors.
-#' Defaults to this function. A calling function can supply
-#' `call = rlang::current_env()`.
-#' Supplying `call` also drops hints that name agetime functions and
-#' arguments, which may not make sense to users of the calling function.
+#' @inheritParams age_lower
 #' @returns A data frame of the same class and size as `data`, with the
 #' selected column recoded. Source groups may now have repeated labels;
 #' aggregate observations separately if required.

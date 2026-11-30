@@ -68,7 +68,12 @@
 #' x <- c("0--4", "0-4", "5+")
 #' age_mapping(x)
 #' @export
-#' @template x-arg-call-mapping
+#' @param x_arg For developers. Name of `labels_x` to use in error and warning
+#' messages. Defaults to the expression supplied for `labels_x`.
+#' A function that calls this function can supply its own name,
+#' such as `"data$age"`.
+#' @param y_arg For developers. Name of `labels_y` to use in error and warning
+#' messages. Defaults to the expression supplied for `labels_y`.
 # When labels_x or labels_y is character(0), or a factor with no levels, returns
 # an empty mapping (zero-row tibble or zero-by-zero matrix, per format).
 age_mapping <- function(labels_x,

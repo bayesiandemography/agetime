@@ -24,7 +24,6 @@
 #' labels <- c("Under 5", "5to9", "10--14", "100plus", "all")
 #' age_standard(labels)
 #' @export
-#' @template x-arg-call
 
 # Character input returns character; factor input returns factor with the same
 # length and ordered attribute. Element values and levels(labels)

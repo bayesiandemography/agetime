@@ -39,20 +39,16 @@ Applied to tibble columns and to matrix dimnames.}
 cannot be interpreted. Choices are \code{"error"} (the default),
 \code{"warn"}, and \code{"silent"}.}
 
-\item{x_arg}{Name of \code{labels_x} to use in error and warning
+\item{x_arg}{For developers. Name of \code{labels_x} to use in error and warning
 messages. Defaults to the expression supplied for \code{labels_x}.
 A function that calls this function can supply its own name,
 such as \code{"data$age"}.}
 
-\item{y_arg}{Name of \code{labels_y} to use in error and warning
+\item{y_arg}{For developers. Name of \code{labels_y} to use in error and warning
 messages. Defaults to the expression supplied for \code{labels_y}.}
 
-\item{call}{Execution environment of the function to name
-in error and warning messages. The default is this function
-itself. A function that calls this function can supply
-\code{call = rlang::current_env()}, so that messages name it
-instead. Supplying \code{call} also drops hints that name agetime functions and
-arguments, which may not make sense to users of the calling function.}
+\item{call}{For developers. Environment of the function to name
+in error and warning messages.}
 }
 \value{
 \link[tibble:tibble]{Tibble} or matrix,

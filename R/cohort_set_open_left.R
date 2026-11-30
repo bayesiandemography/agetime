@@ -30,7 +30,6 @@
 #' labels <- c("2020-2025", "2025-2030", "2030")
 #' cohort_set_open_right(labels, at = 2030)
 #' @export
-#' @template x-arg-call
 
 cohort_set_open_left <- function(labels,
                                     at,

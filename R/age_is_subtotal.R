@@ -55,7 +55,6 @@
 #' df |>
 #'   filter(!age_is_subtotal(age))
 #' @export
-#' @template x-arg-call
 
 # When length(labels) == 0, returns logical(0).
 age_is_subtotal <- function(labels,

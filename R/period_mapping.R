@@ -30,6 +30,7 @@
 #'
 #' @inheritSection period_lower Rules for interpreting inputs
 #'
+#' @inheritParams age_mapping
 #' @inheritParams period_lower
 #' @param labels_x Vector of period labels.
 #' @param labels_y Vector of period labels or `NULL`.
@@ -70,7 +71,6 @@
 #' x <- c("2020--2025", "2020-2025", "2030")
 #' period_mapping(x)
 #' @export
-#' @template x-arg-call-mapping
 # When labels_x or labels_y is character(0), or a factor with no levels, returns
 # an empty mapping (zero-row tibble or zero-by-zero matrix, per format).
 period_mapping <- function(labels_x,

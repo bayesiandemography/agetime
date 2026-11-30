@@ -31,7 +31,6 @@
 #' df |>
 #'   filter(!age_is_total(age))
 #' @export
-#' @template x-arg-call
 
 # When length(labels) == 0, returns logical(0).
 age_is_total <- function(labels,
@@ -70,7 +69,6 @@ age_is_total <- function(labels,
 #' labels <- c("0-4", NA, "not stated", "Total", "missing")
 #' age_is_missing(labels)
 #' @export
-#' @template x-arg-call
 
 # When length(labels) == 0, returns logical(0).
 age_is_missing <- function(labels,
@@ -111,7 +109,6 @@ age_is_missing <- function(labels,
 #' labels <- c("20+", "infant", "100+", "60to79", "80 years or more")
 #' age_is_open_right(labels)
 #' @export
-#' @template x-arg-call
 
 # When length(labels) == 0, returns logical(0).
 age_is_open_right <- function(labels,

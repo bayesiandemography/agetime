@@ -30,6 +30,7 @@
 #'
 #' @inheritSection cohort_lower Rules for interpreting inputs
 #'
+#' @inheritParams age_mapping
 #' @inheritParams cohort_lower
 #' @param labels_x Vector of cohort labels.
 #' @param labels_y Vector of cohort labels or `NULL`.
@@ -70,7 +71,6 @@
 #' x <- c("2020--2025", "2020-2025", "<2030")
 #' cohort_mapping(x)
 #' @export
-#' @template x-arg-call-mapping
 # When labels_x or labels_y is character(0), or a factor with no levels, returns
 # an empty mapping (zero-row tibble or zero-by-zero matrix, per format).
 cohort_mapping <- function(labels_x,

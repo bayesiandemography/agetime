@@ -54,7 +54,6 @@
 #' df |>
 #'   filter(!cohort_is_subtotal(cohort))
 #' @export
-#' @template x-arg-call
 
 # When length(labels) == 0, returns logical(0).
 cohort_is_subtotal <- function(labels,

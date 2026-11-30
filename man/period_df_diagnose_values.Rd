@@ -64,7 +64,8 @@ for example \code{c(country, year, sex)}. Omit to use existing groups;
 explicitly supply \code{NULL} to check
 the whole dataset. The label column cannot be a grouping column.
 Grouping names \code{condition}, \code{passed}, and \code{comment} are reserved for
-diagnostic fields; rename such grouping columns before checking.}
+diagnostic fields; rename such grouping columns before checking.
+A function that calls this one should supply \code{by} explicitly.}
 
 \item{no_overlap}{Check that no periods overlap.
 Different labels that describe the same interval,
@@ -149,16 +150,11 @@ and \code{"below_upper"}. See below for details.}
 cannot be interpreted. Choices are \code{"error"} (the default),
 \code{"warn"}, and \code{"silent"}.}
 
-\item{data_arg}{Name of \code{data} used in messages. Defaults to the supplied
+\item{data_arg}{For developers. Name of \code{data} used in messages. Defaults to the supplied
 expression. Selected-column messages append the column name.}
 
-\item{call}{Execution environment of the function to name in errors.
-Defaults to this function. A wrapper can supply \code{rlang::current_env()}.
-Supplying \code{call} also drops hints that name agetime functions and
-arguments, which may not make sense to users of the calling function.
-A wrapper should also supply \code{by} explicitly (\code{NULL} to check the
-whole data frame), so that grouping in its users' data does not
-change the checks.}
+\item{call}{For developers. Environment of the function to name
+in error and warning messages.}
 }
 \value{
 \itemize{

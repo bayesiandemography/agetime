@@ -36,7 +36,6 @@
 #' cohort_extend(labels, n = 2, width = 10)
 #' cohort_extend(labels, n = 2, include_labels = FALSE)
 #' @export
-#' @template x-arg-call
 
 # When length(labels) == 0, throws an error (no interval to extend from).
 cohort_extend <- function(labels,

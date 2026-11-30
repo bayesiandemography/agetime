@@ -41,14 +41,11 @@ and \code{"below_upper"}. See below for details.}
 \code{"error"} (the default), \code{"warn"}, or \code{"silent"}. Uninterpretable
 labels cannot be coarsened even when parsing messages are suppressed.}
 
-\item{data_arg, to_arg}{Names of \code{data} and \code{to} used in error and
+\item{data_arg, to_arg}{For developers. Names of \code{data} and \code{to} used in error and
 warning messages. Default to the expressions supplied for the frames.}
 
-\item{call}{Execution environment of the function to name in errors.
-Defaults to this function. A calling function can supply
-\code{call = rlang::current_env()}.
-Supplying \code{call} also drops hints that name agetime functions and
-arguments, which may not make sense to users of the calling function.}
+\item{call}{For developers. Environment of the function to name
+in error and warning messages.}
 }
 \value{
 A data frame of the same class and size as \code{data}, with the

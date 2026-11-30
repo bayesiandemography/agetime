@@ -34,7 +34,6 @@
 #' df |>
 #'   filter(!cohort_is_total(cohort))
 #' @export
-#' @template x-arg-call
 
 # When length(labels) == 0, returns logical(0).
 cohort_is_total <- function(labels,
@@ -78,7 +77,6 @@ cohort_is_total <- function(labels,
 #' labels <- c("2020-2025", NA, "not stated", "Total", "missing")
 #' cohort_is_missing(labels)
 #' @export
-#' @template x-arg-call
 
 # When length(labels) == 0, returns logical(0).
 cohort_is_missing <- function(labels,
@@ -137,7 +135,6 @@ cohort_is_missing <- function(labels,
 #' cohort_is_open_left(labels)
 #' cohort_is_open_right(labels)
 #' @export
-#' @template x-arg-call
 
 # When length(labels) == 0, returns logical(0).
 cohort_is_open_left <- function(labels,

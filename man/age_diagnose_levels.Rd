@@ -126,20 +126,13 @@ Default is \code{FALSE} (don't check).}
 cannot be interpreted. Choices are \code{"error"} (the default),
 \code{"warn"}, and \code{"silent"}.}
 
-\item{x_arg}{Name of \code{labels} to use in error and warning
-messages, including messages about labels that cannot be
-interpreted. Defaults to the expression supplied for \code{labels}.
-A function that calls a \code{diagnose} or \code{assert} function can
-supply its own name, such as \code{"data$age"}.}
+\item{x_arg}{For developers. Name of \code{labels} to use in error and warning
+messages. Defaults to the expression supplied for \code{labels}.
+A function that calls this function can supply its own name,
+such as \code{"data$age"}.}
 
-\item{call}{Execution environment of the function
-to be named in error messages from the \code{assert} functions.
-The default is the \code{assert} function itself, so that errors
-name, for instance, \code{age_assert_levels()}. A function that
-calls an \code{assert} function can supply
-\code{call = rlang::current_env()}, so that errors name that
-function instead. Supplying \code{call} also drops hints that name agetime functions and
-arguments, which may not make sense to users of the calling function.}
+\item{call}{For developers. Environment of the function to name
+in error and warning messages.}
 }
 \value{
 \itemize{

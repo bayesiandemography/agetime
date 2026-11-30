@@ -32,7 +32,6 @@
 #' df |>
 #'   filter(!period_is_total(period))
 #' @export
-#' @template x-arg-call
 
 # When length(labels) == 0, returns logical(0).
 period_is_total <- function(labels,
@@ -84,7 +83,6 @@ period_is_total <- function(labels,
 #' labels <- c("2020-2025", NA, "not stated", "Total", "missing")
 #' period_is_missing(labels)
 #' @export
-#' @template x-arg-call
 
 # When length(labels) == 0, returns logical(0).
 period_is_missing <- function(labels,
@@ -143,7 +141,6 @@ period_is_missing <- function(labels,
 #' period_is_open_left(labels)
 #' period_is_open_right(labels)
 #' @export
-#' @template x-arg-call
 
 # When length(labels) == 0, returns logical(0).
 period_is_open_left <- function(labels,

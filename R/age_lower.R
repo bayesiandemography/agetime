@@ -68,7 +68,12 @@
 #' pop <- c(young = "0-14", working = "15-64", old = "65+")
 #' age_lower(pop)
 #' @export
-#' @template x-arg-call
+#' @param x_arg For developers. Name of `labels` to use in error and warning
+#' messages. Defaults to the expression supplied for `labels`.
+#' A function that calls this function can supply its own name,
+#' such as `"data$age"`.
+#' @param call For developers. Environment of the function to name
+#' in error and warning messages.
 
 # When length(labels) == 0, returns numeric(0).
 age_lower <- function(labels,

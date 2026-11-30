@@ -106,19 +106,6 @@
 #' `has_open_left` and `has_open_right`.
 #' See the section on reporting trees.
 #' Default is `FALSE` (don't check).
-#' @param x_arg Name of `labels` to use in error and warning
-#' messages, including messages about labels that cannot be
-#' interpreted. Defaults to the expression supplied for `labels`.
-#' A function that calls a `diagnose` or `assert` function can
-#' supply its own name, such as `"data$age"`.
-#' @param call Execution environment of the function
-#' to be named in error messages from the `assert` functions.
-#' The default is the `assert` function itself, so that errors
-#' name, for instance, `period_assert_levels()`. A function that
-#' calls an `assert` function can supply
-#' `call = rlang::current_env()`, so that errors name that
-#' function instead. Supplying `call` also drops hints that name agetime functions and
-#' arguments, which may not make sense to users of the calling function.
 #'
 #' @return
 #' - `period_diagnose_levels()` returns a list with a logical `ok` flag

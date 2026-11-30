@@ -34,17 +34,13 @@ and \code{"below_upper"}. See below for details.}
 cannot be interpreted. Choices are \code{"error"} (the default),
 \code{"warn"}, and \code{"silent"}.}
 
-\item{x_arg}{Name of \code{labels} to use in error and warning
+\item{x_arg}{For developers. Name of \code{labels} to use in error and warning
 messages. Defaults to the expression supplied for \code{labels}.
 A function that calls this function can supply its own name,
 such as \code{"data$age"}.}
 
-\item{call}{Execution environment of the function to name
-in error and warning messages. The default is this function
-itself. A function that calls this function can supply
-\code{call = rlang::current_env()}, so that messages name it
-instead. Supplying \code{call} also drops hints that name agetime functions and
-arguments, which may not make sense to users of the calling function.}
+\item{call}{For developers. Environment of the function to name
+in error and warning messages.}
 }
 \value{
 Factor with the same length as \code{labels}.

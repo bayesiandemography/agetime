@@ -168,8 +168,8 @@
 #' ## names of 'labels' are kept
 #' periods <- c(base = "2020", forecast = "2025-2030")
 #' period_lower(periods)
+#' @inheritParams age_lower
 #' @export
-#' @template x-arg-call
 
 # When length(labels) == 0, returns numeric(0).
 period_lower <- function(labels,

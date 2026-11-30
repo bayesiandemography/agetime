@@ -53,7 +53,6 @@
 #'             "<1960", "Missing")
 #' cohort_set_order_tree(labels)
 #' @export
-#' @template x-arg-call
 cohort_set_order_tree <- function(labels,
                          interpret_single = c("lower", "upper"),
                          interpret_multi = NULL,

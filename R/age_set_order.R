@@ -37,7 +37,6 @@
 #' labels <- c("0-4", "50+", "Total", NA, "20-24")
 #' age_set_order(labels)
 #' @export
-#' @template x-arg-call
 
 # When length(labels) == 0 and there are no levels to order,
 # returns an empty factor.
