@@ -70,8 +70,6 @@
 #' @export
 #' @param x_arg For developers. Name of `labels` to use in error and warning
 #' messages. Defaults to the expression supplied for `labels`.
-#' A function that calls this function can supply its own name,
-#' such as `"data$age"`.
 #' @param call For developers. Environment of the function to name
 #' in error and warning messages.
 

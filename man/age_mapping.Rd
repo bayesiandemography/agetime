@@ -40,9 +40,7 @@ cannot be interpreted. Choices are \code{"error"} (the default),
 \code{"warn"}, and \code{"silent"}.}
 
 \item{x_arg}{For developers. Name of \code{labels_x} to use in error and warning
-messages. Defaults to the expression supplied for \code{labels_x}.
-A function that calls this function can supply its own name,
-such as \code{"data$age"}.}
+messages. Defaults to the expression supplied for \code{labels_x}.}
 
 \item{y_arg}{For developers. Name of \code{labels_y} to use in error and warning
 messages. Defaults to the expression supplied for \code{labels_y}.}

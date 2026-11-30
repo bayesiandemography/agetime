@@ -34,9 +34,7 @@ cannot be interpreted. Choices are \code{"error"} (the default),
 \code{"warn"}, and \code{"silent"}.}
 
 \item{x_arg}{For developers. Name of \code{labels} to use in error and warning
-messages. Defaults to the expression supplied for \code{labels}.
-A function that calls this function can supply its own name,
-such as \code{"data$age"}.}
+messages. Defaults to the expression supplied for \code{labels}.}
 
 \item{to_arg}{For developers. Name of \code{to} to use in error and warning
 messages. Defaults to the expression supplied for \code{to}.}

@@ -70,8 +70,6 @@
 #' @export
 #' @param x_arg For developers. Name of `labels_x` to use in error and warning
 #' messages. Defaults to the expression supplied for `labels_x`.
-#' A function that calls this function can supply its own name,
-#' such as `"data$age"`.
 #' @param y_arg For developers. Name of `labels_y` to use in error and warning
 #' messages. Defaults to the expression supplied for `labels_y`.
 # When labels_x or labels_y is character(0), or a factor with no levels, returns
