@@ -22,11 +22,14 @@ period_df_coarsen_to(
 
 \item{to}{A data frame supplying target classifications.}
 
-\item{period}{A single period-column name or named source-to-target
-mapping, such as \code{c(period = "years")}.}
+\item{period}{A name (in quotes) or a source-to-target mapping
+identifying the period columns in \code{data} and \code{to}.
+See section \emph{Source-to-target mappings}.}
 
-\item{by}{A character vector of grouping column names or named
-source-to-target mappings. Supply \code{NULL} explicitly for no grouping.}
+\item{by}{A vector of column names (in quotes) or a source-to-target
+mapping identifying groups in \code{data} and \code{to}.
+See section \emph{Source-to-target mappings}.
+To use one classification for all of \code{data}, set \code{by} to \code{NULL}.}
 
 \item{interpret_single}{How to interpret a label for a single year,
 such as \code{"2020"}. Choices are \code{"lower"} (the default) and \code{"upper"}.
@@ -38,72 +41,45 @@ Choices are \code{NULL} (the default), \code{"at_upper"},
 and \code{"below_upper"}. See below for details.}
 
 \item{interpret_fail}{Action if a label cannot be interpreted:
-\code{"error"} (the default), \code{"warn"}, or \code{"silent"}. Uninterpretable
-labels cannot be coarsened even when parsing messages are suppressed.}
+\code{"error"} (the default), \code{"warn"}, or \code{"silent"}.}
 
 \item{data_arg, to_arg}{For developers. Names of \code{data} and \code{to} used in error and
-warning messages. Default to the expressions supplied for the frames.}
+warning messages.}
 
 \item{call}{For developers. Environment of the function to name
 in error and warning messages.}
 }
 \value{
 A data frame of the same class and size as \code{data}, with the
-selected column recoded as a factor. Source groups may now have repeated
-labels; aggregate observations separately if required.
+selected column recoded as a factor.
 }
 \description{
 Recode a period column in \code{data} using classifications in \code{to}.
 The classifications can differ between groups, as specified by \code{by}.
 }
-\section{Column mappings}{
-
-Column arguments are character vectors, not tidyselect expressions.
-An unnamed name selects the same column in both frames. A named
-element maps a source column to a target column: for example,
-\code{age = c(age = "age_group")} and
-\code{by = c(country = "country_code", "year", "sex")}.
-Names on the left refer to \code{data}; values on the right refer to \code{to}.
-The recoded column keeps its source name.
-
-\code{by} must be supplied explicitly. Use \code{by = NULL} (or \code{character(0)})
-for one target classification for the whole dataset. The label column
-cannot also be a grouping column.
+\details{
+If the target column is a factor, levels of the result follow its
+order; otherwise they follow order of first appearance. Target labels
+not used by \code{data} are dropped. Grouping from \code{dplyr::group_by()} is
+kept in the output but is not used to match groups: only \code{by} is.
 }
+\section{Source-to-target mappings}{
 
-\section{Grouping and checks}{
 
-Within each group, every distinct source interval must fit wholly
-inside exactly one target interval. Source and target classifications
-must have no overlapping distinct intervals, and the source intervals
-must completely cover every target interval. Matching gaps between
-target intervals are allowed. Identical classifications are allowed.
-Totals, missing categories, and \code{NA} labels are not supported.
-Errors identify the source group and the problem, including an example
-of missing ages or years when coverage is incomplete.
-
-Repeated observations are kept. Repeated source labels, including
-synonyms for the same interval, describe one category for the coverage
-checks. Repeated identical target labels are also allowed, but different
-target labels for the same interval are ambiguous and cause an error.
-These checks concern classifications, not completeness or uniqueness
-of observations within other dimensions, or the measures to aggregate.
-
-Every source group must have a corresponding group in \code{to}.
-Target-only groups are ignored. Grouping keys are matched by equality,
-with missing keys matching missing keys. Compatible types, such as
-factors and character vectors, can be matched.
-Existing data-frame grouping is preserved, but does not determine the
-matching groups: these are always specified by \code{by}.
-}
-
-\section{Factors and output}{
-
-Only observed label values are used; unused factor levels are ignored.
-The recoded column is a factor using the original target labels.
-If the target column is a factor, its level order is retained among
-the labels used by matched groups. The result is ordered if the source
-column was ordered. All other columns retain their values and types.
+A source-to-target mapping is a character vector
+where names point to columns in \code{data} and
+values point to the associated columns in \code{to}.
+For example,
+\code{c(age_gr = "age_group")} specifies
+that the \code{"age_gr"} column in \code{data} maps to the
+\code{"age_group"} column in \code{to}.
+Giving a value without a name implies that
+\code{data} and \code{to} call the column the same thing.
+For instance, \code{c("region", sex = "gender")}
+specifies that the \code{"region"} column in \code{data}
+maps to the \code{"region"} column of \code{to}, while
+the \code{"sex"} column of \code{data} maps to the
+\code{"gender"} column of \code{to}.
 }
 
 \section{Rules for interpreting inputs}{

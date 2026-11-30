@@ -3,17 +3,16 @@
 #' Recode a cohort column in `data` using classifications in `to`.
 #' The classifications can differ between groups, as specified by `by`.
 #'
-#' @inheritSection age_df_coarsen_to Column mappings
-#' @inheritSection age_df_coarsen_to Grouping and checks
-#' @inheritSection age_df_coarsen_to Factors and output
+#' @inheritSection age_df_coarsen_to Source-to-target mappings
+#' @inherit age_df_coarsen_to details
 #' @inheritSection cohort_lower Rules for interpreting inputs
 #' @inheritParams age_df_coarsen_to
 #' @inheritParams cohort_lower
-#' @param cohort A single cohort-column name or named source-to-target
-#' mapping, such as `c(cohort = "years")`.
+#' @param cohort A name (in quotes) or a source-to-target mapping
+#' identifying the cohort columns in `data` and `to`.
+#' See section *Source-to-target mappings*.
 #' @returns A data frame of the same class and size as `data`, with the
-#' selected column recoded as a factor. Source groups may now have repeated
-#' labels; aggregate observations separately if required.
+#' selected column recoded as a factor.
 #'
 #' @seealso [cohort_coarsen_to()], [age_df_coarsen_to()], [period_df_coarsen_to()]
 #'

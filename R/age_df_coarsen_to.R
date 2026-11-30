@@ -3,65 +3,45 @@
 #' Recode an age column in `data` using classifications in `to`.
 #' The classifications can differ between groups, as specified by `by`.
 #'
-#' @section Column mappings:
-#' Column arguments are character vectors, not tidyselect expressions.
-#' An unnamed name selects the same column in both frames. A named
-#' element maps a source column to a target column: for example,
-#' `age = c(age = "age_group")` and
-#' `by = c(country = "country_code", "year", "sex")`.
-#' Names on the left refer to `data`; values on the right refer to `to`.
-#' The recoded column keeps its source name.
+#' @section Source-to-target mappings:
 #'
-#' `by` must be supplied explicitly. Use `by = NULL` (or `character(0)`)
-#' for one target classification for the whole dataset. The label column
-#' cannot also be a grouping column.
+#' A source-to-target mapping is a character vector
+#' where names point to columns in `data` and
+#' values point to the associated columns in `to`.
+#' For example,
+#' `c(age_gr = "age_group")` specifies
+#' that the `"age_gr"` column in `data` maps to the
+#' `"age_group"` column in `to`.
+#' Giving a value without a name implies that
+#' `data` and `to` call the column the same thing.
+#' For instance, `c("region", sex = "gender")`
+#' specifies that the `"region"` column in `data`
+#' maps to the `"region"` column of `to`, while
+#' the `"sex"` column of `data` maps to the
+#' `"gender"` column of `to`.
 #'
-#' @section Grouping and checks:
-#' Within each group, every distinct source interval must fit wholly
-#' inside exactly one target interval. Source and target classifications
-#' must have no overlapping distinct intervals, and the source intervals
-#' must completely cover every target interval. Matching gaps between
-#' target intervals are allowed. Identical classifications are allowed.
-#' Totals, missing categories, and `NA` labels are not supported.
-#' Errors identify the source group and the problem, including an example
-#' of missing ages or years when coverage is incomplete.
-#'
-#' Repeated observations are kept. Repeated source labels, including
-#' synonyms for the same interval, describe one category for the coverage
-#' checks. Repeated identical target labels are also allowed, but different
-#' target labels for the same interval are ambiguous and cause an error.
-#' These checks concern classifications, not completeness or uniqueness
-#' of observations within other dimensions, or the measures to aggregate.
-#'
-#' Every source group must have a corresponding group in `to`.
-#' Target-only groups are ignored. Grouping keys are matched by equality,
-#' with missing keys matching missing keys. Compatible types, such as
-#' factors and character vectors, can be matched.
-#' Existing data-frame grouping is preserved, but does not determine the
-#' matching groups: these are always specified by `by`.
-#'
-#' @section Factors and output:
-#' Only observed label values are used; unused factor levels are ignored.
-#' The recoded column is a factor using the original target labels.
-#' If the target column is a factor, its level order is retained among
-#' the labels used by matched groups. The result is ordered if the source
-#' column was ordered. All other columns retain their values and types.
+#' @details
+#' If the target column is a factor, levels of the result follow its
+#' order; otherwise they follow order of first appearance. Target labels
+#' not used by `data` are dropped. Grouping from `dplyr::group_by()` is
+#' kept in the output but is not used to match groups: only `by` is.
 #'
 #' @param data A source data frame or tibble.
 #' @param to A data frame supplying target classifications.
-#' @param age A single age-column name, or a named source-to-target
-#' column mapping, such as `c(age = "age_group")`.
-#' @param by A character vector of grouping column names or named
-#' source-to-target mappings. Supply `NULL` explicitly for no grouping.
+#' @param age A name (in quotes) or a source-to-target mapping
+#' identifying the age columns in `data` and `to`.
+#' See section *Source-to-target mappings*.
+#' @param by A vector of column names (in quotes) or a source-to-target
+#' mapping identifying groups in `data` and `to`.
+#' See section *Source-to-target mappings*.
+#' To use one classification for all of `data`, set `by` to `NULL`.
 #' @param interpret_fail Action if a label cannot be interpreted:
-#' `"error"` (the default), `"warn"`, or `"silent"`. Uninterpretable
-#' labels cannot be coarsened even when parsing messages are suppressed.
+#' `"error"` (the default), `"warn"`, or `"silent"`.
 #' @param data_arg,to_arg For developers. Names of `data` and `to` used in error and
-#' warning messages. Default to the expressions supplied for the frames.
+#' warning messages.
 #' @inheritParams age_lower
 #' @returns A data frame of the same class and size as `data`, with the
-#' selected column recoded. Source groups may now have repeated labels;
-#' aggregate observations separately if required.
+#' selected column recoded as a factor.
 #'
 #' @seealso
 #' - [age_coarsen_to()] Recode a vector to a target classification
