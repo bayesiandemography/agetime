@@ -42,10 +42,8 @@ selected column recoded. Source groups may now have repeated labels;
 aggregate observations separately if required.
 }
 \description{
-Recode an age column in \code{data} using the target classification in \code{to},
-matching groups through \code{by}. Return the source data frame with its
-rows, row order, column names, and other columns preserved.
-No observations are aggregated and no target columns are added.
+Recode an age column in \code{data} using classifications in \code{to}.
+The classifications can differ between groups, as specified by \code{by}.
 }
 \section{Column mappings}{
 

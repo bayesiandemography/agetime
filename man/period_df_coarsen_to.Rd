@@ -53,10 +53,8 @@ selected column recoded as a factor. Source groups may now have repeated
 labels; aggregate observations separately if required.
 }
 \description{
-Recode a period column in \code{data} using classifications in \code{to},
-matched within groups specified by \code{by}. All source rows and other
-columns are preserved. Aggregation and joining measures are separate
-operations.
+Recode a period column in \code{data} using classifications in \code{to}.
+The classifications can differ between groups, as specified by \code{by}.
 }
 \section{Column mappings}{
 

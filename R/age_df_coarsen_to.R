@@ -1,9 +1,7 @@
 #' Coarsen an Age Column Using Classifications in Another Data Frame
 #'
-#' Recode an age column in `data` using the target classification in `to`,
-#' matching groups through `by`. Return the source data frame with its
-#' rows, row order, column names, and other columns preserved.
-#' No observations are aggregated and no target columns are added.
+#' Recode an age column in `data` using classifications in `to`.
+#' The classifications can differ between groups, as specified by `by`.
 #'
 #' @section Column mappings:
 #' Column arguments are character vectors, not tidyselect expressions.

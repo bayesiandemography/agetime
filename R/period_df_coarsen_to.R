@@ -1,9 +1,7 @@
 #' Coarsen a Period Column Using Classifications in Another Data Frame
 #'
-#' Recode a period column in `data` using classifications in `to`,
-#' matched within groups specified by `by`. All source rows and other
-#' columns are preserved. Aggregation and joining measures are separate
-#' operations.
+#' Recode a period column in `data` using classifications in `to`.
+#' The classifications can differ between groups, as specified by `by`.
 #'
 #' @inheritSection age_df_coarsen_to Column mappings
 #' @inheritSection age_df_coarsen_to Grouping and checks
