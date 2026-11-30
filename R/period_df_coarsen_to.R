@@ -23,18 +23,30 @@
 #'   count = 1:4
 #' )
 #' target <- data.frame(
-#'   area = c("A", "B"),
-#'   years = "2000-2010"
+#'   area = c("A", "B", "B"),
+#'   years = c("2000-2010", "2000-2005", "2005-2010")
 #' )
-#' period_df_coarsen_to(data, target,
-#'                       period = c(period = "years"),
-#'                       by = c(region = "area"))
+#'
+#' ## classifications differ by region
+#' period_df_coarsen_to(
+#'   data = data,
+#'   to = target,
+#'   period = c(period = "years"),
+#'   by = c(region = "area")
+#' )
 #'
 #' ## inclusive upper endpoints
-#' data <- data.frame(period = c("2000-2004", "2005-2009"), count = 1:2)
-#' period_df_coarsen_to(data, data.frame(period = "2000-2009"),
-#'                       period = "period", by = NULL,
-#'                       interpret_multi = "below_upper")
+#' data <- data.frame(
+#'   period = c("2000-2004", "2005-2009"),
+#'   count = 1:2
+#' )
+#' period_df_coarsen_to(
+#'   data = data,
+#'   to = data.frame(period = "2000-2009"),
+#'   period = "period",
+#'   by = NULL,
+#'   interpret_multi = "below_upper"
+#' )
 #' @export
 period_df_coarsen_to <- function(data,
                                   to,

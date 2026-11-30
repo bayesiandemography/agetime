@@ -81,21 +81,30 @@ target <- data.frame(
   code = c("A", "B", "B"),
   age_group = c("0-9", "0-4", "5-9")
 )
-deaths |>
-  age_df_coarsen_to(
-    to = target,
-    age = c(age = "age_group"),
-    by = c(country = "code")
-  )
+
+## classifications differ by country
+age_df_coarsen_to(
+  data = deaths,
+  to = target,
+  age = c(age = "age_group"),
+  by = c(country = "code")
+)
 
 ## one classification for all observations
-age_df_coarsen_to(deaths, data.frame(age = "0-9"), age = "age", by = NULL)
+age_df_coarsen_to(
+  data = deaths,
+  to = data.frame(age = "0-9"),
+  age = "age",
+  by = NULL
+)
 
 ## incomplete coverage is an error
-\dontrun{
-age_df_coarsen_to(deaths[-2, ], target,
-                  age = c(age = "age_group"), by = c(country = "code"))
-}
+try(age_df_coarsen_to(
+  data = deaths[-2, ],
+  to = target,
+  age = c(age = "age_group"),
+  by = c(country = "code")
+))
 }
 \seealso{
 \itemize{

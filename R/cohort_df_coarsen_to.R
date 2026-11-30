@@ -23,18 +23,30 @@
 #'   count = 1:4
 #' )
 #' target <- data.frame(
-#'   area = c("A", "B"),
-#'   years = "2000-2010"
+#'   area = c("A", "B", "B"),
+#'   years = c("2000-2010", "2000-2005", "2005-2010")
 #' )
-#' cohort_df_coarsen_to(data, target,
-#'                       cohort = c(cohort = "years"),
-#'                       by = c(region = "area"))
+#'
+#' ## classifications differ by region
+#' cohort_df_coarsen_to(
+#'   data = data,
+#'   to = target,
+#'   cohort = c(cohort = "years"),
+#'   by = c(region = "area")
+#' )
 #'
 #' ## inclusive upper endpoints
-#' data <- data.frame(cohort = c("2000-2004", "2005-2009"), count = 1:2)
-#' cohort_df_coarsen_to(data, data.frame(cohort = "2000-2009"),
-#'                       cohort = "cohort", by = NULL,
-#'                       interpret_multi = "below_upper")
+#' data <- data.frame(
+#'   cohort = c("2000-2004", "2005-2009"),
+#'   count = 1:2
+#' )
+#' cohort_df_coarsen_to(
+#'   data = data,
+#'   to = data.frame(cohort = "2000-2009"),
+#'   cohort = "cohort",
+#'   by = NULL,
+#'   interpret_multi = "below_upper"
+#' )
 #' @export
 cohort_df_coarsen_to <- function(data,
                                   to,
