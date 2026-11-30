@@ -1,18 +1,13 @@
 #' Work with Age, Period, and Cohort Labels
 #'
-#' Functions for working with
-#' labels for age groups, periods, and cohorts.
-#' Most functions take label vectors. The `age_df_coarsen_to()`,
-#' `period_df_coarsen_to()`, and `cohort_df_coarsen_to()` functions
-#' recode a column in a data frame using group-specific classifications
-#' from another data frame. The `*_df_assert_values()` and
-#' `*_df_diagnose_values()` functions check observed values within groups;
-#' `*_assert_levels()` and `*_diagnose_levels()` check factor classifications.
+#' Functions for working with labels for age groups, periods,
+#' and cohorts.
 #'
 #' @section Functions:
 #'
 #' **Extract lower limits, upper limits, widths, midpoints, intervals**
-#' |                  |                     |                     |
+#'
+#' |              |                     |                     |
 #' |------------------|---------------------|---------------------|
 #' | [age_lower()]    | [period_lower()]    | [cohort_lower()]    |
 #' | [age_upper()]    | [period_upper()]    | [cohort_upper()]    |
@@ -100,11 +95,10 @@
 #' | [age_diagnose_levels()]  | [period_diagnose_levels()]  | [cohort_diagnose_levels()]  |
 #' | [age_assert_levels()] | [period_assert_levels()] | [cohort_assert_levels()] |
 #'
-
 #' **Check observed values in a data frame**
 #'
-#' | Age | Period | Cohort |
-#' |---|---|---|
+#' |                |                   |                   |
+#' |----------------|-------------------|-------------------|
 #' | [age_df_diagnose_values()]  | [period_df_diagnose_values()]  | [cohort_df_diagnose_values()]  |
 #' | [age_df_assert_values()] | [period_df_assert_values()] | [cohort_df_assert_values()] |
 #'

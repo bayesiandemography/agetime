@@ -6,14 +6,8 @@
 \alias{agetime}
 \title{Work with Age, Period, and Cohort Labels}
 \description{
-Functions for working with
-labels for age groups, periods, and cohorts.
-Most functions take label vectors. The \code{age_df_coarsen_to()},
-\code{period_df_coarsen_to()}, and \code{cohort_df_coarsen_to()} functions
-recode a column in a data frame using group-specific classifications
-from another data frame. The \verb{*_df_assert_values()} and
-\verb{*_df_diagnose_values()} functions check observed values within groups;
-\verb{*_assert_levels()} and \verb{*_diagnose_levels()} check factor classifications.
+Functions for working with labels for age groups, periods,
+and cohorts.
 }
 \section{Functions}{
 
@@ -109,7 +103,7 @@ from another data frame. The \verb{*_df_assert_values()} and
 
 
 \strong{Check observed values in a data frame}\tabular{lll}{
-   Age \tab Period \tab Cohort \cr
+    \tab  \tab  \cr
    \code{\link[=age_df_diagnose_values]{age_df_diagnose_values()}} \tab \code{\link[=period_df_diagnose_values]{period_df_diagnose_values()}} \tab \code{\link[=cohort_df_diagnose_values]{cohort_df_diagnose_values()}} \cr
    \code{\link[=age_df_assert_values]{age_df_assert_values()}} \tab \code{\link[=period_df_assert_values]{period_df_assert_values()}} \tab \code{\link[=cohort_df_assert_values]{cohort_df_assert_values()}} \cr
 }
