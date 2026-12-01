@@ -4,19 +4,22 @@
 \alias{reporting_trees}
 \title{Reporting Trees}
 \description{
-In a reporting tree, records are tabulated at different levels of
-detail. A census table, for instance, might classify most people
-by detailed age group, some only as under or over 15, and some
-not at all (\code{"Missing"}).
+A reporting tree is a way of representing age, period,
+or cohort intervals when the same age, period, or cohort
+can be reported at different levels of detail within
+the same dataset.
 }
 \details{
-The picture shows the reporting tree created by
+In some datasets, the amount of detail on ages, periods,
+or cohorts varies from observation to observation. In
+a census file, for instance, some records might use
+5-year age groups to describe respondents' ages,
+while others use 15-year age groups, and others
+provide no age detail at all.
 
-\if{html}{\out{<div class="sourceCode">}}\preformatted{age_labels_tree(
-  breaks = c(0, 5, 10, 15, 40, 65),
-  nodes = c("0-14", "15+", "15-64")
-)
-}\if{html}{\out{</div>}}
+\pkg{agetime} represents hierarchical reporting
+structures using a 'reporting tree'.
+A small example for age is:
 
 \if{html}{\out{<div class="sourceCode">}}\preformatted{                      Missing
                          |
@@ -33,51 +36,60 @@ The picture shows the reporting tree created by
                         15-39     40-64
 }\if{html}{\out{</div>}}
 
-The root of the tree, \code{"Missing"}, holds records with no
-information. Below it are broad groups, and at the bottom are
-leaves: the most detailed groups, which contain no other group.
+The root, \code{"Missing"}, holds records with no detail. The leaves,
+\code{"0-4"}, \code{"5-9"}, \code{"10-14"}, \code{"15-39"}, \code{"40-64"},
+and \code{"65+"}, are the most detailed intervals.
+}
+\section{Rules for reporting trees}{
 
-In a reporting tree,
 \itemize{
-\item groups nest: any two either do not overlap, or one contains
-the other;
-\item the leaves cover the full span with no gaps, so that every
-broad group divides exactly into narrower ones; and
-\item leaves do not need to be the same distance from the root.
-In the picture, \code{"65+"} is two steps below the root, and
-\code{"15-39"} is three.
+\item Intervals nest. If we take any pair of intervals, one
+member must lie entirely in the other, or the members
+must not overlap at all.
+\item Leaves cover the full span. Each broad interval must
+divide exactly into narrower intervals, with no gaps.
+\item Tree depth can vary. Some leaves can lie further
+away from the root than others.
+}
 }
 
-Periods and cohorts can form reporting trees in the same way.
-A census table of year of arrival, for instance, might have
-detailed periods for recent arrivals, a broad period such as
-\code{"<2010"} for earlier arrivals, and \code{"Missing"} for year not stated.
-}
 \section{Totals}{
 
-A total, such as \code{"Total"} or \code{"All ages"}, is not part of a
-reporting tree. Some tables use \code{"Total"} to mean that age is
-not stated. Recode such labels to \code{"Missing"}, for instance using
-\code{x[age_is_total(x)] <- "Missing"}.
+
+In published tabulations, labels such as \code{"Total"} or \code{"All ages"}
+are sometimes used as synonyms for \code{"Missing"} or \code{"No age detail available"}. Usage is not, however, consistent, and
+\code{"Total"} and \code{"All ages"} are also sometimes used to denote
+the sum of the other categories in the table.
+
+Because of this ambiguity, \pkg{agetime} does not include
+\code{"Total"} labels in reporting trees. If a dataset
+uses \code{"Total"} labels to mean missing, these labels
+can be converted to missing using, for instance,
+
+\code{x[age_is_total(x)] <- "Missing"}
 }
 
-\section{Functions for reporting trees}{
-
-\itemize{
-\item Create labels: \code{\link[=age_labels_tree]{age_labels_tree()}}
-\item Order levels: \code{\link[=age_set_order_tree]{age_set_order_tree()}}
-\item Check factor levels: \code{\link[=age_diagnose_levels]{age_diagnose_levels()}}, \code{\link[=age_assert_levels]{age_assert_levels()}}
-\item Check observed values: \code{\link[=age_df_diagnose_values]{age_df_diagnose_values()}},
-\code{\link[=age_df_assert_values]{age_df_assert_values()}}
-\item Find broad groups: \code{\link[=age_is_subtotal]{age_is_subtotal()}}
+\section{Functions that work with reporting trees}{
+\tabular{lll}{
+    \tab  \tab  \cr
+   \code{\link[=age_labels_tree]{age_labels_tree()}} \tab \code{\link[=period_labels_tree]{period_labels_tree()}} \tab \code{\link[=cohort_labels_tree]{cohort_labels_tree()}} \cr
+   \code{\link[=age_set_order_tree]{age_set_order_tree()}} \tab \code{\link[=period_set_order_tree]{period_set_order_tree()}} \tab \code{\link[=cohort_set_order_tree]{cohort_set_order_tree()}} \cr
+   \code{\link[=age_diagnose_levels]{age_diagnose_levels()}} \tab \code{\link[=period_diagnose_levels]{period_diagnose_levels()}} \tab \code{\link[=cohort_diagnose_levels]{cohort_diagnose_levels()}} \cr
+   \code{\link[=age_assert_levels]{age_assert_levels()}} \tab \code{\link[=period_assert_levels]{period_assert_levels()}} \tab \code{\link[=cohort_assert_levels]{cohort_assert_levels()}} \cr
+   \code{\link[=age_df_diagnose_values]{age_df_diagnose_values()}} \tab \code{\link[=period_df_diagnose_values]{period_df_diagnose_values()}} \tab \code{\link[=cohort_df_diagnose_values]{cohort_df_diagnose_values()}} \cr
+   \code{\link[=age_df_assert_values]{age_df_assert_values()}} \tab \code{\link[=period_df_assert_values]{period_df_assert_values()}} \tab \code{\link[=cohort_df_assert_values]{cohort_df_assert_values()}} \cr
+   \code{\link[=age_is_subtotal]{age_is_subtotal()}} \tab \code{\link[=period_is_subtotal]{period_is_subtotal()}} \tab \code{\link[=cohort_is_subtotal]{cohort_is_subtotal()}} \cr
 }
 
-Each has a period and a cohort equivalent, such as
-\code{\link[=period_labels_tree]{period_labels_tree()}} and \code{\link[=cohort_labels_tree]{cohort_labels_tree()}}.
 
-The checking functions test for a tree when \code{valid_tree} is \code{TRUE}.
-To check a complete age reporting tree, also use \code{has_zero = TRUE},
-\code{has_open_right = TRUE}, and \code{no_total = TRUE}.
+Checking functions such as \code{age_assert_levels()} and
+\code{period_df_diagnose_values()} have a \code{valid_tree} argument.
+With \code{valid_tree = TRUE}, the checking functions test whether
+labels nest and whether leaves cover the span of the labels.
+The \code{valid_tree} check ignores totals and does not require
+any particular span. To rule out totals, use \code{no_total},
+and to check the span, use arguments such as \code{has_zero}
+and \code{has_open_right}.
 }
 
 \examples{
