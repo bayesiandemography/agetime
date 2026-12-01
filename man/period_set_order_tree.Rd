@@ -44,10 +44,7 @@ are ordered as a reporting tree: the most detailed periods
 first, then broader periods, then period not stated.
 }
 \details{
-In a reporting tree, periods nest: any two periods
-either do not overlap, or one contains the other.
-Reporting trees arise, for instance, in
-census tables of year of arrival, where most records have detailed periods (\code{"2015-2020"}), some have only broad periods (\code{"<2010"}), and some have no period at all (\code{"Missing"}).
+See \link{reporting_trees} for an introduction to reporting trees.
 
 Levels are ordered as follows:
 \enumerate{
@@ -63,16 +60,11 @@ is \code{"warn"} or \code{"silent"}.
 
 Different labels that describe the same period are placed
 next to each other, in the order in which they first appear.
-Leaves do not need to lie at the same depth in the tree.
 
 \code{period_set_order_tree()} checks only that the periods nest.
 It does not check, for instance, that the leaves cover the
 full span. Labels for totals, as defined by \code{\link[=period_is_total]{period_is_total()}}, are
 not part of a reporting tree, and cause an error.
-Some tables use \code{"Total"} to mean period not stated. In such
-cases, recode the total to \code{"Missing"} before calling
-\code{period_set_order_tree()}, for instance using
-\code{x[period_is_total(x)] <- "Missing"}.
 
 \code{period_set_order_tree()} has no effect on the
 values of \code{labels}. Only the levels are changed.

@@ -49,8 +49,7 @@ Default is \code{TRUE}.}
 Character vector.
 }
 \description{
-Create labels for a reporting tree, in which records are
-tabulated at different levels of detail: detailed periods,
+Create labels for a \link[=reporting_trees]{reporting tree}: detailed periods,
 broader periods, and, optionally, period not stated.
 }
 \details{
@@ -59,7 +58,6 @@ created from \code{breaks}, \code{open_left}, and \code{open_right}, exactly as 
 \code{\link[=period_labels]{period_labels()}}. Broader periods are supplied through \code{nodes},
 as ordinary period labels. Broader periods can be given
 in any order, and can nest to any depth.
-Leaves do not need to be the same distance from the root.
 
 Labels in \code{nodes} are interpreted using the same rules as
 are used to format the leaves, as set by \code{format_single} and

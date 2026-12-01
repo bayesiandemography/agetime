@@ -148,6 +148,7 @@ df |>
 }
 \seealso{
 \itemize{
+\item \link{reporting_trees} Subtotals as broad groups in a reporting tree
 \item \code{\link[=age_is_subtotal]{age_is_subtotal()}} Age equivalent of \code{cohort_is_subtotal()}
 \item \code{\link[=period_is_subtotal]{period_is_subtotal()}} Period equivalent of \code{cohort_is_subtotal()}
 \item \code{\link[=cohort_is_total]{cohort_is_total()}} Identify grand totals

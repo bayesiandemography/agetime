@@ -27,27 +27,6 @@
 #'
 #' @inheritSection period_lower Rules for interpreting inputs
 #'
-#' @section Reporting trees:
-#'
-#' In a reporting tree, records are tabulated at different levels of
-#' detail. A census table, for instance, might have detailed
-#' periods, some broader periods for records with less detailed
-#' information, and a category for records with no information.
-#' The periods nest: any two either do not overlap, or one
-#' contains the other. The most detailed periods (the leaves of
-#' the tree) cover the full span, so that every broader period is
-#' divided exactly into narrower ones. Leaves do not need to be
-#' the same distance from the root: some broader periods can be
-#' divided further than others.
-#'
-#' Some tables use a label such as `"Total"` to mean that the
-#' period is not stated. Recode such labels to `"Missing"`,
-#' for instance using `x[period_is_total(x)] <- "Missing"`,
-#' so that they are not treated as totals (for instance
-#' by `no_total`).
-#'
-#' To check observed values separately for each group, use [period_df_diagnose_values()].
-#'
 #' @inheritParams period_lower
 #' @param no_overlap Check that no periods overlap.
 #' Different labels that describe the same interval,
@@ -104,7 +83,7 @@
 #' that describe the same interval, are allowed.
 #' Whether the span is open on the left or right is checked by
 #' `has_open_left` and `has_open_right`.
-#' See the section on reporting trees.
+#' See [reporting_trees].
 #' Default is `FALSE` (don't check).
 #'
 #' @return

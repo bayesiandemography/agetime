@@ -31,8 +31,7 @@ Default is \code{TRUE}.}
 Character vector.
 }
 \description{
-Create labels for a reporting tree, in which records are
-tabulated at different levels of detail: detailed age groups,
+Create labels for a \link[=reporting_trees]{reporting tree}: detailed age groups,
 broader age groups, and, optionally, age not stated.
 }
 \details{
@@ -44,7 +43,6 @@ Broader age groups can be given in any order, and can nest
 to any depth: for instance, \code{nodes = c("0-14", "15+", "15-64", "65+")}
 describes a tree where \code{"15+"} is divided into \code{"15-64"} and
 \code{"65+"}, each of which is divided into detailed age groups.
-Leaves do not need to be the same distance from the root.
 
 Each broad age group must start and end at values in \code{breaks}
 (or be open, if \code{open_right} is \code{TRUE}), so that it is a union

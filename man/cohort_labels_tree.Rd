@@ -49,8 +49,7 @@ Default is \code{TRUE}.}
 Character vector.
 }
 \description{
-Create labels for a reporting tree, in which records are
-tabulated at different levels of detail: detailed cohorts,
+Create labels for a \link[=reporting_trees]{reporting tree}: detailed cohorts,
 broader cohorts, and, optionally, cohort not stated.
 }
 \details{
@@ -59,7 +58,6 @@ created from \code{breaks}, \code{open_left}, and \code{open_right}, exactly as 
 \code{\link[=cohort_labels]{cohort_labels()}}. Broader cohorts are supplied through \code{nodes},
 as ordinary cohort labels. Broader cohorts can be given
 in any order, and can nest to any depth.
-Leaves do not need to be the same distance from the root.
 
 Labels in \code{nodes} are interpreted using the same rules as
 are used to format the leaves, as set by \code{format_single} and

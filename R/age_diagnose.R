@@ -35,29 +35,6 @@
 #' multiples of five. This checks the age classification, not the data
 #' needed to calculate a life table. Empty classifications fail.
 #'
-#' @section Reporting trees:
-#'
-#' In a reporting tree, records are tabulated at different levels of
-#' detail. A census table, for instance, might have detailed
-#' age groups, some broader age groups for records with less detailed
-#' information, and a category for records with no information.
-#' The age groups nest: any two either do not overlap, or one
-#' contains the other. The most detailed age groups (the leaves of
-#' the tree) cover the full span, so that every broader age group is
-#' divided exactly into narrower ones. Leaves do not need to be
-#' the same distance from the root: some broader age groups can be
-#' divided further than others.
-#'
-#' Some tables use a label such as `"Total"` to mean that the
-#' age is not stated. Recode such labels to `"Missing"`,
-#' for instance using `x[age_is_total(x)] <- "Missing"`,
-#' so that they are not treated as totals (for instance
-#' by `no_total`).
-#'
-#' To check a complete age reporting tree, use `valid_tree = TRUE`,
-#' `has_zero = TRUE`, `has_open_right = TRUE`, and `no_total = TRUE`. To
-#' check observed values separately for each sex or date, use [age_df_diagnose_values()].
-#'
 #' @section Presence and absence checks:
 #'
 #' Arguments starting with `no_` require absence; arguments starting with
@@ -128,7 +105,7 @@
 #' that describe the same interval, are allowed.
 #' Whether the span starts at zero, or ends with an open age group, is
 #' checked by `has_zero` and `has_open_right`.
-#' See the section on reporting trees.
+#' See [reporting_trees].
 #' Default is `FALSE` (don't check).
 #'
 #' @return

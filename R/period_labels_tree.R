@@ -1,7 +1,6 @@
 #' Create Period Labels for a Reporting Tree
 #'
-#' Create labels for a reporting tree, in which records are
-#' tabulated at different levels of detail: detailed periods,
+#' Create labels for a [reporting tree][reporting_trees]: detailed periods,
 #' broader periods, and, optionally, period not stated.
 #'
 #' The most detailed periods (the leaves of the tree) are
@@ -9,7 +8,6 @@
 #' [period_labels()]. Broader periods are supplied through `nodes`,
 #' as ordinary period labels. Broader periods can be given
 #' in any order, and can nest to any depth.
-#' Leaves do not need to be the same distance from the root.
 #'
 #' Labels in `nodes` are interpreted using the same rules as
 #' are used to format the leaves, as set by `format_single` and

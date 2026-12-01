@@ -135,7 +135,7 @@ Unlike \code{no_overlap}, repeated labels, and different labels
 that describe the same interval, are allowed.
 Whether the span starts at zero, or ends with an open age group, is
 checked by \code{has_zero} and \code{has_open_right}.
-See the section on reporting trees.
+See \link{reporting_trees}.
 Default is \code{FALSE} (don't check).}
 
 \item{interpret_fail}{Action if element of \code{labels}

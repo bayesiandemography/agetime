@@ -1,7 +1,6 @@
 #' Create Age Group Labels for a Reporting Tree
 #'
-#' Create labels for a reporting tree, in which records are
-#' tabulated at different levels of detail: detailed age groups,
+#' Create labels for a [reporting tree][reporting_trees]: detailed age groups,
 #' broader age groups, and, optionally, age not stated.
 #'
 #' The most detailed age groups (the leaves of the tree) are
@@ -12,7 +11,6 @@
 #' to any depth: for instance, `nodes = c("0-14", "15+", "15-64", "65+")`
 #' describes a tree where `"15+"` is divided into `"15-64"` and
 #' `"65+"`, each of which is divided into detailed age groups.
-#' Leaves do not need to be the same distance from the root.
 #'
 #' Each broad age group must start and end at values in `breaks`
 #' (or be open, if `open_right` is `TRUE`), so that it is a union

@@ -20,6 +20,7 @@
 #' If `labels` has names, the result has the same names.
 #'
 #' @seealso
+#' - [reporting_trees] Subtotals as broad groups in a reporting tree
 #' - [age_is_subtotal()] Age equivalent of `period_is_subtotal()`
 #' - [cohort_is_subtotal()] Cohort equivalent of `period_is_subtotal()`
 #' - [period_is_total()] Identify grand totals

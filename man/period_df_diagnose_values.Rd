@@ -134,7 +134,7 @@ Unlike \code{no_overlap}, repeated labels, and different labels
 that describe the same interval, are allowed.
 Whether the span is open on the left or right is checked by
 \code{has_open_left} and \code{has_open_right}.
-See the section on reporting trees.
+See \link{reporting_trees}.
 Default is \code{FALSE} (don't check).}
 
 \item{interpret_single}{How to interpret a label for a single year,

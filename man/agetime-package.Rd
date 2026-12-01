@@ -9,6 +9,9 @@
 Functions for working with labels for age groups, periods,
 and cohorts.
 }
+\details{
+For an introduction to reporting trees, see \link{reporting_trees}.
+}
 \section{Functions}{
 
 

@@ -3,6 +3,8 @@
 #' Functions for working with labels for age groups, periods,
 #' and cohorts.
 #'
+#' For an introduction to reporting trees, see [reporting_trees].
+#'
 #' @section Functions:
 #'
 #' **Extract lower limits, upper limits, widths, midpoints, intervals**
@@ -107,7 +109,6 @@
 #' |                 |                    |                    |
 #' |-----------------|--------------------|--------------------|
 #' | [age_mapping()] | [period_mapping()] | [cohort_mapping()] |
-#'
 #'
 #' @docType package
 #' @name agetime-package

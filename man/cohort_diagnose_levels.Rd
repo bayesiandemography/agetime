@@ -119,7 +119,7 @@ Unlike \code{no_overlap}, repeated labels, and different labels
 that describe the same interval, are allowed.
 Whether the span is open on the left or right is checked by
 \code{has_open_left} and \code{has_open_right}.
-See the section on reporting trees.
+See \link{reporting_trees}.
 Default is \code{FALSE} (don't check).}
 
 \item{interpret_single}{How to interpret a label for a single year,
@@ -174,29 +174,6 @@ is not requested. On empty input, \code{no_} checks pass and \code{has_} checks 
 A subtotal must be fully divided by two or more other intervals in the
 labels being checked. For factor levels, this includes unused levels;
 for observed-value checks, use \code{\link[=cohort_df_diagnose_values]{cohort_df_diagnose_values()}}.
-}
-
-\section{Reporting trees}{
-
-
-In a reporting tree, records are tabulated at different levels of
-detail. A census table, for instance, might have detailed
-cohorts, some broader cohorts for records with less detailed
-information, and a category for records with no information.
-The cohorts nest: any two either do not overlap, or one
-contains the other. The most detailed cohorts (the leaves of
-the tree) cover the full span, so that every broader cohort is
-divided exactly into narrower ones. Leaves do not need to be
-the same distance from the root: some broader cohorts can be
-divided further than others.
-
-Some tables use a label such as \code{"Total"} to mean that the
-cohort is not stated. Recode such labels to \code{"Missing"},
-for instance using \code{x[cohort_is_total(x)] <- "Missing"},
-so that they are not treated as totals (for instance
-by \code{no_total}).
-
-To check observed values separately for each group, use \code{\link[=cohort_df_diagnose_values]{cohort_df_diagnose_values()}}.
 }
 
 \section{Rules for interpreting inputs}{

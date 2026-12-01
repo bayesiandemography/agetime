@@ -119,7 +119,7 @@ Unlike \code{no_overlap}, repeated labels, and different labels
 that describe the same interval, are allowed.
 Whether the span starts at zero, or ends with an open age group, is
 checked by \code{has_zero} and \code{has_open_right}.
-See the section on reporting trees.
+See \link{reporting_trees}.
 Default is \code{FALSE} (don't check).}
 
 \item{interpret_fail}{Action if element of \code{labels}
@@ -178,31 +178,6 @@ through an open final age group, with no gaps or overlaps. After \code{"1-4"},
 closed groups may span multiples of five years, with boundaries at
 multiples of five. This checks the age classification, not the data
 needed to calculate a life table. Empty classifications fail.
-}
-
-\section{Reporting trees}{
-
-
-In a reporting tree, records are tabulated at different levels of
-detail. A census table, for instance, might have detailed
-age groups, some broader age groups for records with less detailed
-information, and a category for records with no information.
-The age groups nest: any two either do not overlap, or one
-contains the other. The most detailed age groups (the leaves of
-the tree) cover the full span, so that every broader age group is
-divided exactly into narrower ones. Leaves do not need to be
-the same distance from the root: some broader age groups can be
-divided further than others.
-
-Some tables use a label such as \code{"Total"} to mean that the
-age is not stated. Recode such labels to \code{"Missing"},
-for instance using \code{x[age_is_total(x)] <- "Missing"},
-so that they are not treated as totals (for instance
-by \code{no_total}).
-
-To check a complete age reporting tree, use \code{valid_tree = TRUE},
-\code{has_zero = TRUE}, \code{has_open_right = TRUE}, and \code{no_total = TRUE}. To
-check observed values separately for each sex or date, use \code{\link[=age_df_diagnose_values]{age_df_diagnose_values()}}.
 }
 
 \section{Presence and absence checks}{
