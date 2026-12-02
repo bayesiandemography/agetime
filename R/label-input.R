@@ -47,24 +47,6 @@ is_life_complete <- function(intervals) {
 }
 
 
-#' Label for a Row of the Interval Matrix
-#'
-#' The interval matrix is indexed by unique normalized labels,
-#' which is shorter than the unique labels when two labels are
-#' synonyms.
-#'
-#' @inheritParams is_life_abridged
-#' @param i Row of `get_m(intervals)`.
-#' @returns Character scalar.
-#'
-#' @noRd
-label_for_m_row <- function(intervals, i) {
-  labels <- get_labels_unique(intervals)
-  i_xun_to_xunu <- get_i_xun_to_xunu(intervals)
-  labels[[match(i, i_xun_to_xunu)]]
-}
-
-
 #' Find First Label Not Usable in an Abridged Life Table
 #'
 #' @inheritParams is_life_abridged

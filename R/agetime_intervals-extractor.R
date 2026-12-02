@@ -112,6 +112,23 @@ get_labels_unique <- function(intervals) {
   intervals$labels_unique
 }
 
+#' Label for a Row of the Interval Matrix
+#'
+#' The interval matrix is indexed by unique normalized labels,
+#' which is shorter than the unique labels when two labels are
+#' synonyms.
+#'
+#' @param intervals An `agetime_intervals` object.
+#' @param i Row of `get_m(intervals)`.
+#' @returns Character scalar.
+#'
+#' @noRd
+label_for_m_row <- function(intervals, i) {
+  labels <- get_labels_unique(intervals)
+  i_xun_to_xunu <- get_i_xun_to_xunu(intervals)
+  labels[[match(i, i_xun_to_xunu)]]
+}
+
 #' Get Labels Unique Norm Unique
 #'
 #' @param intervals An `agetime_intervals` object.

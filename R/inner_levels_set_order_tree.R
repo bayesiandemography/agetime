@@ -46,7 +46,7 @@ inner_levels_set_order_tree <- function(labels,
   is_total <- get_is_total(intervals)
   labels_unique <- get_labels_unique(intervals)
   i_xun_to_xunu <- get_i_xun_to_xunu(intervals)
-  label_for_row <- function(i) labels_unique[match(i, i_xun_to_xunu)]
+  label_for_row <- function(i) label_for_m_row(intervals, i)
   noun <- tree_noun(label_type)
   if (any(is_total)) {
     labels_total <- labels_unique[is_total[i_xun_to_xunu]]

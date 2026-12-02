@@ -55,9 +55,7 @@ inner_labels_tree <- function(breaks,
     interpret_fail = "error"
   )
   m <- get_m(intervals)
-  labels_unique <- get_labels_unique(intervals)
-  i_xun_to_xunu <- get_i_xun_to_xunu(intervals)
-  label_row <- function(k) labels_unique[[match(k, i_xun_to_xunu)]]
+  label_row <- function(k) label_for_m_row(intervals, k)
   comment <- tree_diagnose_comment(
     m = m,
     label_keep = label_row,
