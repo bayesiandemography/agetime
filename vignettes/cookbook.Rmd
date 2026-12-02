@@ -978,6 +978,78 @@ The width of an open interval is `Inf`.
 - `age_width()`, `cohort_width()`
 
 
+# Write functions that use agetime
+
+## Check labels inside your own function {#check-in-function}
+
+### Problem
+
+You are writing a function, perhaps for a package, that takes a data frame and an age column. You want the function to check the age labels, and you want any error messages to refer to your function and its arguments.
+
+### Solution
+
+Pass the column on with `{{ }}`, and supply `data_arg` and `call`.
+
+```{r check-in-function}
+check_deaths <- function(data, age, by) {
+  data_arg <- rlang::caller_arg(data)
+  call <- rlang::current_env()
+  if (missing(by)) {
+    age_df_assert_values(
+      data,
+      age = {{ age }},
+      no_overlap = TRUE,
+      data_arg = data_arg,
+      call = call
+    )
+  } else {
+    age_df_assert_values(
+      data,
+      age = {{ age }},
+      by = {{ by }},
+      no_overlap = TRUE,
+      data_arg = data_arg,
+      call = call
+    )
+  }
+  invisible(data)
+}
+
+deaths <- tibble(
+  age = c("0-4", "5-9", "0-4", "5-9"),
+  sex = c("F", "F", "M", "M"),
+  count = c(3, 1, 4, 2)
+)
+```
+
+Errors refer to `check_deaths()` and to `deaths`:
+
+```{r check-in-function-error, error = TRUE}
+check_deaths(deaths, age)
+```
+
+Grouping works through `by` or through `group_by()`:
+
+```{r check-in-function-ok}
+check_deaths(deaths, age, by = sex)
+
+deaths |>
+  group_by(sex) |>
+  check_deaths(age)
+```
+
+### Discussion
+
+Supplying `call` makes errors name your function, and leaves out hints about `agetime` functions that your users did not call. Supplying `data_arg` makes messages name your user's data frame, rather than `data`.
+
+Pass `by` on only when your user supplies it. Writing `by = {{ by }}` when `by` is missing counts as supplying `by`, so groups created with `group_by()` are ignored.
+
+### See Also
+
+- [Check labels within groups of a data frame](#validate-labels-groups)
+- `age_df_assert_values()`, `period_df_assert_values()`, `cohort_df_assert_values()`
+
+
 # More information
 
 - [Get started](agetime.html) for a quick start
