@@ -52,7 +52,8 @@
 #' - [age_coarsen_to()] Coarsen to an existing set of labels
 #' - [age_coarsen_five()] Coarsen to 5-year age groups
 #' - [age_coarsen_ten()] Coarsen to 10-year age groups
-#' - [age_coarsen_life()] Coarsen to life table age groups
+#' - [age_coarsen_life()] Coarsen to age groups used
+#'   in [abridged life tables][life_table_ages]
 #' - [period_coarsen()] Period equivalent of `age_coarsen()`
 #' - [cohort_coarsen()] Cohort equivalent of `age_coarsen()`
 #' @export
