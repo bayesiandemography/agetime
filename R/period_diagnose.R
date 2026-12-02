@@ -73,17 +73,8 @@
 #' is open on the right (has no upper limit),
 #' as defined by [period_is_open_right()].
 #' Default is `FALSE` (don't check).
-#' @param valid_tree Check that periods form a reporting tree:
-#' any two periods either do not overlap, or one contains the other,
-#' and the most detailed periods (those containing no other period)
-#' cover the full span of the periods, with no gaps.
-#' Totals and missing values, as defined by [period_is_total()]
-#' and [period_is_missing()], are removed before the check.
-#' Unlike `no_overlap`, repeated labels, and different labels
-#' that describe the same interval, are allowed.
-#' Whether the span is open on the left or right is checked by
-#' `has_open_left` and `has_open_right`.
-#' See [reporting_trees].
+#' @param valid_tree Check that periods form a
+#' [reporting tree][reporting_trees].
 #' Default is `FALSE` (don't check).
 #'
 #' @return

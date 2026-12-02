@@ -121,17 +121,8 @@ Empty classifications fail. See \code{\link[=age_diagnose_levels]{age_diagnose_l
 conventions.
 Default is \code{FALSE} (don't check).}
 
-\item{valid_tree}{Check that age groups form a reporting tree:
-any two age groups either do not overlap, or one contains the other,
-and the most detailed age groups (those containing no other age group)
-cover the full span of the age groups, with no gaps.
-Totals and missing values, as defined by \code{\link[=age_is_total]{age_is_total()}}
-and \code{\link[=age_is_missing]{age_is_missing()}}, are removed before the check.
-Unlike \code{no_overlap}, repeated labels, and different labels
-that describe the same interval, are allowed.
-Whether the span starts at zero, or ends with an open age group, is
-checked by \code{has_zero} and \code{has_open_right}.
-See \link{reporting_trees}.
+\item{valid_tree}{Check that age groups form a
+\link[=reporting_trees]{reporting tree}.
 Default is \code{FALSE} (don't check).}
 
 \item{interpret_fail}{Action if element of \code{labels}

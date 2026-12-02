@@ -95,17 +95,8 @@
 #' Empty classifications fail. See [age_diagnose_levels()] for life-table
 #' conventions.
 #' Default is `FALSE` (don't check).
-#' @param valid_tree Check that age groups form a reporting tree:
-#' any two age groups either do not overlap, or one contains the other,
-#' and the most detailed age groups (those containing no other age group)
-#' cover the full span of the age groups, with no gaps.
-#' Totals and missing values, as defined by [age_is_total()]
-#' and [age_is_missing()], are removed before the check.
-#' Unlike `no_overlap`, repeated labels, and different labels
-#' that describe the same interval, are allowed.
-#' Whether the span starts at zero, or ends with an open age group, is
-#' checked by `has_zero` and `has_open_right`.
-#' See [reporting_trees].
+#' @param valid_tree Check that age groups form a
+#' [reporting tree][reporting_trees].
 #' Default is `FALSE` (don't check).
 #'
 #' @return

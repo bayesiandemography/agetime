@@ -74,17 +74,8 @@
 #' one cohort is open on the right (has no upper limit),
 #' as defined by [cohort_is_open_right()].
 #' Default is `FALSE` (don't check).
-#' @param valid_tree Check that cohorts form a reporting tree:
-#' any two cohorts either do not overlap, or one contains the other,
-#' and the most detailed cohorts (those containing no other cohort)
-#' cover the full span of the cohorts, with no gaps.
-#' Totals and missing values, as defined by [cohort_is_total()]
-#' and [cohort_is_missing()], are removed before the check.
-#' Unlike `no_overlap`, repeated labels, and different labels
-#' that describe the same interval, are allowed.
-#' Whether the span is open on the left or right is checked by
-#' `has_open_left` and `has_open_right`.
-#' See [reporting_trees].
+#' @param valid_tree Check that cohorts form a
+#' [reporting tree][reporting_trees].
 #' Default is `FALSE` (don't check).
 #'
 #' @return
