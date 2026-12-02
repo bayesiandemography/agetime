@@ -1,0 +1,85 @@
+# Help conventions for agetime
+
+Package-specific conventions for help pages. General principles are in
+the global CLAUDE.md ("See also sections").
+
+## See also sections
+
+### Groups
+
+Up to three groups, always in this order, each with a bold label ending
+in a colon:
+
+1. **Alternatives:** functions that do a similar job in a different
+   way.
+2. **Concepts:** concept pages (`reporting_trees`, `life_table_ages`)
+   that are central to the page.
+3. **Period and cohort versions:** on age pages; **Age and cohort
+   versions:** on period pages; **Age and period versions:** on cohort
+   pages.
+
+Every group has its label, even when it has a single entry. Groups with
+no entries are left out.
+
+There is no group for "what to do next". Users do not work through the
+package in a fixed order (e.g. someone may use `age_lower()` only to
+sort labels), so See also does not try to anticipate the next task.
+
+### Entries
+
+Alternatives and Concepts entries are bullets: a link, a colon, then a
+short description that contrasts the target with the current page
+("Check age labels in a data frame column, rather than the levels of a
+factor.").
+
+Version entries are bare links, one per bullet:
+
+```r
+#' **Period and cohort versions:**
+#' - [period_diagnose_levels()]
+#' - [cohort_diagnose_levels()]
+```
+
+When a page documents several functions, link the page's first
+function, both in version entries and when other pages link to it.
+
+### Alternatives
+
+Always include the pages that differ from the current page in one part
+of the name:
+
+| Axis | Example |
+|---|---|
+| levels / values | `age_diagnose_levels()` / `age_df_diagnose_values()` |
+| vector / data frame | `age_coarsen_to()` / `age_df_coarsen_to()` |
+| general / variant | `age_coarsen()` / `age_coarsen_five()`; `age_labels()` / `age_labels_tree()`; `age_set_order()` / `age_set_order_tree()` |
+| is / set | `age_is_open_right()` / `age_set_open_right()` |
+
+Add hand-picked alternatives whose names differ more, where a reader
+could plausibly have wanted them instead (e.g. `age_coarsen_to()` /
+`age_mapping()`; `age_diagnose_levels()` / `age_is_total()`).
+
+### Functions that do not exist
+
+Some functions suggested by the naming pattern are intentionally
+missing:
+
+- `age_coarsen_one()`: coarsening cannot split age groups.
+- `period_*_life()`, `cohort_*_life()`: life tables apply to ages only.
+- `age_is_open_left()`, `age_set_open_left()`: age groups cannot be open
+  on the left.
+
+See also sections do not mention them. The table of functions on
+`?agetime` shows them as blank cells, which is the one place the gaps
+are visible. Do not write these names in help pages.
+
+### Not included
+
+- Vignettes and cookbook recipes are not linked from See also.
+
+### Checking
+
+A script in `dev/` checks See also sections against these conventions:
+group labels and order, version entries present and correct, no links
+to functions documented on the same page, and period and cohort pages
+mirroring age pages.

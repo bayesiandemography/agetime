@@ -73,7 +73,21 @@
 #'   and a `details` tibble containing `condition`, `passed`, and `comment`.
 #' - `age_assert_levels()` returns `labels` invisibly, or raises an error.
 #'
-#' @seealso [age_df_diagnose_values()], [age_df_assert_values()]
+#' @seealso
+#' **Alternatives:**
+#' - [age_df_diagnose_values()]: Check age labels in a data frame
+#'   column, rather than the levels of a factor. Can check within groups.
+#' - [age_is_total()]: Test individual labels, rather than the whole
+#'   set of levels.
+#'
+#' **Concepts:**
+#' - [reporting_trees]: Labels that mix levels of detail (`valid_tree`).
+#' - [life_table_ages]: Age groups for complete and abridged life
+#'   tables (`valid_life`).
+#'
+#' **Period and cohort versions:**
+#' - [period_diagnose_levels()]
+#' - [cohort_diagnose_levels()]
 #'
 #' @examples
 #' fac <- factor(c("0-4", "5-9", "0-4", "5-9"))
