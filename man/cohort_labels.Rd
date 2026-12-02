@@ -164,10 +164,21 @@ cohort_labels_ten(
 )
 }
 \seealso{
+Related cohort functions
 \itemize{
-\item \code{\link[=cohort_standard]{cohort_standard()}} Clean existing labels
-\item \code{\link[=cohort_coarsen_to]{cohort_coarsen_to()}} Map labels onto an existing set of labels
-\item \code{\link[=age_labels]{age_labels()}} Age equivalent of \code{cohort_labels()}
-\item \code{\link[=period_labels]{period_labels()}} Period equivalent of \code{cohort_labels()}
+\item \code{\link[=cohort_labels_tree]{cohort_labels_tree()}}: Create labels that mix detailed and broad
+cohorts.
+\item \code{\link[=cohort_extend]{cohort_extend()}}: Add labels to the end of an existing set, rather
+than creating a new set.
+\item \code{\link[=cohort_standard]{cohort_standard()}}: Convert existing labels to the standard
+format, rather than creating new ones.
+}
+
+Age and period versions
+\itemize{
+\item \code{\link[=age_labels]{age_labels()}}, \code{\link[=age_labels_one]{age_labels_one()}}, \code{\link[=age_labels_five]{age_labels_five()}},
+\code{\link[=age_labels_ten]{age_labels_ten()}}, \code{\link[=age_labels_life]{age_labels_life()}}
+\item \code{\link[=period_labels]{period_labels()}}, \code{\link[=period_labels_one]{period_labels_one()}}, \code{\link[=period_labels_five]{period_labels_five()}},
+\code{\link[=period_labels_ten]{period_labels_ten()}}
 }
 }

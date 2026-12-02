@@ -122,10 +122,18 @@ labels <- c("2025to2030", "1910--1915", " < 2022 ", "all")
 cohort_standard(labels)
 }
 \seealso{
+Related cohort functions
 \itemize{
-\item \code{\link[=age_standard]{age_standard()}} Age equivalent of \code{cohort_standard()}
-\item \code{\link[=period_standard]{period_standard()}} Period equivalent of \code{cohort_standard()}
-\item \code{\link[=cohort_labels]{cohort_labels()}} Create cohort labels
-\item \code{\link[=cohort_coarsen_to]{cohort_coarsen_to()}} Map labels onto an existing set of labels
+\item \code{\link[=cohort_labels]{cohort_labels()}}, \code{\link[=cohort_labels_one]{cohort_labels_one()}}, \code{\link[=cohort_labels_five]{cohort_labels_five()}},
+\code{\link[=cohort_labels_ten]{cohort_labels_ten()}}: Create new labels, rather than converting
+existing ones.
+\item \code{\link[=cohort_coarsen_to]{cohort_coarsen_to()}}: Convert labels to match an existing set,
+merging cohorts where needed.
+}
+
+Age and period versions
+\itemize{
+\item \code{\link[=age_standard]{age_standard()}}
+\item \code{\link[=period_standard]{period_standard()}}
 }
 }

@@ -183,11 +183,21 @@ cohort_coarsen(
 
 }
 \seealso{
+Related cohort functions
 \itemize{
-\item \code{\link[=cohort_coarsen_to]{cohort_coarsen_to()}} Coarsen to an existing set of labels
-\item \code{\link[=cohort_coarsen_five]{cohort_coarsen_five()}} Coarsen to 5-year cohorts
-\item \code{\link[=cohort_coarsen_ten]{cohort_coarsen_ten()}} Coarsen to 10-year cohorts
-\item \code{\link[=age_coarsen]{age_coarsen()}} Age group equivalent of \code{cohort_coarsen()}
-\item \code{\link[=period_coarsen]{period_coarsen()}} Period equivalent of \code{cohort_coarsen()}
+\item \code{\link[=cohort_coarsen_five]{cohort_coarsen_five()}}, \code{\link[=cohort_coarsen_ten]{cohort_coarsen_ten()}}: Coarsen to five-
+or ten-year cohorts, rather than to break points.
+\item \code{\link[=cohort_coarsen_to]{cohort_coarsen_to()}}: Coarsen to an existing set of labels, rather
+than to break points.
+\item \code{\link[=cohort_df_coarsen_to]{cohort_df_coarsen_to()}}: Coarsen a cohort column in a data frame,
+using target labels that can differ between groups.
+\item \code{\link[=cohort_set_open_left]{cohort_set_open_left()}}, \code{\link[=cohort_set_open_right]{cohort_set_open_right()}}: Merge only the
+earliest or latest cohorts, into an open cohort.
+}
+
+Age and period versions
+\itemize{
+\item \code{\link[=age_coarsen]{age_coarsen()}}
+\item \code{\link[=period_coarsen]{period_coarsen()}}
 }
 }

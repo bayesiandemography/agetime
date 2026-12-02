@@ -138,11 +138,17 @@ labels <- c("2020-2025", "2025-2030", "2030")
 cohort_set_open_right(labels, at = 2030)
 }
 \seealso{
+Related cohort functions
 \itemize{
-\item \code{\link[=age_set_open_right]{age_set_open_right()}} Specify age group open on right
-\item \code{\link[=period_set_open_left]{period_set_open_left()}} Specify period open on left
-\item \code{\link[=period_set_open_right]{period_set_open_right()}} Specify period open on right
-\item \code{\link[=cohort_is_open_left]{cohort_is_open_left()}} Identify cohorts open on left
-\item \code{\link[=cohort_is_open_right]{cohort_is_open_right()}} Identify cohorts open on right
+\item \code{\link[=cohort_is_open_left]{cohort_is_open_left()}}, \code{\link[=cohort_is_open_right]{cohort_is_open_right()}}: Find cohorts
+that are open on the left or right, rather than creating one.
+\item \code{\link[=cohort_coarsen]{cohort_coarsen()}}: Merge cohorts at any break points, not just at
+the ends.
+}
+
+Age and period versions
+\itemize{
+\item \code{\link[=age_set_open_right]{age_set_open_right()}}
+\item \code{\link[=period_set_open_left]{period_set_open_left()}}, \code{\link[=period_set_open_right]{period_set_open_right()}}
 }
 }

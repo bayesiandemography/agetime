@@ -46,12 +46,15 @@
 #' @return Character vector.
 #'
 #' @seealso
-#' - [period_labels()] Create labels without broad periods
-#' - [period_set_order_tree()] Order existing labels as a tree
-#' - [period_df_diagnose_values()] Check labels, including with
-#'   `valid_tree = TRUE`
-#' - [age_labels_tree()] Age equivalent of `period_labels_tree()`
-#' - [cohort_labels_tree()] Cohort equivalent of `period_labels_tree()`
+#' Related period functions
+#' - [period_labels()], [period_labels_one()], [period_labels_five()],
+#'   [period_labels_ten()]: Create labels with a single level of detail.
+#' - [period_set_order_tree()]: Order existing labels as a reporting
+#'   tree, rather than creating new ones.
+#'
+#' Age and cohort versions
+#' - [age_labels_tree()]
+#' - [cohort_labels_tree()]
 #'
 #' @examples
 #' ## year of arrival: 5-year periods, a broad group

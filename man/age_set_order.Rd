@@ -62,7 +62,7 @@ labels <- c("0-4", "50+", "Total", NA, "20-24")
 age_set_order(labels)
 }
 \seealso{
-Alternatives
+Related age functions
 \itemize{
 \item \code{\link[=age_set_order_tree]{age_set_order_tree()}}: Order labels that form a reporting tree.
 \item \code{\link[=age_lower]{age_lower()}}, \code{\link[=age_mid]{age_mid()}}, \code{\link[=age_upper]{age_upper()}}, \code{\link[=age_width]{age_width()}},

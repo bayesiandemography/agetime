@@ -159,7 +159,7 @@ fac <- factor(c("0", "1-4", "5-9", "10+"))
 age_assert_levels(fac, valid_life = TRUE)
 }
 \seealso{
-Alternatives
+Related age functions
 \itemize{
 \item \code{\link[=age_df_diagnose_values]{age_df_diagnose_values()}}, \code{\link[=age_df_assert_values]{age_df_assert_values()}}: Check age
 labels in a data frame column, rather than the levels of a factor.

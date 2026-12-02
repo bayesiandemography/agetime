@@ -149,13 +149,19 @@ df |>
   filter(!cohort_is_subtotal(cohort))
 }
 \seealso{
+Related cohort functions
 \itemize{
-\item \link{reporting_trees} Subtotals as broad groups in a reporting tree
-\item \code{\link[=age_is_subtotal]{age_is_subtotal()}} Age equivalent of \code{cohort_is_subtotal()}
-\item \code{\link[=period_is_subtotal]{period_is_subtotal()}} Period equivalent of \code{cohort_is_subtotal()}
-\item \code{\link[=cohort_is_total]{cohort_is_total()}} Identify grand totals
-\item \code{\link[=cohort_is_missing]{cohort_is_missing()}} Identify missing cohort labels
-\item \code{\link[=cohort_is_open_left]{cohort_is_open_left()}} Identify cohorts open on left
-\item \code{\link[=cohort_is_open_right]{cohort_is_open_right()}} Identify cohorts open on right
+\item \code{\link[=cohort_is_total]{cohort_is_total()}}: Find labels for totals.
+\item \code{\link[=cohort_is_missing]{cohort_is_missing()}}: Find labels for missing values.
+\item \code{\link[=cohort_is_open_left]{cohort_is_open_left()}}, \code{\link[=cohort_is_open_right]{cohort_is_open_right()}}: Find cohorts
+that are open on the left or right.
+\item \code{\link[=cohort_diagnose_levels]{cohort_diagnose_levels()}}, \code{\link[=cohort_assert_levels]{cohort_assert_levels()}}: Check the
+whole set of levels, rather than finding individual labels.
+}
+
+Age and period versions
+\itemize{
+\item \code{\link[=age_is_subtotal]{age_is_subtotal()}}
+\item \code{\link[=period_is_subtotal]{period_is_subtotal()}}
 }
 }

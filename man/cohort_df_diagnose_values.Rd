@@ -283,12 +283,25 @@ dat |>
   )
 }
 \seealso{
+Related cohort functions
 \itemize{
-\item \code{\link[=cohort_diagnose_levels]{cohort_diagnose_levels()}} Diagnoses for cohort factor levels
-\item \code{\link[=cohort_assert_levels]{cohort_assert_levels()}} Assertions for cohort factor levels
-\item \code{\link[=age_df_diagnose_values]{age_df_diagnose_values()}} Diagnoses for age observed values
-\item \code{\link[=age_df_assert_values]{age_df_assert_values()}} Assertions for age observed values
-\item \code{\link[=period_df_diagnose_values]{period_df_diagnose_values()}} Diagnoses for period observed values
-\item \code{\link[=period_df_assert_values]{period_df_assert_values()}} Assertions for period observed values
+\item \code{\link[=cohort_diagnose_levels]{cohort_diagnose_levels()}}, \code{\link[=cohort_assert_levels]{cohort_assert_levels()}}: Check the
+levels of a factor, including unused levels, rather than the values
+in a data frame column.
+\item \code{\link[=cohort_is_total]{cohort_is_total()}}: Find which labels are totals, rather than
+checking the whole set.
+\item \code{\link[=cohort_is_subtotal]{cohort_is_subtotal()}}: Find which labels are subtotals, rather
+than checking the whole set.
+\item \code{\link[=cohort_is_missing]{cohort_is_missing()}}: Find which labels are missing values, rather
+than checking the whole set.
+\item \code{\link[=cohort_is_open_left]{cohort_is_open_left()}}, \code{\link[=cohort_is_open_right]{cohort_is_open_right()}}: Find which
+cohorts are open on the left or right, rather than checking the
+whole set.
+}
+
+Age and period versions
+\itemize{
+\item \code{\link[=age_df_diagnose_values]{age_df_diagnose_values()}}, \code{\link[=age_df_assert_values]{age_df_assert_values()}}
+\item \code{\link[=period_df_diagnose_values]{period_df_diagnose_values()}}, \code{\link[=period_df_assert_values]{period_df_assert_values()}}
 }
 }

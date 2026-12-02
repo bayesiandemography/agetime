@@ -27,8 +27,17 @@
 #' existing levels.
 #'
 #' @seealso
-#' - [age_extend()] Age equivalent of `period_extend()`
-#' - [cohort_extend()] Cohort equivalent of `period_extend()`
+#' Related period functions
+#' - [period_fill()], [period_fill_one()], [period_fill_five()],
+#'   [period_fill_ten()]: Add periods inside an existing set, rather
+#'   than at the end.
+#' - [period_labels()], [period_labels_one()], [period_labels_five()],
+#'   [period_labels_ten()]: Create a new set of labels, rather than
+#'   adding to an existing set.
+#'
+#' Age and cohort versions
+#' - [age_extend()]
+#' - [cohort_extend()]
 #'
 #' @examples
 #' labels <- c("2020-2025", "2025-2030")

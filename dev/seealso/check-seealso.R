@@ -14,11 +14,11 @@
 ## - order:       groups out of order, or repeated
 ## - empty:       a group with no entries
 ## - link_first:  an entry that does not start with a link
-## - desc:        Alternatives entry without ": description", or a
+## - desc:        related-functions entry without ": description", or a
 ##                versions entry with one
 ## - concept:     a link to a concept page (these are linked from the
 ##                text instead)
-## - domain:      an Alternatives entry linking another domain
+## - domain:      a related-functions entry linking another domain
 ## - unresolved:  a link to a topic that does not exist
 ## - all_functions: an entry that does not link every function on its
 ##                target page, in the page's order, or that links
@@ -27,7 +27,7 @@
 ## - duplicate:   the same page linked twice
 ## - versions:    versions group missing, or not linking exactly the
 ##                parallel pages in the other domains
-## - mirror:      period or cohort page whose Alternatives differ from
+## - mirror:      period or cohort page whose related functions differ from
 ##                the age page's (pages with no parallel aside)
 ## - vignette:    a link to a vignette
 
@@ -174,8 +174,12 @@ versions_label <- function(domain) {
   sprintf("%s and %s versions", others[[1L]], tolower(others[[2L]]))
 }
 
+related_label <- function(domain) {
+  sprintf("Related %s functions", domain)
+}
+
 group_order <- function(domain) {
-  c("Alternatives", versions_label(domain))
+  c(related_label(domain), versions_label(domain))
 }
 
 swap_domain <- function(x, to) {
@@ -270,7 +274,7 @@ check_seealso <- function(pages = read_pages()) {
              sprintf("%s (want %s)", paste(topics, collapse = ", "),
                      paste(by_name[[target_name]]$aliases, collapse = ", ")))
       target_domain <- by_name[[target_name]]$domain
-      if (e$group == "Alternatives" && !identical(target_domain, page$domain))
+      if (e$group == related_label(page$domain) && !identical(target_domain, page$domain))
         fail(page, "domain", e$target)
       targets <- c(targets, target_name)
     }
@@ -299,7 +303,8 @@ check_seealso <- function(pages = read_pages()) {
       next
     key <- function(p) {
       e <- p$seealso
-      e <- e[e$kind == "entry" & e$group == "Alternatives" & !is.na(e$target), ]
+      e <- e[e$kind == "entry" & e$group == related_label(p$domain) &
+               !is.na(e$target), ]
       tgt <- unname(alias_to_name[e$target])
       tgt <- tgt[!is.na(tgt) & !(tgt %in% CONCEPTS)]
       ## keep targets that have a parallel in both domains
@@ -309,7 +314,10 @@ check_seealso <- function(pages = read_pages()) {
           !is.na(parallel_page(tp, "age", alias_to_name))
       }, TRUE)
       tgt <- tgt[has_parallel]
-      swap_domain(tgt, "age")
+      ## compare pages, via their age parallels (e.g. period_is_open_left
+      ## pairs with age_is_open_right)
+      vapply(tgt, function(t)
+        parallel_page(by_name[[t]], "age", alias_to_name), "", USE.NAMES = FALSE)
     }
     k_page <- key(page)
     k_age <- key(by_name[[age_name]])

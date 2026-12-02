@@ -42,7 +42,7 @@ age_set_open_right(labels, at = 50)
 age_set_open_right(c("0-4", "60-64"), at = 70)
 }
 \seealso{
-Alternatives
+Related age functions
 \itemize{
 \item \code{\link[=age_is_open_right]{age_is_open_right()}}: Find age groups with no upper limit, rather
 than creating one.

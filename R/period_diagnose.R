@@ -71,7 +71,24 @@
 #'   and a `details` tibble containing `condition`, `passed`, and `comment`.
 #' - `period_assert_levels()` returns `labels` invisibly, or raises an error.
 #'
-#' @seealso [period_df_diagnose_values()], [period_df_assert_values()]
+#' @seealso
+#' Related period functions
+#' - [period_df_diagnose_values()], [period_df_assert_values()]: Check
+#'   period labels in a data frame column, rather than the levels of a
+#'   factor. Can check within groups.
+#' - [period_is_total()]: Find which labels are totals, rather than
+#'   checking the whole set.
+#' - [period_is_subtotal()]: Find which labels are subtotals, rather
+#'   than checking the whole set.
+#' - [period_is_missing()]: Find which labels are missing values, rather
+#'   than checking the whole set.
+#' - [period_is_open_left()], [period_is_open_right()]: Find which
+#'   periods are open on the left or right, rather than checking the
+#'   whole set.
+#'
+#' Age and cohort versions
+#' - [age_diagnose_levels()], [age_assert_levels()]
+#' - [cohort_diagnose_levels()], [cohort_assert_levels()]
 #'
 #' @examples
 #' fac <- factor(c("2020-2025", "2025-2030", "2020-2025", "2025-2030"))

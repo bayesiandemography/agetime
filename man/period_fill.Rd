@@ -175,8 +175,22 @@ labels |>
   table()
 }
 \seealso{
+Related period functions
 \itemize{
-\item \code{\link[=age_fill]{age_fill()}} Age equivalent of \code{period_fill()}
-\item \code{\link[=cohort_fill]{cohort_fill()}} Cohort equivalent of \code{period_fill()}
+\item \code{\link[=period_extend]{period_extend()}}: Add periods at the end of an existing set,
+rather than inside it.
+\item \code{\link[=period_coarsen]{period_coarsen()}}: Merge existing periods at break points, rather
+than adding new ones.
+\item \code{\link[=period_coarsen_five]{period_coarsen_five()}}, \code{\link[=period_coarsen_ten]{period_coarsen_ten()}}: Merge existing
+periods into five- or ten-year periods, rather than adding new
+ones.
+}
+
+Age and cohort versions
+\itemize{
+\item \code{\link[=age_fill]{age_fill()}}, \code{\link[=age_fill_one]{age_fill_one()}}, \code{\link[=age_fill_five]{age_fill_five()}},
+\code{\link[=age_fill_ten]{age_fill_ten()}}, \code{\link[=age_fill_life]{age_fill_life()}}
+\item \code{\link[=cohort_fill]{cohort_fill()}}, \code{\link[=cohort_fill_one]{cohort_fill_one()}}, \code{\link[=cohort_fill_five]{cohort_fill_five()}},
+\code{\link[=cohort_fill_ten]{cohort_fill_ten()}}
 }
 }

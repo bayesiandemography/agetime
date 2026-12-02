@@ -36,7 +36,7 @@ labels <- c("20+", "infant", "100+", "60to79", "80 years or more")
 age_is_open_right(labels)
 }
 \seealso{
-Alternatives
+Related age functions
 \itemize{
 \item \code{\link[=age_is_total]{age_is_total()}}: Find labels for totals.
 \item \code{\link[=age_is_subtotal]{age_is_subtotal()}}: Find labels for subtotals.

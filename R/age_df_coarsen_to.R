@@ -44,7 +44,7 @@
 #' selected column recoded as a factor.
 #'
 #' @seealso
-#' Alternatives
+#' Related age functions
 #' - [age_coarsen_to()]: Coarsen a vector of labels, using a single set
 #'   of target labels.
 #'

@@ -20,7 +20,7 @@
 #' If `labels` has names, the result has the same names.
 #'
 #' @seealso
-#' Alternatives
+#' Related age functions
 #' - [age_is_total()]: Find labels for totals.
 #' - [age_is_missing()]: Find labels for missing values.
 #' - [age_is_open_right()]: Find age groups with no upper limit.

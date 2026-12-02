@@ -140,8 +140,19 @@ period_extend(labels, n = 2, width = 10)
 period_extend(labels, n = 2, include_labels = FALSE)
 }
 \seealso{
+Related period functions
 \itemize{
-\item \code{\link[=age_extend]{age_extend()}} Age equivalent of \code{period_extend()}
-\item \code{\link[=cohort_extend]{cohort_extend()}} Cohort equivalent of \code{period_extend()}
+\item \code{\link[=period_fill]{period_fill()}}, \code{\link[=period_fill_one]{period_fill_one()}}, \code{\link[=period_fill_five]{period_fill_five()}},
+\code{\link[=period_fill_ten]{period_fill_ten()}}: Add periods inside an existing set, rather
+than at the end.
+\item \code{\link[=period_labels]{period_labels()}}, \code{\link[=period_labels_one]{period_labels_one()}}, \code{\link[=period_labels_five]{period_labels_five()}},
+\code{\link[=period_labels_ten]{period_labels_ten()}}: Create a new set of labels, rather than
+adding to an existing set.
+}
+
+Age and cohort versions
+\itemize{
+\item \code{\link[=age_extend]{age_extend()}}
+\item \code{\link[=cohort_extend]{cohort_extend()}}
 }
 }

@@ -74,7 +74,7 @@ labels <- c(age_labels_five(lower_last = 85),
 levels(age_set_order_tree(labels))
 }
 \seealso{
-Alternatives
+Related age functions
 \itemize{
 \item \code{\link[=age_set_order]{age_set_order()}}: Order age groups by lower limit, for labels that
 do not form a reporting tree.

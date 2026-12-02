@@ -15,11 +15,15 @@
 #' @return Factor with the same length as `labels`.
 #'
 #' @seealso
-#' - [age_set_open_right()] Specify age group open on right
-#' - [cohort_set_open_left()] Specify cohort open on left
-#' - [cohort_set_open_right()] Specify cohort open on right
-#' - [period_is_open_left()] Identify periods open on left
-#' - [period_is_open_right()] Identify periods open on right
+#' Related period functions
+#' - [period_is_open_left()], [period_is_open_right()]: Find periods
+#'   that are open on the left or right, rather than creating one.
+#' - [period_coarsen()]: Merge periods at any break points, not just at
+#'   the ends.
+#'
+#' Age and cohort versions
+#' - [age_set_open_right()]
+#' - [cohort_set_open_left()], [cohort_set_open_right()]
 #'
 #' @examples
 #' labels <- c("2020-2025", "2025-2030")

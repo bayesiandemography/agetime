@@ -132,13 +132,20 @@ period_is_open_left(labels)
 period_is_open_right(labels)
 }
 \seealso{
+Related period functions
 \itemize{
-\item \code{\link[=age_is_open_right]{age_is_open_right()}} Identify age groups open on right
-\item \code{\link[=cohort_is_open_left]{cohort_is_open_left()}} Identify cohorts open on left
-\item \code{\link[=cohort_is_open_right]{cohort_is_open_right()}} Identify cohorts open on right
-\item \code{\link[=period_is_total]{period_is_total()}} Identify period totals
-\item \code{\link[=period_is_missing]{period_is_missing()}} Identify missing period labels
-\item \code{\link[=period_set_open_left]{period_set_open_left()}} Specify period open on left
-\item \code{\link[=period_set_open_right]{period_set_open_right()}} Specify period open on right
+\item \code{\link[=period_is_total]{period_is_total()}}: Find labels for totals.
+\item \code{\link[=period_is_subtotal]{period_is_subtotal()}}: Find labels for subtotals.
+\item \code{\link[=period_is_missing]{period_is_missing()}}: Find labels for missing values.
+\item \code{\link[=period_set_open_left]{period_set_open_left()}}, \code{\link[=period_set_open_right]{period_set_open_right()}}: Make a period
+open, rather than finding open periods.
+\item \code{\link[=period_diagnose_levels]{period_diagnose_levels()}}, \code{\link[=period_assert_levels]{period_assert_levels()}}: Check the
+whole set of levels, rather than finding individual labels.
+}
+
+Age and cohort versions
+\itemize{
+\item \code{\link[=age_is_open_right]{age_is_open_right()}}
+\item \code{\link[=cohort_is_open_left]{cohort_is_open_left()}}, \code{\link[=cohort_is_open_right]{cohort_is_open_right()}}
 }
 }

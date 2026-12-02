@@ -55,10 +55,19 @@
 #' @return Character vector.
 #'
 #' @seealso
-#' - [period_standard()] Clean existing labels
-#' - [period_coarsen_to()] Map labels onto an existing set of labels
-#' - [age_labels()] Age equivalent of `period_labels()`
-#' - [cohort_labels()] Cohort equivalent of `period_labels()`
+#' Related period functions
+#' - [period_labels_tree()]: Create labels that mix detailed and broad
+#'   periods.
+#' - [period_extend()]: Add labels to the end of an existing set, rather
+#'   than creating a new set.
+#' - [period_standard()]: Convert existing labels to the standard
+#'   format, rather than creating new ones.
+#'
+#' Age and cohort versions
+#' - [age_labels()], [age_labels_one()], [age_labels_five()],
+#'   [age_labels_ten()], [age_labels_life()]
+#' - [cohort_labels()], [cohort_labels_one()], [cohort_labels_five()],
+#'   [cohort_labels_ten()]
 #'
 #' @examples
 #' ## 5-year periods

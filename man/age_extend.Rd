@@ -63,7 +63,7 @@ age_extend(labels, n = 2, width = 10)
 age_extend(labels, n = 2, include_labels = FALSE)
 }
 \seealso{
-Alternatives
+Related age functions
 \itemize{
 \item \code{\link[=age_fill]{age_fill()}}, \code{\link[=age_fill_one]{age_fill_one()}}, \code{\link[=age_fill_five]{age_fill_five()}}, \code{\link[=age_fill_ten]{age_fill_ten()}},
 \code{\link[=age_fill_life]{age_fill_life()}}: Add age groups inside an existing set, rather

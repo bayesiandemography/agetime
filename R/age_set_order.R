@@ -30,7 +30,7 @@
 #' @return Factor with the same length as `labels`.
 #'
 #' @seealso
-#' Alternatives
+#' Related age functions
 #' - [age_set_order_tree()]: Order labels that form a reporting tree.
 #' - [age_lower()], [age_mid()], [age_upper()], [age_width()],
 #'   [age_interval()]: Extract lower limits and other numbers, for

@@ -49,7 +49,7 @@
 #'   open_right = TRUE
 #' )
 #' @seealso
-#' Alternatives
+#' Related age functions
 #' - [age_coarsen_five()], [age_coarsen_ten()], [age_coarsen_life()]:
 #'   Coarsen to standard age groups, rather than to break points.
 #' - [age_coarsen_to()]: Coarsen to an existing set of labels, rather
@@ -118,7 +118,7 @@ age_coarsen <- function(labels,
 #' ## unused labels in `to` are kept as levels
 #' age_coarsen_to(c("0", "1"), to)
 #' @seealso
-#' Alternatives
+#' Related age functions
 #' - [age_coarsen()]: Coarsen to break points, rather than to an
 #'   existing set of labels.
 #' - [age_df_coarsen_to()]: Coarsen an age column in a data frame, using
@@ -182,7 +182,7 @@ age_coarsen_to <- function(labels,
 #' @inheritSection age_coarsen The `open_right` argument
 #'
 #' @seealso
-#' Alternatives
+#' Related age functions
 #' - [age_coarsen()]: Coarsen to break points, rather than to standard
 #'   age groups.
 #' - [age_coarsen_to()]: Coarsen to an existing set of labels, rather

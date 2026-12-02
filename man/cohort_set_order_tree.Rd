@@ -143,9 +143,17 @@ labels <- c("1960-1970", "<1940", "1940-1950", "1950-1960",
 cohort_set_order_tree(labels)
 }
 \seealso{
+Related cohort functions
 \itemize{
-\item \code{\link[=cohort_set_order]{cohort_set_order()}} Order cohorts by lower limit
-\item \code{\link[=age_set_order_tree]{age_set_order_tree()}} Age equivalent of \code{cohort_set_order_tree()}
-\item \code{\link[=period_set_order_tree]{period_set_order_tree()}} Period equivalent of \code{cohort_set_order_tree()}
+\item \code{\link[=cohort_set_order]{cohort_set_order()}}: Order cohorts by lower limit, for labels that
+do not form a reporting tree.
+\item \code{\link[=cohort_labels_tree]{cohort_labels_tree()}}: Create new labels for a reporting tree,
+rather than ordering existing ones.
+}
+
+Age and period versions
+\itemize{
+\item \code{\link[=age_set_order_tree]{age_set_order_tree()}}
+\item \code{\link[=period_set_order_tree]{period_set_order_tree()}}
 }
 }

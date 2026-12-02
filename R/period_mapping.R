@@ -48,9 +48,13 @@
 #' depending on the value of `format`.
 #'
 #' @seealso
-#' - [period_coarsen_to()] Recode labels into another classification
-#' - [age_mapping()] Age equivalent of `period_mapping()`
-#' - [cohort_mapping()] Cohort equivalent of `period_mapping()`
+#' Related period functions
+#' - [period_coarsen_to()]: Recode labels to another classification,
+#'   rather than showing how the two relate.
+#'
+#' Age and cohort versions
+#' - [age_mapping()]
+#' - [cohort_mapping()]
 #'
 #' @examples
 #' x <- c("2020-2025", "2030", "2025-2027")

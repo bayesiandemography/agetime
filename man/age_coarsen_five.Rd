@@ -96,7 +96,7 @@ age_coarsen_five(labels_no_open)
 age_coarsen_five(labels_no_open, open_right = TRUE)
 }
 \seealso{
-Alternatives
+Related age functions
 \itemize{
 \item \code{\link[=age_coarsen]{age_coarsen()}}: Coarsen to break points, rather than to standard
 age groups.

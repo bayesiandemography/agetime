@@ -46,12 +46,15 @@
 #' @return Character vector.
 #'
 #' @seealso
-#' - [cohort_labels()] Create labels without broad cohorts
-#' - [cohort_set_order_tree()] Order existing labels as a tree
-#' - [cohort_df_diagnose_values()] Check labels, including with
-#'   `valid_tree = TRUE`
-#' - [age_labels_tree()] Age equivalent of `cohort_labels_tree()`
-#' - [period_labels_tree()] Period equivalent of `cohort_labels_tree()`
+#' Related cohort functions
+#' - [cohort_labels()], [cohort_labels_one()], [cohort_labels_five()],
+#'   [cohort_labels_ten()]: Create labels with a single level of detail.
+#' - [cohort_set_order_tree()]: Order existing labels as a reporting
+#'   tree, rather than creating new ones.
+#'
+#' Age and period versions
+#' - [age_labels_tree()]
+#' - [period_labels_tree()]
 #'
 #' @examples
 #' ## year of birth: 10-year cohorts, a broad group

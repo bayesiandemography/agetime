@@ -85,7 +85,7 @@ age_labels_tree(
 )
 }
 \seealso{
-Alternatives
+Related age functions
 \itemize{
 \item \code{\link[=age_labels]{age_labels()}}, \code{\link[=age_labels_one]{age_labels_one()}}, \code{\link[=age_labels_five]{age_labels_five()}},
 \code{\link[=age_labels_ten]{age_labels_ten()}}, \code{\link[=age_labels_life]{age_labels_life()}}: Create labels with a single

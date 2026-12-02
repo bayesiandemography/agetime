@@ -105,7 +105,7 @@ labels |>
   table()
 }
 \seealso{
-Alternatives
+Related age functions
 \itemize{
 \item \code{\link[=age_extend]{age_extend()}}: Add age groups at the end of an existing set, rather
 than inside it.

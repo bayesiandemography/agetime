@@ -59,7 +59,7 @@ age_coarsen_to(labels, to)
 age_coarsen_to(c("0", "1"), to)
 }
 \seealso{
-Alternatives
+Related age functions
 \itemize{
 \item \code{\link[=age_coarsen]{age_coarsen()}}: Coarsen to break points, rather than to an
 existing set of labels.

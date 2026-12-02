@@ -114,11 +114,19 @@ labels <- c("2020-2025", NA, "not stated", "Total", "missing")
 cohort_is_missing(labels)
 }
 \seealso{
+Related cohort functions
 \itemize{
-\item \code{\link[=age_is_missing]{age_is_missing()}} Age equivalent of \code{cohort_is_missing()}
-\item \code{\link[=period_is_missing]{period_is_missing()}} Period equivalent of \code{cohort_is_missing()}
-\item \code{\link[=cohort_is_total]{cohort_is_total()}} Identify cohort totals
-\item \code{\link[=cohort_is_open_left]{cohort_is_open_left()}} Identify cohorts open on left
-\item \code{\link[=cohort_is_open_right]{cohort_is_open_right()}} Identify cohorts open on right
+\item \code{\link[=cohort_is_total]{cohort_is_total()}}: Find labels for totals.
+\item \code{\link[=cohort_is_subtotal]{cohort_is_subtotal()}}: Find labels for subtotals.
+\item \code{\link[=cohort_is_open_left]{cohort_is_open_left()}}, \code{\link[=cohort_is_open_right]{cohort_is_open_right()}}: Find cohorts
+that are open on the left or right.
+\item \code{\link[=cohort_diagnose_levels]{cohort_diagnose_levels()}}, \code{\link[=cohort_assert_levels]{cohort_assert_levels()}}: Check the
+whole set of levels, rather than finding individual labels.
+}
+
+Age and period versions
+\itemize{
+\item \code{\link[=age_is_missing]{age_is_missing()}}
+\item \code{\link[=period_is_missing]{period_is_missing()}}
 }
 }

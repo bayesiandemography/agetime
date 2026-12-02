@@ -101,7 +101,7 @@ x <- c("0--4", "0-4", "5+")
 age_mapping(x)
 }
 \seealso{
-Alternatives
+Related age functions
 \itemize{
 \item \code{\link[=age_coarsen_to]{age_coarsen_to()}}: Recode labels to another classification, rather
 than showing how the two relate.

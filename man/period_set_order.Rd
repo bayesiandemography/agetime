@@ -131,8 +131,18 @@ labels <- c("2020-2025", "2050", "Total", NA, "2025-2050")
 period_set_order(labels)
 }
 \seealso{
+Related period functions
 \itemize{
-\item \code{\link[=age_set_order]{age_set_order()}} Age equivalent of \code{period_set_order()}
-\item \code{\link[=cohort_set_order]{cohort_set_order()}} Cohort equivalent of \code{period_set_order()}
+\item \code{\link[=period_set_order_tree]{period_set_order_tree()}}: Order labels that form a reporting tree.
+\item \code{\link[=period_lower]{period_lower()}}, \code{\link[=period_mid]{period_mid()}}, \code{\link[=period_upper]{period_upper()}},
+\code{\link[=period_width]{period_width()}}, \code{\link[=period_interval]{period_interval()}}: Extract lower limits and
+other numbers, for example to sort rows, rather than ordering
+levels.
+}
+
+Age and cohort versions
+\itemize{
+\item \code{\link[=age_set_order]{age_set_order()}}
+\item \code{\link[=cohort_set_order]{cohort_set_order()}}
 }
 }

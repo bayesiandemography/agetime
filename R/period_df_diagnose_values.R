@@ -38,12 +38,23 @@
 #'   if all checks pass, or raises an error.
 #'
 #' @seealso
-#' - [period_diagnose_levels()] Diagnoses for period factor levels
-#' - [period_assert_levels()] Assertions for period factor levels
-#' - [age_df_diagnose_values()] Diagnoses for age observed values
-#' - [age_df_assert_values()] Assertions for age observed values
-#' - [cohort_df_diagnose_values()] Diagnoses for cohort observed values
-#' - [cohort_df_assert_values()] Assertions for cohort observed values
+#' Related period functions
+#' - [period_diagnose_levels()], [period_assert_levels()]: Check the
+#'   levels of a factor, including unused levels, rather than the values
+#'   in a data frame column.
+#' - [period_is_total()]: Find which labels are totals, rather than
+#'   checking the whole set.
+#' - [period_is_subtotal()]: Find which labels are subtotals, rather
+#'   than checking the whole set.
+#' - [period_is_missing()]: Find which labels are missing values, rather
+#'   than checking the whole set.
+#' - [period_is_open_left()], [period_is_open_right()]: Find which
+#'   periods are open on the left or right, rather than checking the
+#'   whole set.
+#'
+#' Age and cohort versions
+#' - [age_df_diagnose_values()], [age_df_assert_values()]
+#' - [cohort_df_diagnose_values()], [cohort_df_assert_values()]
 #'
 #' @inheritSection period_lower Rules for interpreting inputs
 #'

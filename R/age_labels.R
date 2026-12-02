@@ -22,7 +22,7 @@
 #' @return Character vector.
 #'
 #' @seealso
-#' Alternatives
+#' Related age functions
 #' - [age_labels_tree()]: Create labels that mix detailed and broad age
 #'   groups.
 #' - [age_extend()]: Add labels to the end of an existing set, rather

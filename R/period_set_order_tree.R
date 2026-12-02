@@ -34,9 +34,15 @@
 #' @return Factor with the same length as `labels`.
 #'
 #' @seealso
-#' - [period_set_order()] Order periods by lower limit
-#' - [age_set_order_tree()] Age equivalent of `period_set_order_tree()`
-#' - [cohort_set_order_tree()] Cohort equivalent of `period_set_order_tree()`
+#' Related period functions
+#' - [period_set_order()]: Order periods by lower limit, for labels that
+#'   do not form a reporting tree.
+#' - [period_labels_tree()]: Create new labels for a reporting tree,
+#'   rather than ordering existing ones.
+#'
+#' Age and cohort versions
+#' - [age_set_order_tree()]
+#' - [cohort_set_order_tree()]
 #'
 #' @examples
 #' ## year of arrival: detailed periods, arrival

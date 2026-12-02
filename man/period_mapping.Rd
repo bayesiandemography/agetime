@@ -178,9 +178,15 @@ x <- c("2020--2025", "2020-2025", "2030")
 period_mapping(x)
 }
 \seealso{
+Related period functions
 \itemize{
-\item \code{\link[=period_coarsen_to]{period_coarsen_to()}} Recode labels into another classification
-\item \code{\link[=age_mapping]{age_mapping()}} Age equivalent of \code{period_mapping()}
-\item \code{\link[=cohort_mapping]{cohort_mapping()}} Cohort equivalent of \code{period_mapping()}
+\item \code{\link[=period_coarsen_to]{period_coarsen_to()}}: Recode labels to another classification,
+rather than showing how the two relate.
+}
+
+Age and cohort versions
+\itemize{
+\item \code{\link[=age_mapping]{age_mapping()}}
+\item \code{\link[=cohort_mapping]{cohort_mapping()}}
 }
 }

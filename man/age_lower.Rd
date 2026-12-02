@@ -119,7 +119,7 @@ pop <- c(young = "0-14", working = "15-64", old = "65+")
 age_lower(pop)
 }
 \seealso{
-Alternatives
+Related age functions
 \itemize{
 \item \code{\link[=age_set_order]{age_set_order()}}: Put age groups in order, rather than extracting
 limits to sort by.

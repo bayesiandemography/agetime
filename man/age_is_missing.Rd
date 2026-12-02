@@ -37,7 +37,7 @@ labels <- c("0-4", NA, "not stated", "Total", "missing")
 age_is_missing(labels)
 }
 \seealso{
-Alternatives
+Related age functions
 \itemize{
 \item \code{\link[=age_is_total]{age_is_total()}}: Find labels for totals.
 \item \code{\link[=age_is_subtotal]{age_is_subtotal()}}: Find labels for subtotals.

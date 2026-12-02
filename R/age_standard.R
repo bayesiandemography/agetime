@@ -15,7 +15,7 @@
 #' @return Character vector or factor with the same length as `labels`.
 #'
 #' @seealso
-#' Alternatives
+#' Related age functions
 #' - [age_labels()], [age_labels_one()], [age_labels_five()],
 #'   [age_labels_ten()], [age_labels_life()]: Create new labels, rather
 #'   than converting existing ones.

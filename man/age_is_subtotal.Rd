@@ -76,7 +76,7 @@ df |>
   filter(!age_is_subtotal(age))
 }
 \seealso{
-Alternatives
+Related age functions
 \itemize{
 \item \code{\link[=age_is_total]{age_is_total()}}: Find labels for totals.
 \item \code{\link[=age_is_missing]{age_is_missing()}}: Find labels for missing values.

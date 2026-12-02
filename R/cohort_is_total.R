@@ -10,12 +10,17 @@
 #' If `labels` has names, the result has the same names.
 #'
 #' @seealso
-#' - [cohort_is_open_left()] Identify cohorts open on left
-#' - [cohort_is_open_right()] Identify cohorts open on right
-#' - [age_is_total()] Age equivalent of `cohort_is_total()`
-#' - [period_is_total()] Period equivalent of `cohort_is_total()`
-#' - [cohort_is_subtotal()] Identify subtotals
-#' - [cohort_is_missing()] Identify missing cohort labels
+#' Related cohort functions
+#' - [cohort_is_subtotal()]: Find labels for subtotals.
+#' - [cohort_is_missing()]: Find labels for missing values.
+#' - [cohort_is_open_left()], [cohort_is_open_right()]: Find cohorts
+#'   that are open on the left or right.
+#' - [cohort_diagnose_levels()], [cohort_assert_levels()]: Check the
+#'   whole set of levels, rather than finding individual labels.
+#'
+#' Age and period versions
+#' - [age_is_total()]
+#' - [period_is_total()]
 #'
 #' @examples
 #' labels <- c("2020-2025", "2025-2030", "2020-2035", "Total")
@@ -67,11 +72,17 @@ cohort_is_total <- function(labels,
 #' If `labels` has names, the result has the same names.
 #'
 #' @seealso
-#' - [age_is_missing()] Age equivalent of `cohort_is_missing()`
-#' - [period_is_missing()] Period equivalent of `cohort_is_missing()`
-#' - [cohort_is_total()] Identify cohort totals
-#' - [cohort_is_open_left()] Identify cohorts open on left
-#' - [cohort_is_open_right()] Identify cohorts open on right
+#' Related cohort functions
+#' - [cohort_is_total()]: Find labels for totals.
+#' - [cohort_is_subtotal()]: Find labels for subtotals.
+#' - [cohort_is_open_left()], [cohort_is_open_right()]: Find cohorts
+#'   that are open on the left or right.
+#' - [cohort_diagnose_levels()], [cohort_assert_levels()]: Check the
+#'   whole set of levels, rather than finding individual labels.
+#'
+#' Age and period versions
+#' - [age_is_missing()]
+#' - [period_is_missing()]
 #'
 #' @examples
 #' labels <- c("2020-2025", NA, "not stated", "Total", "missing")
@@ -122,13 +133,18 @@ cohort_is_missing <- function(labels,
 #' If `labels` has names, the result has the same names.
 #'
 #' @seealso
-#' - [age_is_open_right()] Identify age groups open on right
-#' - [period_is_open_left()] Identify periods open on left
-#' - [period_is_open_right()] Identify periods open on right
-#' - [cohort_is_total()] Identify cohort totals
-#' - [cohort_is_missing()] Identify missing cohort labels
-#' - [cohort_set_open_left()] Specify cohort open on left
-#' - [cohort_set_open_right()] Specify cohort open on right
+#' Related cohort functions
+#' - [cohort_is_total()]: Find labels for totals.
+#' - [cohort_is_subtotal()]: Find labels for subtotals.
+#' - [cohort_is_missing()]: Find labels for missing values.
+#' - [cohort_set_open_left()], [cohort_set_open_right()]: Make a cohort
+#'   open, rather than finding open cohorts.
+#' - [cohort_diagnose_levels()], [cohort_assert_levels()]: Check the
+#'   whole set of levels, rather than finding individual labels.
+#'
+#' Age and period versions
+#' - [age_is_open_right()]
+#' - [period_is_open_left()], [period_is_open_right()]
 #'
 #' @examples
 #' labels <- c("2020", "<1900", "2040-2050", "1900 or less", "2030+")

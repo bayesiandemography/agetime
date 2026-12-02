@@ -74,7 +74,7 @@
 #' - `age_assert_levels()` returns `labels` invisibly, or raises an error.
 #'
 #' @seealso
-#' Alternatives
+#' Related age functions
 #' - [age_df_diagnose_values()], [age_df_assert_values()]: Check age
 #'   labels in a data frame column, rather than the levels of a factor.
 #'   Can check within groups.

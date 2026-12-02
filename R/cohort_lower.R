@@ -102,16 +102,15 @@
 #' If `labels` has names, the result has the same names.
 #'
 #' @seealso
-#' - [age_lower()] Age equivalent of `cohort_lower()`
-#' - [age_upper()] Age equivalent of `cohort_upper()`
-#' - [age_mid()] Age equivalent of `cohort_mid()`
-#' - [age_width()] Age equivalent of `cohort_width()`
-#' - [age_interval()] Age equivalent of `cohort_interval()`
-#' - [period_lower()] Period equivalent of `cohort_lower()`
-#' - [period_upper()] Period equivalent of `cohort_upper()`
-#' - [period_mid()] Period equivalent of `cohort_mid()`
-#' - [period_width()] Period equivalent of `cohort_width()`
-#' - [period_interval()] Period equivalent of `cohort_interval()`
+#' Related cohort functions
+#' - [cohort_set_order()]: Put cohorts in order, rather than extracting
+#'   limits to sort by.
+#'
+#' Age and period versions
+#' - [age_lower()], [age_mid()], [age_upper()], [age_width()],
+#'   [age_interval()]
+#' - [period_lower()], [period_mid()], [period_upper()],
+#'   [period_width()], [period_interval()]
 #'
 #' @examples
 #' labels <- c("2025-2030", "<2025", "2030-2035")

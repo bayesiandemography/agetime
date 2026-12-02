@@ -167,5 +167,25 @@ fac <- factor("2020-2025",
 cohort_diagnose_levels(fac, no_gap = TRUE)
 }
 \seealso{
-\code{\link[=cohort_df_diagnose_values]{cohort_df_diagnose_values()}}, \code{\link[=cohort_df_assert_values]{cohort_df_assert_values()}}
+Related cohort functions
+\itemize{
+\item \code{\link[=cohort_df_diagnose_values]{cohort_df_diagnose_values()}}, \code{\link[=cohort_df_assert_values]{cohort_df_assert_values()}}: Check
+cohort labels in a data frame column, rather than the levels of a
+factor. Can check within groups.
+\item \code{\link[=cohort_is_total]{cohort_is_total()}}: Find which labels are totals, rather than
+checking the whole set.
+\item \code{\link[=cohort_is_subtotal]{cohort_is_subtotal()}}: Find which labels are subtotals, rather
+than checking the whole set.
+\item \code{\link[=cohort_is_missing]{cohort_is_missing()}}: Find which labels are missing values, rather
+than checking the whole set.
+\item \code{\link[=cohort_is_open_left]{cohort_is_open_left()}}, \code{\link[=cohort_is_open_right]{cohort_is_open_right()}}: Find which
+cohorts are open on the left or right, rather than checking the
+whole set.
+}
+
+Age and period versions
+\itemize{
+\item \code{\link[=age_diagnose_levels]{age_diagnose_levels()}}, \code{\link[=age_assert_levels]{age_assert_levels()}}
+\item \code{\link[=period_diagnose_levels]{period_diagnose_levels()}}, \code{\link[=period_assert_levels]{period_assert_levels()}}
+}
 }

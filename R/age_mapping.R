@@ -45,7 +45,7 @@
 #' depending on the value of `format`.
 #'
 #' @seealso
-#' Alternatives
+#' Related age functions
 #' - [age_coarsen_to()]: Recode labels to another classification, rather
 #'   than showing how the two relate.
 #'

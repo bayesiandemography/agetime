@@ -136,13 +136,21 @@ period_coarsen_to(labels, to)
 period_coarsen_to(c("2020", "2021"), to)
 }
 \seealso{
+Related period functions
 \itemize{
-\item \code{\link[=period_coarsen]{period_coarsen()}} Coarsen using break points
-\item \code{\link[=period_mapping]{period_mapping()}} Inspect the relationship between two sets of labels
-\item \code{\link[=period_df_coarsen_to]{period_df_coarsen_to()}} Recode a data-frame column using group-specific targets
-\item \code{\link[=period_labels]{period_labels()}} Create period labels
-\item \code{\link[=period_standard]{period_standard()}} Clean existing labels
-\item \code{\link[=age_coarsen_to]{age_coarsen_to()}} Age equivalent of \code{period_coarsen_to()}
-\item \code{\link[=cohort_coarsen_to]{cohort_coarsen_to()}} Cohort equivalent of \code{period_coarsen_to()}
+\item \code{\link[=period_coarsen]{period_coarsen()}}: Coarsen to break points, rather than to an
+existing set of labels.
+\item \code{\link[=period_df_coarsen_to]{period_df_coarsen_to()}}: Coarsen a period column in a data frame,
+using target labels that can differ between groups.
+\item \code{\link[=period_mapping]{period_mapping()}}: Show how two sets of labels relate, rather than
+recoding.
+\item \code{\link[=period_standard]{period_standard()}}: Convert labels to the standard format, without
+merging periods.
+}
+
+Age and cohort versions
+\itemize{
+\item \code{\link[=age_coarsen_to]{age_coarsen_to()}}
+\item \code{\link[=cohort_coarsen_to]{cohort_coarsen_to()}}
 }
 }

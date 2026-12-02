@@ -149,13 +149,19 @@ df |>
   filter(!period_is_subtotal(period))
 }
 \seealso{
+Related period functions
 \itemize{
-\item \link{reporting_trees} Subtotals as broad groups in a reporting tree
-\item \code{\link[=age_is_subtotal]{age_is_subtotal()}} Age equivalent of \code{period_is_subtotal()}
-\item \code{\link[=cohort_is_subtotal]{cohort_is_subtotal()}} Cohort equivalent of \code{period_is_subtotal()}
-\item \code{\link[=period_is_total]{period_is_total()}} Identify grand totals
-\item \code{\link[=period_is_missing]{period_is_missing()}} Identify missing period labels
-\item \code{\link[=period_is_open_left]{period_is_open_left()}} Identify periods open on left
-\item \code{\link[=period_is_open_right]{period_is_open_right()}} Identify periods open on right
+\item \code{\link[=period_is_total]{period_is_total()}}: Find labels for totals.
+\item \code{\link[=period_is_missing]{period_is_missing()}}: Find labels for missing values.
+\item \code{\link[=period_is_open_left]{period_is_open_left()}}, \code{\link[=period_is_open_right]{period_is_open_right()}}: Find periods
+that are open on the left or right.
+\item \code{\link[=period_diagnose_levels]{period_diagnose_levels()}}, \code{\link[=period_assert_levels]{period_assert_levels()}}: Check the
+whole set of levels, rather than finding individual labels.
+}
+
+Age and cohort versions
+\itemize{
+\item \code{\link[=age_is_subtotal]{age_is_subtotal()}}
+\item \code{\link[=cohort_is_subtotal]{cohort_is_subtotal()}}
 }
 }

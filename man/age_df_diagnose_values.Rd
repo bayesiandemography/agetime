@@ -208,7 +208,7 @@ dat |>
   )
 }
 \seealso{
-Alternatives
+Related age functions
 \itemize{
 \item \code{\link[=age_diagnose_levels]{age_diagnose_levels()}}, \code{\link[=age_assert_levels]{age_assert_levels()}}: Check the levels of
 a factor, including unused levels, rather than the values in a data

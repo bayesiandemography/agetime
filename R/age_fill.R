@@ -17,7 +17,7 @@
 #' @return Factor with the same length as `labels`.
 #'
 #' @seealso
-#' Alternatives
+#' Related age functions
 #' - [age_extend()]: Add age groups at the end of an existing set, rather
 #'   than inside it.
 #' - [age_coarsen()]: Merge existing age groups at break points, rather

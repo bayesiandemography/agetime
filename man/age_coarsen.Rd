@@ -81,7 +81,7 @@ age_coarsen(
 )
 }
 \seealso{
-Alternatives
+Related age functions
 \itemize{
 \item \code{\link[=age_coarsen_five]{age_coarsen_five()}}, \code{\link[=age_coarsen_ten]{age_coarsen_ten()}}, \code{\link[=age_coarsen_life]{age_coarsen_life()}}:
 Coarsen to standard age groups, rather than to break points.

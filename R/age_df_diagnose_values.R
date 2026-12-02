@@ -38,7 +38,7 @@
 #'   if all checks pass, or raises an error.
 #'
 #' @seealso
-#' Alternatives
+#' Related age functions
 #' - [age_diagnose_levels()], [age_assert_levels()]: Check the levels of
 #'   a factor, including unused levels, rather than the values in a data
 #'   frame column.

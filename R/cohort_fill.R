@@ -18,8 +18,20 @@
 #' @return Factor with the same length as `labels`.
 #'
 #' @seealso
-#' - [age_fill()] Age equivalent of `cohort_fill()`
-#' - [period_fill()] Period equivalent of `cohort_fill()`
+#' Related cohort functions
+#' - [cohort_extend()]: Add cohorts at the end of an existing set,
+#'   rather than inside it.
+#' - [cohort_coarsen()]: Merge existing cohorts at break points, rather
+#'   than adding new ones.
+#' - [cohort_coarsen_five()], [cohort_coarsen_ten()]: Merge existing
+#'   cohorts into five- or ten-year cohorts, rather than adding new
+#'   ones.
+#'
+#' Age and period versions
+#' - [age_fill()], [age_fill_one()], [age_fill_five()],
+#'   [age_fill_ten()], [age_fill_life()]
+#' - [period_fill()], [period_fill_one()], [period_fill_five()],
+#'   [period_fill_ten()]
 #'
 #' @examples
 #' labels <- factor(c("2020-2025", "2030-2035"))

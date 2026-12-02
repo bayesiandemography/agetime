@@ -32,7 +32,7 @@
 #' If `labels` has names, the result has the same names.
 #'
 #' @seealso
-#' Alternatives
+#' Related age functions
 #' - [age_set_order()]: Put age groups in order, rather than extracting
 #'   limits to sort by.
 #'

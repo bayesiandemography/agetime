@@ -9,7 +9,7 @@
 #' @return Factor with the same length as `labels`.
 #'
 #' @seealso
-#' Alternatives
+#' Related age functions
 #' - [age_is_open_right()]: Find age groups with no upper limit, rather
 #'   than creating one.
 #' - [age_coarsen()]: Merge age groups at any break points, not just at

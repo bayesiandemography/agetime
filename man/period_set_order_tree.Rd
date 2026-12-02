@@ -143,9 +143,17 @@ labels <- c("2015-2020", "2010-2015", "<2000", "2000-2010",
 period_set_order_tree(labels)
 }
 \seealso{
+Related period functions
 \itemize{
-\item \code{\link[=period_set_order]{period_set_order()}} Order periods by lower limit
-\item \code{\link[=age_set_order_tree]{age_set_order_tree()}} Age equivalent of \code{period_set_order_tree()}
-\item \code{\link[=cohort_set_order_tree]{cohort_set_order_tree()}} Cohort equivalent of \code{period_set_order_tree()}
+\item \code{\link[=period_set_order]{period_set_order()}}: Order periods by lower limit, for labels that
+do not form a reporting tree.
+\item \code{\link[=period_labels_tree]{period_labels_tree()}}: Create new labels for a reporting tree,
+rather than ordering existing ones.
+}
+
+Age and cohort versions
+\itemize{
+\item \code{\link[=age_set_order_tree]{age_set_order_tree()}}
+\item \code{\link[=cohort_set_order_tree]{cohort_set_order_tree()}}
 }
 }

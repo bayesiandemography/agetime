@@ -37,7 +37,7 @@
 #' @return Factor with the same length as `labels`.
 #'
 #' @seealso
-#' Alternatives
+#' Related age functions
 #' - [age_set_order()]: Order age groups by lower limit, for labels that
 #'   do not form a reporting tree.
 #' - [age_labels_tree()]: Create new labels for a reporting tree, rather

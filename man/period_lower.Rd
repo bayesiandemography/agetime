@@ -226,16 +226,17 @@ periods <- c(base = "2020", forecast = "2025-2030")
 period_lower(periods)
 }
 \seealso{
+Related period functions
 \itemize{
-\item \code{\link[=age_lower]{age_lower()}} Age equivalent of \code{period_lower()}
-\item \code{\link[=age_upper]{age_upper()}} Age equivalent of \code{period_upper()}
-\item \code{\link[=age_mid]{age_mid()}} Age equivalent of \code{period_mid()}
-\item \code{\link[=age_width]{age_width()}} Age equivalent of \code{period_width()}
-\item \code{\link[=age_interval]{age_interval()}} Age equivalent of \code{period_interval()}
-\item \code{\link[=cohort_lower]{cohort_lower()}} Cohort equivalent of \code{period_lower()}
-\item \code{\link[=cohort_upper]{cohort_upper()}} Cohort equivalent of \code{period_upper()}
-\item \code{\link[=cohort_mid]{cohort_mid()}} Cohort equivalent of \code{period_mid()}
-\item \code{\link[=cohort_width]{cohort_width()}} Cohort equivalent of \code{period_width()}
-\item \code{\link[=cohort_interval]{cohort_interval()}} Cohort equivalent of \code{period_interval()}
+\item \code{\link[=period_set_order]{period_set_order()}}: Put periods in order, rather than extracting
+limits to sort by.
+}
+
+Age and cohort versions
+\itemize{
+\item \code{\link[=age_lower]{age_lower()}}, \code{\link[=age_mid]{age_mid()}}, \code{\link[=age_upper]{age_upper()}}, \code{\link[=age_width]{age_width()}},
+\code{\link[=age_interval]{age_interval()}}
+\item \code{\link[=cohort_lower]{cohort_lower()}}, \code{\link[=cohort_mid]{cohort_mid()}}, \code{\link[=cohort_upper]{cohort_upper()}},
+\code{\link[=cohort_width]{cohort_width()}}, \code{\link[=cohort_interval]{cohort_interval()}}
 }
 }

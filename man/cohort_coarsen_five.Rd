@@ -199,13 +199,20 @@ cohort_coarsen_five(c("2010", "2020-2025"))
 cohort_coarsen_five(c("2010", "2020-2025"), open_left = TRUE)
 }
 \seealso{
+Related cohort functions
 \itemize{
-\item \code{\link[=cohort_coarsen]{cohort_coarsen()}} Coarsen to general cohorts
-\item \code{\link[=cohort_coarsen_to]{cohort_coarsen_to()}} Coarsen to an existing set of labels
-\item \code{\link[=age_coarsen_five]{age_coarsen_five()}} Age equivalent of \code{cohort_coarsen_five()}
-\item \code{\link[=age_coarsen_ten]{age_coarsen_ten()}} Age equivalent of \code{cohort_coarsen_ten()}
-\item \code{\link[=period_coarsen_five]{period_coarsen_five()}} Period equivalent of \code{cohort_coarsen_five()}
-\item \code{\link[=period_coarsen_ten]{period_coarsen_ten()}} Period equivalent of \code{cohort_coarsen_ten()}
-\item \code{\link[=cohort_fill]{cohort_fill()}} Add levels for intermediate cohorts
+\item \code{\link[=cohort_coarsen]{cohort_coarsen()}}: Coarsen to break points, rather than to five-
+or ten-year cohorts.
+\item \code{\link[=cohort_coarsen_to]{cohort_coarsen_to()}}: Coarsen to an existing set of labels, rather
+than to five- or ten-year cohorts.
+\item \code{\link[=cohort_fill]{cohort_fill()}}, \code{\link[=cohort_fill_one]{cohort_fill_one()}}, \code{\link[=cohort_fill_five]{cohort_fill_five()}},
+\code{\link[=cohort_fill_ten]{cohort_fill_ten()}}: Add cohorts that are missing, rather than
+merging existing ones.
+}
+
+Age and period versions
+\itemize{
+\item \code{\link[=age_coarsen_five]{age_coarsen_five()}}, \code{\link[=age_coarsen_ten]{age_coarsen_ten()}}, \code{\link[=age_coarsen_life]{age_coarsen_life()}}
+\item \code{\link[=period_coarsen_five]{period_coarsen_five()}}, \code{\link[=period_coarsen_ten]{period_coarsen_ten()}}
 }
 }

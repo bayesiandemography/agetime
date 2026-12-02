@@ -125,7 +125,7 @@ age_labels(
 age_labels_life(lower_last = 75)
 }
 \seealso{
-Alternatives
+Related age functions
 \itemize{
 \item \code{\link[=age_labels_tree]{age_labels_tree()}}: Create labels that mix detailed and broad age
 groups.

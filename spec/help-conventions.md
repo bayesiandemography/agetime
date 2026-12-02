@@ -10,9 +10,13 @@ the global CLAUDE.md ("See also sections").
 Up to two groups, always in this order, each introduced by a label in
 plain text, on its own line, with no colon:
 
-1. "Alternatives": functions that do a similar job in a different way.
+1. "Related age functions" on age pages; "Related period functions" on
+   period pages; "Related cohort functions" on cohort pages.
 2. "Period and cohort versions" on age pages; "Age and cohort versions"
    on period pages; "Age and period versions" on cohort pages.
+
+Naming the domain in the first label separates it clearly from the
+versions group.
 
 Labels are plain text because bold labels dominate the rendered page;
 position and indentation are enough. Every group has its label, even
@@ -30,7 +34,7 @@ sort labels), so See also does not try to anticipate the next task.
 
 ### Entries
 
-Alternatives entries are bullets: a link, a colon, then a
+Related-function entries are bullets: a link, a colon, then a
 short description that contrasts the target with the current page
 ("Check age labels in a data frame column, rather than the levels of a
 factor.").
@@ -54,9 +58,11 @@ page lists them, with one description covering them all:
 
 Never link functions on the current page.
 
-### Alternatives
+### Related functions
 
-Always include the pages that differ from the current page in one part
+Related functions are functions a reader might have wanted instead of,
+or might confuse with, the current one. They are not functions for the
+next step of a task. Always include the pages that differ from the current page in one part
 of the name:
 
 | Axis | Example |
@@ -66,7 +72,7 @@ of the name:
 | general / variant | `age_coarsen()` / `age_coarsen_five()`; `age_labels()` / `age_labels_tree()`; `age_set_order()` / `age_set_order_tree()` |
 | is / set | `age_is_open_right()` / `age_set_open_right()` |
 
-Add hand-picked alternatives whose names differ more, where a reader
+Add near neighbours in purpose whose names differ more, where a reader
 could plausibly have wanted them instead (e.g. `age_coarsen_to()` /
 `age_mapping()`; `age_diagnose_levels()` / `age_is_total()`).
 

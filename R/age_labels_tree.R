@@ -42,7 +42,7 @@
 #' @return Character vector.
 #'
 #' @seealso
-#' Alternatives
+#' Related age functions
 #' - [age_labels()], [age_labels_one()], [age_labels_five()],
 #'   [age_labels_ten()], [age_labels_life()]: Create labels with a single
 #'   level of detail.

@@ -181,5 +181,15 @@ period_df_coarsen_to(
 )
 }
 \seealso{
-\code{\link[=period_coarsen_to]{period_coarsen_to()}}, \code{\link[=age_df_coarsen_to]{age_df_coarsen_to()}}, \code{\link[=cohort_df_coarsen_to]{cohort_df_coarsen_to()}}
+Related period functions
+\itemize{
+\item \code{\link[=period_coarsen_to]{period_coarsen_to()}}: Coarsen a vector of labels, using a single
+set of target labels.
+}
+
+Age and cohort versions
+\itemize{
+\item \code{\link[=age_df_coarsen_to]{age_df_coarsen_to()}}
+\item \code{\link[=cohort_df_coarsen_to]{cohort_df_coarsen_to()}}
+}
 }

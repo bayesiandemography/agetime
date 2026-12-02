@@ -22,13 +22,17 @@
 #' If `labels` has names, the result has the same names.
 #'
 #' @seealso
-#' - [reporting_trees] Subtotals as broad groups in a reporting tree
-#' - [age_is_subtotal()] Age equivalent of `cohort_is_subtotal()`
-#' - [period_is_subtotal()] Period equivalent of `cohort_is_subtotal()`
-#' - [cohort_is_total()] Identify grand totals
-#' - [cohort_is_missing()] Identify missing cohort labels
-#' - [cohort_is_open_left()] Identify cohorts open on left
-#' - [cohort_is_open_right()] Identify cohorts open on right
+#' Related cohort functions
+#' - [cohort_is_total()]: Find labels for totals.
+#' - [cohort_is_missing()]: Find labels for missing values.
+#' - [cohort_is_open_left()], [cohort_is_open_right()]: Find cohorts
+#'   that are open on the left or right.
+#' - [cohort_diagnose_levels()], [cohort_assert_levels()]: Check the
+#'   whole set of levels, rather than finding individual labels.
+#'
+#' Age and period versions
+#' - [age_is_subtotal()]
+#' - [period_is_subtotal()]
 #'
 #' @examples
 #' labels <- c(

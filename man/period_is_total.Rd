@@ -126,10 +126,19 @@ df |>
   filter(!period_is_total(period))
 }
 \seealso{
+Related period functions
 \itemize{
-\item \code{\link[=age_is_total]{age_is_total()}} Age equivalent of \code{period_is_total()}
-\item \code{\link[=cohort_is_total]{cohort_is_total()}} Cohort equivalent of \code{period_is_total()}
-\item \code{\link[=period_is_subtotal]{period_is_subtotal()}} Identify subtotals
-\item \code{\link[=period_is_missing]{period_is_missing()}} Identify missing period labels
+\item \code{\link[=period_is_subtotal]{period_is_subtotal()}}: Find labels for subtotals.
+\item \code{\link[=period_is_missing]{period_is_missing()}}: Find labels for missing values.
+\item \code{\link[=period_is_open_left]{period_is_open_left()}}, \code{\link[=period_is_open_right]{period_is_open_right()}}: Find periods
+that are open on the left or right.
+\item \code{\link[=period_diagnose_levels]{period_diagnose_levels()}}, \code{\link[=period_assert_levels]{period_assert_levels()}}: Check the
+whole set of levels, rather than finding individual labels.
+}
+
+Age and cohort versions
+\itemize{
+\item \code{\link[=age_is_total]{age_is_total()}}
+\item \code{\link[=cohort_is_total]{cohort_is_total()}}
 }
 }

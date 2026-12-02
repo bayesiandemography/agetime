@@ -124,12 +124,17 @@ period_labels_tree(
 )
 }
 \seealso{
+Related period functions
 \itemize{
-\item \code{\link[=period_labels]{period_labels()}} Create labels without broad periods
-\item \code{\link[=period_set_order_tree]{period_set_order_tree()}} Order existing labels as a tree
-\item \code{\link[=period_df_diagnose_values]{period_df_diagnose_values()}} Check labels, including with
-\code{valid_tree = TRUE}
-\item \code{\link[=age_labels_tree]{age_labels_tree()}} Age equivalent of \code{period_labels_tree()}
-\item \code{\link[=cohort_labels_tree]{cohort_labels_tree()}} Cohort equivalent of \code{period_labels_tree()}
+\item \code{\link[=period_labels]{period_labels()}}, \code{\link[=period_labels_one]{period_labels_one()}}, \code{\link[=period_labels_five]{period_labels_five()}},
+\code{\link[=period_labels_ten]{period_labels_ten()}}: Create labels with a single level of detail.
+\item \code{\link[=period_set_order_tree]{period_set_order_tree()}}: Order existing labels as a reporting
+tree, rather than creating new ones.
+}
+
+Age and cohort versions
+\itemize{
+\item \code{\link[=age_labels_tree]{age_labels_tree()}}
+\item \code{\link[=cohort_labels_tree]{cohort_labels_tree()}}
 }
 }

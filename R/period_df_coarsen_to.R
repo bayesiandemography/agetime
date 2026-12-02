@@ -14,7 +14,14 @@
 #' @returns A data frame of the same class and size as `data`, with the
 #' selected column recoded as a factor.
 #'
-#' @seealso [period_coarsen_to()], [age_df_coarsen_to()], [cohort_df_coarsen_to()]
+#' @seealso
+#' Related period functions
+#' - [period_coarsen_to()]: Coarsen a vector of labels, using a single
+#'   set of target labels.
+#'
+#' Age and cohort versions
+#' - [age_df_coarsen_to()]
+#' - [cohort_df_coarsen_to()]
 #'
 #' @examples
 #' data <- data.frame(
