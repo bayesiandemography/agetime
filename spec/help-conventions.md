@@ -79,7 +79,8 @@ are visible. Do not write these names in help pages.
 
 ### Checking
 
-A script in `dev/` checks See also sections against these conventions:
+`dev/seealso/check-seealso.R` checks See also sections against these
+conventions (run after `devtools::document()`):
 group labels and order, version entries present and correct, no links
 to functions documented on the same page, and period and cohort pages
 mirroring age pages.
