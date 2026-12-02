@@ -446,6 +446,78 @@ Omitting `by` uses existing groups, or the whole dataset for ungrouped input. Su
 - [Check for gaps, overlaps, and other problems](#validate-labels)
 
 
+## Check labels that mix levels of detail {#validate-labels-tree}
+
+### Problem
+
+Your data mix levels of detail. Some records use 5-year age groups, some use broader groups such as `"15-64"`, and some have no age detail. Checking for overlaps fails, but you want to check that the labels fit together consistently.
+
+```{r validate-tree-problem, error = TRUE}
+census <- tibble(
+  age = c("0-4", "5-9", "10-14", "0-14", "15-64", "65+", "15+", "Missing"),
+  count = c(12, 9, 11, 3, 40, 7, 2, 1)
+)
+
+census |>
+  age_df_assert_values(age = age, no_overlap = TRUE)
+```
+
+### Solution
+
+Check that the labels form a reporting tree, using `valid_tree = TRUE`.
+
+```{r validate-tree-solution}
+census |>
+  age_df_assert_values(age = age, valid_tree = TRUE)
+```
+
+### Discussion
+
+In a reporting tree, broad age groups such as `"0-14"` divide exactly into narrower ones, such as `"0-4"`, `"5-9"`, and `"10-14"`. Age groups that overlap without one containing the other fail:
+
+```{r validate-tree-overlap, error = TRUE}
+df_overlap <- tibble(age = c("0-9", "10-19", "15-24", "25+"))
+df_overlap |>
+  age_df_assert_values(age = age, valid_tree = TRUE)
+```
+
+So do gaps among the most detailed age groups. When you check values, this includes age groups with no records:
+
+```{r validate-tree-gap, error = TRUE}
+df_gap <- tibble(age = c("0-4", "10-14", "0-14", "15+"))
+df_gap |>
+  age_df_assert_values(age = age, valid_tree = TRUE)
+```
+
+Unlike `no_overlap`, `valid_tree` allows repeated labels, and different labels for the same age group:
+
+```{r validate-tree-repeats}
+df_repeats <- tibble(age = c("0-4", "0-4", "0", "infant", "1-4", "5+"))
+df_repeats |>
+  age_df_assert_values(age = age, valid_tree = TRUE)
+```
+
+The `valid_tree` check ignores totals, and does not check where the age groups start or end. To check those too, add `no_total`, `has_zero`, or `has_open_right`:
+
+```{r validate-tree-span}
+census |>
+  age_df_assert_values(
+    age = age,
+    valid_tree = TRUE,
+    no_total = TRUE,
+    has_zero = TRUE,
+    has_open_right = TRUE
+  )
+```
+
+For more on reporting trees, see `?reporting_trees`.
+
+### See Also
+
+- [Check for gaps, overlaps, and other problems](#validate-labels)
+- [Drop totals from a dataset](#drop-totals)
+
+
 ## Check the levels of a factor {#validate-labels-levels}
 
 ### Problem

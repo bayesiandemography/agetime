@@ -226,7 +226,37 @@ df |>
 
 ### See Also
 
+- [Overlaps in data that mix levels of detail](#overlap-tree)
 - Cookbook: [Check labels within groups of a data frame](cookbook.html#validate-labels-groups)
+
+
+## Overlaps in data that mix levels of detail {#overlap-tree}
+
+### Problem
+
+`age_df_assert_values()` reports an overlap in data where some records
+use narrow age groups and others use broad ones.
+
+```{r tree-problem, error = TRUE}
+df <- tibble(age = c("0-4", "5-9", "10-14", "0-14", "15+"))
+df |>
+  age_df_assert_values(age = age, no_overlap = TRUE)
+```
+
+### Solution
+
+Check that the labels form a reporting tree, instead of checking for
+overlaps.
+
+```{r tree-solution}
+df |>
+  age_df_assert_values(age = age, valid_tree = TRUE)
+```
+
+### See Also
+
+- [Overlaps in a data frame with repeated age groups](#overlap-df)
+- Cookbook: [Check labels that mix levels of detail](cookbook.html#validate-labels-tree)
 
 
 ## Totals and missing values
