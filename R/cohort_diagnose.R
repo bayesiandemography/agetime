@@ -16,17 +16,6 @@
 #' - Having, or not having, totals, subtotals, or missing values
 #' - Having, or not having, open cohorts
 #'
-#' @section Presence and absence checks:
-#'
-#' Arguments starting with `no_` require absence; arguments starting with
-#' `has_` require at least one occurrence. `FALSE` means that the check
-#' is not requested. On empty input, `no_` checks pass and `has_` checks fail.
-#' A subtotal must be fully divided by two or more other intervals in the
-#' labels being checked. For factor levels, this includes unused levels;
-#' for observed-value checks, use [cohort_df_diagnose_values()].
-#'
-#' @inheritSection cohort_lower Rules for interpreting inputs
-#'
 #' @inheritParams cohort_lower
 #' @param no_overlap Check that no cohorts overlap.
 #' Different labels that describe the same interval,

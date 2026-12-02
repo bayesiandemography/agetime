@@ -144,17 +144,6 @@ Conditions include:
 complete or abridged \link[=life_table_ages]{life table}
 }
 }
-\section{Presence and absence checks}{
-
-
-Arguments starting with \code{no_} require absence; arguments starting with
-\code{has_} require at least one occurrence. \code{FALSE} means that the check
-is not requested. On empty input, \code{no_} checks pass and \code{has_} checks fail.
-A subtotal must be fully divided by two or more other intervals in the
-labels being checked. For factor levels, this includes unused levels;
-for observed-value checks, use \code{\link[=age_df_diagnose_values]{age_df_diagnose_values()}}.
-}
-
 \examples{
 fac <- factor(c("0-4", "5-9", "0-4", "5-9"))
 age_diagnose_levels(fac, no_gap = TRUE, no_overlap = TRUE)
