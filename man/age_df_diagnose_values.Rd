@@ -52,16 +52,12 @@ age_df_assert_values(
 \arguments{
 \item{data}{A data frame or tibble with unique, nonempty column names.}
 
-\item{age}{<\link[tidyselect:language]{tidy-select}> Select exactly one
-age column, for example \code{age} or \code{all_of(column_name)}.}
+\item{age}{The name of the column of \code{data} holding age labels,
+e.g. \code{age}. Uses \link[tidyselect:language]{tidy-select}.}
 
-\item{by}{<\link[tidyselect:language]{tidy-select}> Select grouping columns,
-for example \code{c(country, year, sex)}. Omit to use existing groups;
-explicitly supply \code{NULL} to check
-the whole dataset. The label column cannot be a grouping column.
-Grouping names \code{condition}, \code{passed}, and \code{comment} are reserved for
-diagnostic fields; rename such grouping columns before checking.
-A function that calls this one should supply \code{by} explicitly.}
+\item{by}{The names of the columns defining groups, e.g.
+\code{c(country, year, sex)}. Uses \link[tidyselect:language]{tidy-select}.
+See section \emph{Grouping} for details.}
 
 \item{no_overlap}{Check that no age groups overlap.
 Different labels that describe the same interval,
@@ -152,89 +148,87 @@ in error and warning messages.}
 \itemize{
 \item \code{age_df_diagnose_values()} returns an ungrouped tibble containing
 grouping columns followed by \code{condition} (character), \code{passed}
-(logical), and \code{comment} (character, \code{NA} on success). It includes each
-requested condition for each group, including successful checks.
+(logical), and \code{comment} (character, \code{NA} on success).
 \item \code{age_df_assert_values()} returns \code{data} identically and invisibly
-if all checks pass, or raises an error identifying the first failing
-group and its failed conditions.
+if all checks pass, or raises an error.
 }
-
-Parsing errors still abort diagnostics with \code{interpret_fail = "error"}.
-With \code{"warn"} or \code{"silent"}, structural checks passing does not guarantee
-that all labels were interpretable. Classification results are reused
-only within the current call, preserving repeated observations.
 }
 \description{
-Check values in a age column, separately within groups when required.
-Diagnostics return a flat report; assertions stop at the first failing
-group and otherwise return the original data frame invisibly.
+Check age labels in the column of a data frame. Checking can occur
+one group at a time.
+\itemize{
+\item \code{age_df_diagnose_values()} returns a tibble.
+\item \code{age_df_assert_values()} returns the original data frame, or an error
+if a check fails.
+}
 }
 \section{Grouping}{
 
-If \code{by} is omitted, use existing \code{\link[dplyr:group_by]{dplyr::group_by()}} groups, or check all
-rows together for ungrouped input. An explicitly supplied \code{by} replaces
-existing groups. Explicit \code{by = NULL} or \code{character(0)} checks all rows
-together, even for grouped input. Column arguments use
-\link[tidyselect:language]{tidyselect} semantics, including bare names,
-ranges, and selection helpers. Renaming columns is not supported.
 
-Groups appear in order of first observation. Missing keys match missing
-keys. Unused grouping-factor levels and empty groups are ignored.
-With omitted \code{by}, rowwise tibbles are checked one row at a time,
-retaining any identifier columns as report keys. Assertions preserve
-the original grouping, including when \code{by} overrides the checks.
+If \code{by} is supplied, then \code{by} defines the groups. If \code{by} is
+omitted and \code{data} has been grouped with \code{\link[dplyr:group_by]{dplyr::group_by()}},
+those groups are used. To turn off grouping, set \code{by = NULL}.
+Rowwise tibbles are checked one row at a time.
 }
 
-\section{Values and levels}{
+\section{Values versus levels}{
 
-Only observed values are checked; unused label-factor levels are ignored.
-Actual \code{NA} observations are included. Repeated interval labels within
-a group fail \code{no_overlap}; repeats across groups do not interact.
-To check a factor's declared classification, including unused levels,
+
+Only observed values are checked. Factor levels, if present,
+are ignored. To check factor levels,
 use \code{\link[=age_diagnose_levels]{age_diagnose_levels()}} or \code{\link[=age_assert_levels]{age_assert_levels()}}.
-
-\code{no_gap} checks coverage between the earliest and latest observed
-intervals. It does not require groups to have the same span or detect
-absent groups or missing end categories. Other checks retain the rules
-described in \code{\link[=age_diagnose_levels]{age_diagnose_levels()}}.
-
-For column names stored in character vectors, use
-\code{\link[tidyselect:all_of]{tidyselect::all_of()}} or \code{\link[tidyselect:any_of]{tidyselect::any_of()}}. A wrapper accepting
-selection expressions can forward them with \code{{{ }}}. To preserve inferred
-grouping, a wrapper must omit \code{by} when its own \code{by} is omitted.
-}
-
-\section{Empty inputs}{
-
-With no grouping, a zero-row frame represents one empty set of values:
-absence (\code{no_}) and \code{valid_tree} checks pass, and presence (\code{has_}) and
-\code{valid_life} checks fail. With grouping and no rows there are no observed
-groups, so the report is empty and assertions pass. With no checks requested, reports
-have zero rows; input validation and parsing still apply.
 }
 
 \examples{
-dat <- data.frame(country = c("A", "A", "B", "B"),
-                  age = c("0-4", "10-14", "0-4", "5-9"))
+dat <- data.frame(
+  country = c("A", "A", "B", "B"),
+  age = c("0-4", "10-14", "0-4", "5-9")
+)
 report <- age_df_diagnose_values(
-  dat, age = age, by = country, no_gap = TRUE, no_overlap = TRUE
+  dat,
+  age = age,
+  by = country,
+  no_gap = TRUE,
+  no_overlap = TRUE
 )
 report[!report$passed, ]
 
 dat$age <- c("0-4", "5-9", "0-4", "5-9")
-dat |> age_df_assert_values(age = age, by = country, no_gap = TRUE)
+dat |>
+  age_df_assert_values(
+    age = age,
+    by = country,
+    no_gap = TRUE
+  )
 
 ## check a full life-table age classification within each country
-dat <- data.frame(country = rep(c("A", "B"), each = 4),
-                  age = rep(c("0", "1-4", "5-9", "10+"), 2))
-age_df_assert_values(dat, age = age, by = country, valid_life = TRUE)
+dat <- data.frame(
+  country = rep(c("A", "B"), each = 4),
+  age = rep(c("0", "1-4", "5-9", "10+"), 2)
+)
+age_df_assert_values(
+  dat,
+  age = age,
+  by = country,
+  valid_life = TRUE
+)
 
+## use 'group_by' to define groups
 library(dplyr, warn.conflicts = FALSE)
 dat |>
   group_by(country) |>
-  age_df_diagnose_values(age = age, no_overlap = TRUE)
+  age_df_diagnose_values(
+    age = age,
+    no_overlap = TRUE
+  )
 }
 \seealso{
-\code{\link[=age_diagnose_levels]{age_diagnose_levels()}}, \code{\link[=age_assert_levels]{age_assert_levels()}},
-\code{\link[=age_df_coarsen_to]{age_df_coarsen_to()}}
+\itemize{
+\item \code{\link[=age_diagnose_levels]{age_diagnose_levels()}} Diagnoses for age factor levels
+\item \code{\link[=age_assert_levels]{age_assert_levels()}} Assertions for age factor levels
+\item \code{\link[=period_df_diagnose_values]{period_df_diagnose_values()}} Diagnoses for period observed values
+\item \code{\link[=period_df_assert_values]{period_df_assert_values()}} Assertions for period observed values
+\item \code{\link[=cohort_df_diagnose_values]{cohort_df_diagnose_values()}} Diagnoses for cohort observed values
+\item \code{\link[=cohort_df_assert_values]{cohort_df_assert_values()}} Assertions for cohort observed values
+}
 }

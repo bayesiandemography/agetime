@@ -1,96 +1,86 @@
 #' Check Observed Period Labels in a Data Frame
 #'
-#' Check values in a period column, separately within groups when required.
-#' Diagnostics return a flat report; assertions stop at the first failing
-#' group and otherwise return the original data frame invisibly.
+#' @description
+#' Check period labels in the column of a data frame. Checking can occur
+#' one group at a time.
+#'
+#' - `period_df_diagnose_values()` returns a tibble.
+#' - `period_df_assert_values()` returns the original data frame, or an error
+#' if a check fails.
 #'
 #' @section Grouping:
-#' If `by` is omitted, use existing [dplyr::group_by()] groups, or check all
-#' rows together for ungrouped input. An explicitly supplied `by` replaces
-#' existing groups. Explicit `by = NULL` or `character(0)` checks all rows
-#' together, even for grouped input. Column arguments use
-#' [tidyselect][tidyselect::language] semantics, including bare names,
-#' ranges, and selection helpers. Renaming columns is not supported.
 #'
-#' Groups appear in order of first observation. Missing keys match missing
-#' keys. Unused grouping-factor levels and empty groups are ignored.
-#' With omitted `by`, rowwise tibbles are checked one row at a time,
-#' retaining any identifier columns as report keys. Assertions preserve
-#' the original grouping, including when `by` overrides the checks.
+#' If `by` is supplied, then `by` defines the groups. If `by` is
+#' omitted and `data` has been grouped with [dplyr::group_by()],
+#' those groups are used. To turn off grouping, set `by = NULL`.
+#' Rowwise tibbles are checked one row at a time.
 #'
-#' @section Values and levels:
-#' Only observed values are checked; unused label-factor levels are ignored.
-#' Actual `NA` observations are included. Repeated interval labels within
-#' a group fail `no_overlap`; repeats across groups do not interact.
-#' To check a factor's declared classification, including unused levels,
+#' @section Values versus levels:
+#'
+#' Only observed values are checked. Factor levels, if present,
+#' are ignored. To check factor levels,
 #' use [period_diagnose_levels()] or [period_assert_levels()].
 #'
-#' `no_gap` checks coverage between the earliest and latest observed
-#' intervals. It does not require groups to have the same span or detect
-#' absent groups or missing end categories. Other checks retain the rules
-#' described in [period_diagnose_levels()].
-#'
-#' For column names stored in character vectors, use
-#' [tidyselect::all_of()] or [tidyselect::any_of()]. A wrapper accepting
-#' selection expressions can forward them with `{{ }}`. To preserve inferred
-#' grouping, a wrapper must omit `by` when its own `by` is omitted.
-#'
-#' @section Empty inputs:
-#' With no grouping, a zero-row frame represents one empty set of values:
-#' absence (`no_`) and validity checks pass, and presence (`has_`) checks
-#' fail. With grouping and no rows there are no observed groups, so the
-#' report is empty and assertions pass. With no checks requested, reports
-#' have zero rows; input validation and parsing still apply.
-#'
 #' @param data A data frame or tibble with unique, nonempty column names.
-#' @param period <[tidy-select][tidyselect::language]> Select exactly one
-#' period column, for example `period` or `all_of(column_name)`.
-#' @param by <[tidy-select][tidyselect::language]> Select grouping columns,
-#' for example `c(country, year, sex)`. Omit to use existing groups;
-#' explicitly supply `NULL` to check
-#' the whole dataset. The label column cannot be a grouping column.
-#' Grouping names `condition`, `passed`, and `comment` are reserved for
-#' diagnostic fields; rename such grouping columns before checking.
-#' A function that calls this one should supply `by` explicitly.
+#' @param period The name of the column of `data` holding period labels,
+#' e.g. `period`. Uses [tidy-select][tidyselect::language].
+#' @param by The names of the columns defining groups, e.g.
+#' `c(country, year, sex)`. Uses [tidy-select][tidyselect::language].
+#' See section *Grouping* for details.
 #' @inheritParams period_diagnose_levels
 #' @param data_arg For developers. Name of `data` used in messages. Defaults to the supplied
 #' expression. Selected-column messages append the column name.
 #' @returns
 #' - `period_df_diagnose_values()` returns an ungrouped tibble containing
 #'   grouping columns followed by `condition` (character), `passed`
-#'   (logical), and `comment` (character, `NA` on success). It includes each
-#'   requested condition for each group, including successful checks.
+#'   (logical), and `comment` (character, `NA` on success).
 #' - `period_df_assert_values()` returns `data` identically and invisibly
-#'   if all checks pass, or raises an error identifying the first failing
-#'   group and its failed conditions.
+#'   if all checks pass, or raises an error.
 #'
-#' Parsing errors still abort diagnostics with `interpret_fail = "error"`.
-#' With `"warn"` or `"silent"`, structural checks passing does not guarantee
-#' that all labels were interpretable. Classification results are reused
-#' only within the current call, preserving repeated observations.
+#' @seealso
+#' - [period_diagnose_levels()] Diagnoses for period factor levels
+#' - [period_assert_levels()] Assertions for period factor levels
+#' - [age_df_diagnose_values()] Diagnoses for age observed values
+#' - [age_df_assert_values()] Assertions for age observed values
+#' - [cohort_df_diagnose_values()] Diagnoses for cohort observed values
+#' - [cohort_df_assert_values()] Assertions for cohort observed values
 #'
-#' @seealso [period_diagnose_levels()], [period_assert_levels()],
-#'   [period_df_coarsen_to()]
 #' @inheritSection period_lower Rules for interpreting inputs
 #'
 #' @section Interpretation messages:
 #' Default multi-year interpretation advice is emitted at most once per
 #' call, considering observed labels rather than unused factor levels.
+#'
 #' @examples
-#' dat <- data.frame(country = c("A", "A", "B", "B"),
-#'                   period = c("2020-2025", "2030-2035", "2020-2025", "2025-2030"))
+#' dat <- data.frame(
+#'   country = c("A", "A", "B", "B"),
+#'   period = c("2020-2025", "2030-2035", "2020-2025", "2025-2030")
+#' )
 #' report <- period_df_diagnose_values(
-#'   dat, period = period, by = country, no_gap = TRUE, no_overlap = TRUE
+#'   dat,
+#'   period = period,
+#'   by = country,
+#'   no_gap = TRUE,
+#'   no_overlap = TRUE
 #' )
 #' report[!report$passed, ]
 #'
 #' dat$period <- c("2020-2025", "2025-2030", "2020-2025", "2025-2030")
-#' dat |> period_df_assert_values(period = period, by = country, no_gap = TRUE)
+#' dat |>
+#'   period_df_assert_values(
+#'     period = period,
+#'     by = country,
+#'     no_gap = TRUE
+#'   )
 #'
+#' ## use 'group_by' to define groups
 #' library(dplyr, warn.conflicts = FALSE)
 #' dat |>
 #'   group_by(country) |>
-#'   period_df_diagnose_values(period = period, no_overlap = TRUE)
+#'   period_df_diagnose_values(
+#'     period = period,
+#'     no_overlap = TRUE
+#'   )
 #' @export
 period_df_diagnose_values <- function(
   data,
