@@ -5,8 +5,8 @@
 \title{Age Groups for Life Tables}
 \description{
 \href{https://en.wikipedia.org/wiki/Life_table}{Life tables} summarise mortality
-by age. Demographers refer to 'complete'
-and 'abridged' life tables. Age groups for
+by age. Demographers refer to \emph{complete}
+and \emph{abridged} life tables. Age groups for
 abridged life tables need special treatment.
 }
 \section{Complete and abridged life tables}{
@@ -51,10 +51,10 @@ age groups \code{"0"} and \code{"1-4"}.\tabular{ll}{
 Checking functions \code{\link[=age_diagnose_levels]{age_diagnose_levels()}},
 \code{\link[=age_assert_levels]{age_assert_levels()}}, \code{\link[=age_df_diagnose_values]{age_df_diagnose_values()}},
 and \code{\link[=age_df_assert_values]{age_df_assert_values()}} all have
-\code{valid_life} arguments. When \code{valid_life = TRUE},
+\code{valid_life} arguments. When \code{valid_life} is \code{TRUE},
 these functions check that age groups
 are valid for complete or abridged life tables.
-They reject other age groups, such as \code{"0-4"}.
+They reject other age groups such as \code{"0-4"}.
 }
 
 \examples{

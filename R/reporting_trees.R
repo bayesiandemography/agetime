@@ -13,7 +13,7 @@
 #' provide no age detail at all.
 #'
 #' \pkg{agetime} represents hierarchical reporting
-#' structures using a 'reporting tree'.
+#' structures using a *reporting tree*.
 #' A small example for age is:
 #'
 #' ```

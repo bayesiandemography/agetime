@@ -18,7 +18,7 @@ while others use 15-year age groups, and others
 provide no age detail at all.
 
 \pkg{agetime} represents hierarchical reporting
-structures using a 'reporting tree'.
+structures using a \emph{reporting tree}.
 A small example for age is:
 
 \if{html}{\out{<div class="sourceCode">}}\preformatted{                      Missing

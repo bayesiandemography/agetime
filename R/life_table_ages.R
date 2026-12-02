@@ -1,8 +1,8 @@
 #' Age Groups for Life Tables
 #'
 #' [Life tables](https://en.wikipedia.org/wiki/Life_table) summarise mortality
-#' by age. Demographers refer to 'complete'
-#' and 'abridged' life tables. Age groups for
+#' by age. Demographers refer to *complete*
+#' and *abridged* life tables. Age groups for
 #' abridged life tables need special treatment.
 #'
 #' @section Complete and abridged life tables:
@@ -44,10 +44,10 @@
 #' Checking functions [age_diagnose_levels()],
 #' [age_assert_levels()], [age_df_diagnose_values()],
 #' and [age_df_assert_values()] all have
-#' `valid_life` arguments. When `valid_life = TRUE`,
+#' `valid_life` arguments. When `valid_life` is `TRUE`,
 #' these functions check that age groups
 #' are valid for complete or abridged life tables.
-#' They reject other age groups, such as `"0-4"`.
+#' They reject other age groups such as `"0-4"`.
 #'
 #' @examples
 #' ## create labels
