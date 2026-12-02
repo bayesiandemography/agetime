@@ -41,7 +41,7 @@ test_that("valid_tree fails when labels overlap without nesting", {
   expect_false(ans$passed)
   expect_identical(
     ans$comment,
-    "Example: '10-19' and '15-24' overlap, but neither contains the other"
+    'Example: "10-19" and "15-24" overlap, but neither contains the other'
   )
 })
 
@@ -50,7 +50,7 @@ test_that("valid_tree fails with gap between leaves", {
   expect_false(ans$passed)
   expect_identical(
     ans$comment,
-    "Example: gap among most detailed age groups between '5-9' and '15-19'"
+    'Example: gap among most detailed age groups between "5-9" and "15-19"'
   )
 })
 
@@ -59,7 +59,7 @@ test_that("valid_tree fails when leaves do not reach upper limit of node", {
   expect_false(ans$passed)
   expect_identical(
     ans$comment,
-    "Example: most detailed age groups do not reach upper limit of '0-14'"
+    'Example: most detailed age groups do not reach upper limit of "0-14"'
   )
 })
 
@@ -68,7 +68,7 @@ test_that("valid_tree fails when leaves do not reach lower limit of node", {
   expect_false(ans$passed)
   expect_identical(
     ans$comment,
-    "Example: most detailed age groups do not reach lower limit of '5-14'"
+    'Example: most detailed age groups do not reach lower limit of "5-14"'
   )
 })
 
@@ -76,12 +76,12 @@ test_that("valid_tree comment names narrowest node containing gap", {
   ans <- valid_tree_row(c("0-4", "5-9", "0-14", "0-19", "15-19"))
   expect_identical(
     ans$comment,
-    "Example: gap among most detailed age groups between '5-9' and '15-19'"
+    'Example: gap among most detailed age groups between "5-9" and "15-19"'
   )
   ans <- valid_tree_row(c("0-4", "5-9", "0-14", "0+"))
   expect_identical(
     ans$comment,
-    "Example: most detailed age groups do not reach upper limit of '0+'"
+    'Example: most detailed age groups do not reach upper limit of "0+"'
   )
 })
 
@@ -90,8 +90,8 @@ test_that("valid_tree ignores totals, but adds hint when it fails", {
   ans <- valid_tree_row(c("0-4", "5-9", "0-14", "Total"))
   expect_identical(
     ans$comment,
-    paste("Example: most detailed age groups do not reach upper limit of '0-14'.",
-          "If a total means age not stated, recode it to 'Missing'")
+    paste('Example: most detailed age groups do not reach upper limit of "0-14".',
+          'If a total means age not stated, recode it to "Missing"')
   )
 })
 
@@ -138,7 +138,7 @@ test_that("valid_tree works for periods, including open left", {
                                 interpret_multi = "below_upper"))
   expect_identical(
     ans$comment,
-    "Example: gap among most detailed periods between '2000-2009' and '2015-2019'"
+    'Example: gap among most detailed periods between "2000-2009" and "2015-2019"'
   )
 })
 
@@ -152,7 +152,7 @@ test_that("valid_tree works for cohorts, including open left", {
                                 interpret_multi = "below_upper"))
   expect_identical(
     ans$comment,
-    "Example: gap among most detailed cohorts between '<1950' and '1955-1959'"
+    'Example: gap among most detailed cohorts between "<1950" and "1955-1959"'
   )
   expect_identical(
     cohort_assert_levels(factor(x), valid_tree = TRUE, interpret_multi = "below_upper"),

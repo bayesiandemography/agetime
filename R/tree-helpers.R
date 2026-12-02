@@ -113,7 +113,7 @@ tree_diagnose_comment <- function(m, label_keep, noun) {
   pairs <- tree_find_partial_overlaps(m)
   if (nrow(pairs) > 0L) {
     return(sprintf(
-      "Example: '%s' and '%s' overlap, but neither contains the other",
+      "Example: \"%s\" and \"%s\" overlap, but neither contains the other",
       label_keep(pairs[1L, 1L]), label_keep(pairs[1L, 2L])
     ))
   }
@@ -134,7 +134,7 @@ tree_diagnose_comment <- function(m, label_keep, noun) {
   if (lower[[i_leaf[[1L]]]] > span_lower) {
     i_node <- find_container(span_lower, lower[[i_leaf[[1L]]]])
     return(sprintf(
-      "Example: most detailed %s do not reach lower limit of '%s'",
+      "Example: most detailed %s do not reach lower limit of \"%s\"",
       noun, label_keep(i_node)
     ))
   }
@@ -145,7 +145,7 @@ tree_diagnose_comment <- function(m, label_keep, noun) {
     if (any(is_gap)) {
       k <- match(TRUE, is_gap)
       return(sprintf(
-        "Example: gap among most detailed %s between '%s' and '%s'",
+        "Example: gap among most detailed %s between \"%s\" and \"%s\"",
         noun, label_keep(i_leaf[[k]]), label_keep(i_leaf[[k + 1L]])
       ))
     }
@@ -153,7 +153,7 @@ tree_diagnose_comment <- function(m, label_keep, noun) {
   if (upper[[i_leaf[[n_leaf]]]] < span_upper) {
     i_node <- find_container(upper[[i_leaf[[n_leaf]]]], span_upper)
     return(sprintf(
-      "Example: most detailed %s do not reach upper limit of '%s'",
+      "Example: most detailed %s do not reach upper limit of \"%s\"",
       noun, label_keep(i_node)
     ))
   }

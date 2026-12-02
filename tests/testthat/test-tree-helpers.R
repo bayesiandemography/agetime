@@ -95,13 +95,13 @@ test_that("tree_diagnose_comment() reports first problem, in order of checks", {
   lab <- function(k) c("a", "b", "c", "d")[[k]]
   ## overlap reported ahead of gap
   m <- rbind(c(0, 10), c(5, 15), c(20, 25), c(0, 25))
-  expect_match(tree_diagnose_comment(m, lab, "age groups"), "'a' and 'b' overlap")
+  expect_match(tree_diagnose_comment(m, lab, "age groups"), '"a" and "b" overlap')
   ## lower limit ahead of gap
   m <- rbind(c(5, 10), c(15, 20), c(0, 20))
-  expect_match(tree_diagnose_comment(m, lab, "age groups"), "lower limit of 'c'")
+  expect_match(tree_diagnose_comment(m, lab, "age groups"), 'lower limit of "c"')
   ## gap ahead of upper limit
   m <- rbind(c(0, 5), c(10, 15), c(0, 20))
-  expect_match(tree_diagnose_comment(m, lab, "age groups"), "between 'a' and 'b'")
+  expect_match(tree_diagnose_comment(m, lab, "age groups"), 'between "a" and "b"')
 })
 
 test_that("tree_diagnose_comment() treats equal leaves as one leaf", {

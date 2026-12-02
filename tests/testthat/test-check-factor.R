@@ -150,7 +150,7 @@ test_that("failure comments name levels or values", {
   )
   expect_match(
     diagnostic_details(age_df_diagnose_values(data.frame(age = c("0", "0")), age = "age", no_overlap = TRUE))$comment,
-    "among values: '0' appears 2 times"
+    'among values: "0" appears 2 times'
   )
 })
 

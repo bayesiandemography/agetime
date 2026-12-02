@@ -93,7 +93,7 @@ test_that("no_overlap check fails for overlapping age groups", {
 test_that("no_overlap check fails for synonyms describing the same interval", {
   val <- age_df_diagnose_values(data.frame(age = c("0", "infant", "1-4", "5+")), age = "age", no_overlap = TRUE)
   expect_diagnose_result(val, "no_overlap", FALSE)
-  expect_match(diagnostic_details(val)$comment, "'0' and 'infant' describe the same interval")
+  expect_match(diagnostic_details(val)$comment, '"0" and "infant" describe the same interval')
   val <- age_df_diagnose_values(data.frame(age = c("0-4", "0 to 4", "5+")), age = "age", no_overlap = TRUE)
   expect_diagnose_result(val, "no_overlap", FALSE)
   val <- cohort_df_diagnose_values(data.frame(cohort = c("<2000", "before 2000", "2000-2004")), cohort = "cohort", no_overlap = TRUE, interpret_multi = "at_upper")
@@ -171,14 +171,14 @@ test_that("no_missing check quotes the missing label as supplied", {
   val <- age_df_diagnose_values(data.frame(age = c("0-4", "Not stated")), age = "age", no_missing = TRUE)
   expect_identical(
     diagnostic_details(val)$comment,
-    "Values include missing value: 'Not stated'"
+    'Values include missing value: "Not stated"'
   )
   val <- age_df_diagnose_values(data.frame(age = c("0-4", NA)), age = "age", no_missing = TRUE)
-  expect_identical(diagnostic_details(val)$comment, "Values include missing value: 'NA'")
+  expect_identical(diagnostic_details(val)$comment, "Values include missing value: NA")
   val <- age_diagnose_levels(factor("0-4", levels = c("0-4", "Unknown")), no_missing = TRUE)
   expect_identical(
     diagnostic_details(val)$comment,
-    "Levels include missing value: 'Unknown'"
+    'Levels include missing value: "Unknown"'
   )
 })
 
@@ -225,7 +225,7 @@ test_that("no_open_right check passes when all age groups are closed", {
 test_that("no_open_right check fails when x includes an open age group", {
   val <- age_df_diagnose_values(data.frame(age = c("0-4", "5+")), age = "age", no_open_right = TRUE)
   expect_diagnose_result(val, "no_open_right", FALSE)
-  expect_match(diagnostic_details(val)$comment, "'5\\+'")
+  expect_match(diagnostic_details(val)$comment, '"5\\+"')
 })
 
 test_that("no_open_right check does not treat totals or NA as open", {
@@ -391,11 +391,11 @@ test_that("has_* comments name an interval, not a total", {
   val <- period_df_diagnose_values(data.frame(period = c("Total", "2020-2025")), period = "period", has_open_left = TRUE)
   expect_identical(
     diagnostic_details(val)$comment,
-    "Lowest interval among values: '2020-2025'"
+    'Lowest interval among values: "2020-2025"'
   )
   val <- age_df_diagnose_values(data.frame(age = c("Total", "5-9")), age = "age", has_open_right = TRUE)
   expect_identical(
     diagnostic_details(val)$comment,
-    "Highest interval among values: '5-9'"
+    'Highest interval among values: "5-9"'
   )
 })

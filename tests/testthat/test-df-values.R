@@ -228,3 +228,14 @@ test_that("time interpretation advice occurs once and ignores unused levels", {
     }
   }
 })
+
+test_that("repeated labels are reported as a fact, without advice", {
+  dat <- data.frame(age = c("0-4", "5-9", "0-4", "5-9"))
+  expect_snapshot(age_df_assert_values(dat, age, no_overlap = TRUE),
+                  error = TRUE)
+  wrapper <- function(data) {
+    age_df_assert_values(data, age, no_overlap = TRUE,
+                         call = rlang::current_env())
+  }
+  expect_snapshot(wrapper(dat), error = TRUE)
+})

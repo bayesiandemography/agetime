@@ -5,7 +5,7 @@
     Condition
       Error in `age_set_order_tree()`:
       ! Age groups do not form a tree.
-      x '10-19' and '15-24' overlap, but neither contains the other.
+      x "10-19" and "15-24" overlap, but neither contains the other.
 
 # age_set_order_tree() error lists at most three pairs
 
@@ -14,9 +14,9 @@
     Condition
       Error in `age_set_order_tree()`:
       ! Age groups do not form a tree.
-      x '0-4' and '3-7' overlap, but neither contains the other.
-      x '0-4' and '2-6' overlap, but neither contains the other.
-      x '10-19' and '15-24' overlap, but neither contains the other.
+      x "0-4" and "3-7" overlap, but neither contains the other.
+      x "0-4" and "2-6" overlap, but neither contains the other.
+      x "10-19" and "15-24" overlap, but neither contains the other.
       x ...and 5 more pairs.
 
 # age_set_order_tree() throws error with totals
@@ -48,7 +48,7 @@
     Condition
       Error in `period_set_order_tree()`:
       ! Periods do not form a tree.
-      x '2000-2010' and '2005-2015' overlap, but neither contains the other.
+      x "2000-2010" and "2005-2015" overlap, but neither contains the other.
 
 ---
 

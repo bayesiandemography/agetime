@@ -69,12 +69,13 @@ inner_levels_set_order_tree <- function(labels,
   n_pairs <- nrow(pairs)
   if (n_pairs > 0L) {
     n_show <- min(n_pairs, 3L)
-    msg_pairs <- vapply(seq_len(n_show), function(k) {
-      lab1 <- label_for_row(i_valid[[pairs[k, 1L]]])
-      lab2 <- label_for_row(i_valid[[pairs[k, 2L]]])
-      sprintf("'%s' and '%s' overlap, but neither contains the other.",
-              lab1, lab2)
-    }, "")
+    lab1 <- vapply(seq_len(n_show),
+                   function(k) label_for_row(i_valid[[pairs[k, 1L]]]), "")
+    lab2 <- vapply(seq_len(n_show),
+                   function(k) label_for_row(i_valid[[pairs[k, 2L]]]), "")
+    msg_pairs <- paste0("{.val {lab1[[", seq_len(n_show), "]]}} and ",
+                        "{.val {lab2[[", seq_len(n_show), "]]}} overlap, ",
+                        "but neither contains the other.")
     names(msg_pairs) <- rep("x", n_show)
     msg <- c("{noun} do not form a tree.", msg_pairs)
     n_more <- n_pairs - n_show
