@@ -85,12 +85,18 @@ age_labels_tree(
 )
 }
 \seealso{
+Alternatives
 \itemize{
-\item \code{\link[=age_labels]{age_labels()}} Create labels without broad age groups
-\item \code{\link[=age_set_order_tree]{age_set_order_tree()}} Order existing labels as a tree
-\item \code{\link[=age_df_diagnose_values]{age_df_diagnose_values()}} Check labels, including with
-\code{valid_tree = TRUE}
-\item \code{\link[=period_labels_tree]{period_labels_tree()}} Period equivalent of \code{age_labels_tree()}
-\item \code{\link[=cohort_labels_tree]{cohort_labels_tree()}} Cohort equivalent of \code{age_labels_tree()}
+\item \code{\link[=age_labels]{age_labels()}}, \code{\link[=age_labels_one]{age_labels_one()}}, \code{\link[=age_labels_five]{age_labels_five()}},
+\code{\link[=age_labels_ten]{age_labels_ten()}}, \code{\link[=age_labels_life]{age_labels_life()}}: Create labels with a single
+level of detail.
+\item \code{\link[=age_set_order_tree]{age_set_order_tree()}}: Order existing labels as a reporting tree,
+rather than creating new ones.
+}
+
+Period and cohort versions
+\itemize{
+\item \code{\link[=period_labels_tree]{period_labels_tree()}}
+\item \code{\link[=cohort_labels_tree]{cohort_labels_tree()}}
 }
 }

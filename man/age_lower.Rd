@@ -119,8 +119,15 @@ pop <- c(young = "0-14", working = "15-64", old = "65+")
 age_lower(pop)
 }
 \seealso{
+Alternatives
 \itemize{
-\item \code{\link[=period_lower]{period_lower()}} Period equivalent of \code{age_lower()}
-\item \code{\link[=cohort_lower]{cohort_lower()}} Cohort equivalent of \code{age_lower()}
+\item \code{\link[=age_set_order]{age_set_order()}}: Put age groups in order, rather than extracting
+limits to sort by.
+}
+
+Period and cohort versions
+\itemize{
+\item \code{\link[=period_lower]{period_lower()}}, \code{\link[=period_mid]{period_mid()}}, \code{\link[=period_upper]{period_upper()}}, \code{\link[=period_width]{period_width()}}, \code{\link[=period_interval]{period_interval()}}
+\item \code{\link[=cohort_lower]{cohort_lower()}}, \code{\link[=cohort_mid]{cohort_mid()}}, \code{\link[=cohort_upper]{cohort_upper()}}, \code{\link[=cohort_width]{cohort_width()}}, \code{\link[=cohort_interval]{cohort_interval()}}
 }
 }

@@ -96,13 +96,20 @@ age_coarsen_five(labels_no_open)
 age_coarsen_five(labels_no_open, open_right = TRUE)
 }
 \seealso{
+Alternatives
 \itemize{
-\item \code{\link[=age_coarsen]{age_coarsen()}} Coarsen to general age groups
-\item \code{\link[=age_coarsen_to]{age_coarsen_to()}} Coarsen to an existing set of labels
-\item \code{\link[=period_coarsen_five]{period_coarsen_five()}} Period equivalent of \code{age_coarsen_five()}
-\item \code{\link[=period_coarsen_ten]{period_coarsen_ten()}} Period equivalent of \code{age_coarsen_ten()}
-\item \code{\link[=cohort_coarsen_five]{cohort_coarsen_five()}} Cohort equivalent of \code{age_coarsen_five()}
-\item \code{\link[=cohort_coarsen_ten]{cohort_coarsen_ten()}} Cohort equivalent of \code{age_coarsen_ten()}
-\item \code{\link[=age_fill]{age_fill()}} Add levels for intermediate age groups
+\item \code{\link[=age_coarsen]{age_coarsen()}}: Coarsen to break points, rather than to standard
+age groups.
+\item \code{\link[=age_coarsen_to]{age_coarsen_to()}}: Coarsen to an existing set of labels, rather
+than to standard age groups.
+\item \code{\link[=age_fill]{age_fill()}}, \code{\link[=age_fill_one]{age_fill_one()}}, \code{\link[=age_fill_five]{age_fill_five()}}, \code{\link[=age_fill_ten]{age_fill_ten()}},
+\code{\link[=age_fill_life]{age_fill_life()}}: Add age groups that are missing, rather than
+merging existing ones.
+}
+
+Period and cohort versions
+\itemize{
+\item \code{\link[=period_coarsen_five]{period_coarsen_five()}}, \code{\link[=period_coarsen_ten]{period_coarsen_ten()}}
+\item \code{\link[=cohort_coarsen_five]{cohort_coarsen_five()}}, \code{\link[=cohort_coarsen_ten]{cohort_coarsen_ten()}}
 }
 }

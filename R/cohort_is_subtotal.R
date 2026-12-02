@@ -10,6 +10,8 @@
 #' Subtotals are distinct from grand total labels such as `"Total"` or `"All"`,
 #' which are identified by [cohort_is_total()].
 #'
+#' In a [reporting tree][reporting_trees], subtotals are the broader groups.
+#'
 #' If `labels` is a factor, unused levels are ignored.
 #'
 #' @inheritSection cohort_lower Rules for interpreting inputs

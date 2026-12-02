@@ -10,6 +10,8 @@
 #' Subtotals are distinct from grand total labels such as `"Total"` or `"All"`,
 #' which are identified by [age_is_total()].
 #'
+#' In a [reporting tree][reporting_trees], subtotals are the broader groups.
+#'
 #' If `labels` is a factor, unused levels are ignored.
 #'
 #' @inheritParams age_lower
@@ -18,12 +20,16 @@
 #' If `labels` has names, the result has the same names.
 #'
 #' @seealso
-#' - [reporting_trees] Subtotals as broad groups in a reporting tree
-#' - [period_is_subtotal()] Period equivalent of `age_is_subtotal()`
-#' - [cohort_is_subtotal()] Cohort equivalent of `age_is_subtotal()`
-#' - [age_is_total()] Identify grand totals
-#' - [age_is_missing()] Identify missing age group labels
-#' - [age_is_open_right()] Identify age groups open on right
+#' Alternatives
+#' - [age_is_total()]: Find labels for totals.
+#' - [age_is_missing()]: Find labels for missing values.
+#' - [age_is_open_right()]: Find age groups with no upper limit.
+#' - [age_diagnose_levels()], [age_assert_levels()]: Check the whole
+#'   set of levels, rather than finding individual labels.
+#'
+#' Period and cohort versions
+#' - [period_is_subtotal()]
+#' - [cohort_is_subtotal()]
 #'
 #' @examples
 #' labels <- c(

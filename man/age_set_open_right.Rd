@@ -42,11 +42,17 @@ age_set_open_right(labels, at = 50)
 age_set_open_right(c("0-4", "60-64"), at = 70)
 }
 \seealso{
+Alternatives
 \itemize{
-\item \code{\link[=period_set_open_left]{period_set_open_left()}} Specify period open on left
-\item \code{\link[=period_set_open_right]{period_set_open_right()}} Specify period open on right
-\item \code{\link[=cohort_set_open_left]{cohort_set_open_left()}} Specify cohort open on left
-\item \code{\link[=cohort_set_open_right]{cohort_set_open_right()}} Specify cohort open on right
-\item \code{\link[=age_is_open_right]{age_is_open_right()}} Identify age groups open on right
+\item \code{\link[=age_is_open_right]{age_is_open_right()}}: Find age groups with no upper limit, rather
+than creating one.
+\item \code{\link[=age_coarsen]{age_coarsen()}}: Merge age groups at any break points, not just at
+the top.
+}
+
+Period and cohort versions
+\itemize{
+\item \code{\link[=period_set_open_left]{period_set_open_left()}}, \code{\link[=period_set_open_right]{period_set_open_right()}}
+\item \code{\link[=cohort_set_open_left]{cohort_set_open_left()}}, \code{\link[=cohort_set_open_right]{cohort_set_open_right()}}
 }
 }

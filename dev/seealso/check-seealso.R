@@ -10,13 +10,14 @@
 ## - missing:     the page has no See also section
 ## - stray:       content outside a labelled group
 ## - label:       a group label that is not allowed on the page
+## - bold:        a group label in bold (labels are plain text)
 ## - order:       groups out of order, or repeated
 ## - empty:       a group with no entries
 ## - link_first:  an entry that does not start with a link
-## - desc:        Alternatives or Concepts entry without ": description",
-##                or a versions entry with one
-## - concept:     a Concepts entry that does not link a concept page, or
-##                an Alternatives entry that does
+## - desc:        Alternatives entry without ": description", or a
+##                versions entry with one
+## - concept:     a link to a concept page (these are linked from the
+##                text instead)
 ## - domain:      an Alternatives entry linking another domain
 ## - unresolved:  a link to a topic that does not exist
 ## - all_functions: an entry that does not link every function on its
@@ -26,9 +27,8 @@
 ## - duplicate:   the same page linked twice
 ## - versions:    versions group missing, or not linking exactly the
 ##                parallel pages in the other domains
-## - mirror:      period or cohort page whose Alternatives or Concepts
-##                differ from the age page's (life-table entries and
-##                pages with no parallel aside)
+## - mirror:      period or cohort page whose Alternatives differ from
+##                the age page's (pages with no parallel aside)
 ## - vignette:    a link to a vignette
 
 
@@ -37,8 +37,6 @@
 PATH_MAN <- "man"
 DOMAINS <- c("age", "period", "cohort")
 CONCEPTS <- c("reporting_trees", "life_table_ages")
-## Concept pages that apply to one domain only, so are not mirrored.
-CONCEPTS_AGE_ONLY <- "life_table_ages"
 
 
 ## Reading Rd files ----------------------------------------------------------
@@ -97,18 +95,21 @@ split_items <- function(itemize) {
   items
 }
 
-## One row per entry in a See also section; groups with no entries get
-## a row with NA target. Content outside groups is returned as group NA.
+## One row per label, entry, or stray piece of content in a See also
+## section. A label is text (plain or bold) directly followed by a list.
 parse_seealso <- function(seealso) {
   rows <- list()
   label <- NA_character_
   add <- function(...) rows[[length(rows) + 1L]] <<- data.frame(...)
-  for (el in seealso) {
+  els <- Filter(Negate(is_blank), seealso)
+  for (i in seq_along(els)) {
+    el <- els[[i]]
     tag <- rd_tag(el)
-    if (tag == "\\strong") {
+    next_tag <- if (i < length(els)) rd_tag(els[[i + 1L]]) else ""
+    if (tag %in% c("TEXT", "\\strong") && next_tag == "\\itemize") {
       label <- trimws(rd_text(el))
-      add(kind = "label", group = label, target = NA_character_,
-          all_targets = "",
+      add(kind = if (tag == "TEXT") "label" else "label_bold", group = label,
+          target = NA_character_, all_targets = "",
           link_first = NA, desc = NA_character_, n_links = 0L, text = label)
     } else if (tag == "\\itemize" && !is.na(label)) {
       for (item in split_items(el)) {
@@ -170,11 +171,11 @@ read_pages <- function(path = PATH_MAN) {
 versions_label <- function(domain) {
   others <- setdiff(DOMAINS, domain)
   others <- paste0(toupper(substring(others, 1L, 1L)), substring(others, 2L))
-  sprintf("%s and %s versions:", others[[1L]], tolower(others[[2L]]))
+  sprintf("%s and %s versions", others[[1L]], tolower(others[[2L]]))
 }
 
 group_order <- function(domain) {
-  c("Alternatives:", "Concepts:", versions_label(domain))
+  c("Alternatives", versions_label(domain))
 }
 
 swap_domain <- function(x, to) {
@@ -217,6 +218,9 @@ check_seealso <- function(pages = read_pages()) {
     ## structure
     for (txt in s$text[s$kind == "stray"])
       fail(page, "stray", txt)
+    for (lab in s$group[s$kind == "label_bold"])
+      fail(page, "bold", lab)
+    s$kind[s$kind == "label_bold"] <- "label"
     labels <- unique(s$group[s$kind == "label"])
     for (lab in setdiff(labels, allowed))
       fail(page, "label", lab)
@@ -243,10 +247,6 @@ check_seealso <- function(pages = read_pages()) {
         fail(page, "desc", paste("no ': description':", e$text))
       if (is.na(e$target))
         next
-      if (e$group == "Concepts:" && !(e$target %in% CONCEPTS))
-        fail(page, "concept", paste("not a concept page:", e$target))
-      if (e$group == "Alternatives:" && e$target %in% CONCEPTS)
-        fail(page, "concept", paste("concept page in Alternatives:", e$target))
       topics <- strsplit(e$all_targets, "|", fixed = TRUE)[[1L]]
       topic_names <- unname(alias_to_name[topics])
       if (anyNA(topic_names)) {
@@ -254,6 +254,10 @@ check_seealso <- function(pages = read_pages()) {
         next
       }
       target_name <- topic_names[[1L]]
+      if (any(topic_names %in% CONCEPTS)) {
+        fail(page, "concept", paste(topics[topic_names %in% CONCEPTS], collapse = ", "))
+        next
+      }
       if (any(topic_names == page$name)) {
         fail(page, "self", paste(topics[topic_names == page$name], collapse = ", "))
         next
@@ -261,14 +265,12 @@ check_seealso <- function(pages = read_pages()) {
       if (length(unique(topic_names)) > 1L)
         fail(page, "all_functions",
              paste("entry links more than one page:", e$text))
-      else if (!(target_name %in% CONCEPTS) &&
-                 !identical(topics, by_name[[target_name]]$aliases))
+      else if (!identical(topics, by_name[[target_name]]$aliases))
         fail(page, "all_functions",
              sprintf("%s (want %s)", paste(topics, collapse = ", "),
                      paste(by_name[[target_name]]$aliases, collapse = ", ")))
       target_domain <- by_name[[target_name]]$domain
-      if (e$group == "Alternatives:" && !(target_name %in% CONCEPTS) &&
-            !identical(target_domain, page$domain))
+      if (e$group == "Alternatives" && !identical(target_domain, page$domain))
         fail(page, "domain", e$target)
       targets <- c(targets, target_name)
     }
@@ -297,19 +299,17 @@ check_seealso <- function(pages = read_pages()) {
       next
     key <- function(p) {
       e <- p$seealso
-      e <- e[e$kind == "entry" & e$group %in% c("Alternatives:", "Concepts:") & !is.na(e$target), ]
+      e <- e[e$kind == "entry" & e$group == "Alternatives" & !is.na(e$target), ]
       tgt <- unname(alias_to_name[e$target])
-      tgt <- tgt[!is.na(tgt) & !(tgt %in% CONCEPTS_AGE_ONLY)]
+      tgt <- tgt[!is.na(tgt) & !(tgt %in% CONCEPTS)]
       ## keep targets that have a parallel in both domains
       has_parallel <- vapply(tgt, function(t) {
-        if (t %in% CONCEPTS) return(TRUE)
         tp <- by_name[[t]]
         !is.na(parallel_page(tp, page$domain, alias_to_name)) &&
           !is.na(parallel_page(tp, "age", alias_to_name))
       }, TRUE)
       tgt <- tgt[has_parallel]
-      paste(e$group[match(tgt, unname(alias_to_name[e$target]))],
-            ifelse(tgt %in% CONCEPTS, tgt, swap_domain(tgt, "age")))
+      swap_domain(tgt, "age")
     }
     k_page <- key(page)
     k_age <- key(by_name[[age_name]])

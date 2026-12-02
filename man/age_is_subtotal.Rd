@@ -40,6 +40,8 @@ intervals of two or more other labels in the same set. For example, in
 Subtotals are distinct from grand total labels such as \code{"Total"} or \code{"All"},
 which are identified by \code{\link[=age_is_total]{age_is_total()}}.
 
+In a \link[=reporting_trees]{reporting tree}, subtotals are the broader groups.
+
 If \code{labels} is a factor, unused levels are ignored.
 }
 \examples{
@@ -74,12 +76,18 @@ df |>
   filter(!age_is_subtotal(age))
 }
 \seealso{
+Alternatives
 \itemize{
-\item \link{reporting_trees} Subtotals as broad groups in a reporting tree
-\item \code{\link[=period_is_subtotal]{period_is_subtotal()}} Period equivalent of \code{age_is_subtotal()}
-\item \code{\link[=cohort_is_subtotal]{cohort_is_subtotal()}} Cohort equivalent of \code{age_is_subtotal()}
-\item \code{\link[=age_is_total]{age_is_total()}} Identify grand totals
-\item \code{\link[=age_is_missing]{age_is_missing()}} Identify missing age group labels
-\item \code{\link[=age_is_open_right]{age_is_open_right()}} Identify age groups open on right
+\item \code{\link[=age_is_total]{age_is_total()}}: Find labels for totals.
+\item \code{\link[=age_is_missing]{age_is_missing()}}: Find labels for missing values.
+\item \code{\link[=age_is_open_right]{age_is_open_right()}}: Find age groups with no upper limit.
+\item \code{\link[=age_diagnose_levels]{age_diagnose_levels()}}, \code{\link[=age_assert_levels]{age_assert_levels()}}: Check the whole
+set of levels, rather than finding individual labels.
+}
+
+Period and cohort versions
+\itemize{
+\item \code{\link[=period_is_subtotal]{period_is_subtotal()}}
+\item \code{\link[=cohort_is_subtotal]{cohort_is_subtotal()}}
 }
 }

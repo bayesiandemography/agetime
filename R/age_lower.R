@@ -32,8 +32,13 @@
 #' If `labels` has names, the result has the same names.
 #'
 #' @seealso
-#' - [period_lower()] Period equivalent of `age_lower()`
-#' - [cohort_lower()] Cohort equivalent of `age_lower()`
+#' Alternatives
+#' - [age_set_order()]: Put age groups in order, rather than extracting
+#'   limits to sort by.
+#'
+#' Period and cohort versions
+#' - [period_lower()], [period_mid()], [period_upper()], [period_width()], [period_interval()]
+#' - [cohort_lower()], [cohort_mid()], [cohort_upper()], [cohort_width()], [cohort_interval()]
 #'
 #' @examples
 #' labels <- c("5-9", "10-14", "100+")

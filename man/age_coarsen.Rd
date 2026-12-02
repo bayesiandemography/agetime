@@ -81,13 +81,21 @@ age_coarsen(
 )
 }
 \seealso{
+Alternatives
 \itemize{
-\item \code{\link[=age_coarsen_to]{age_coarsen_to()}} Coarsen to an existing set of labels
-\item \code{\link[=age_coarsen_five]{age_coarsen_five()}} Coarsen to 5-year age groups
-\item \code{\link[=age_coarsen_ten]{age_coarsen_ten()}} Coarsen to 10-year age groups
-\item \code{\link[=age_coarsen_life]{age_coarsen_life()}} Coarsen to age groups used
-in \link[=life_table_ages]{abridged life tables}
-\item \code{\link[=period_coarsen]{period_coarsen()}} Period equivalent of \code{age_coarsen()}
-\item \code{\link[=cohort_coarsen]{cohort_coarsen()}} Cohort equivalent of \code{age_coarsen()}
+\item \code{\link[=age_coarsen_five]{age_coarsen_five()}}, \code{\link[=age_coarsen_ten]{age_coarsen_ten()}}, \code{\link[=age_coarsen_life]{age_coarsen_life()}}:
+Coarsen to standard age groups, rather than to break points.
+\item \code{\link[=age_coarsen_to]{age_coarsen_to()}}: Coarsen to an existing set of labels, rather
+than to break points.
+\item \code{\link[=age_df_coarsen_to]{age_df_coarsen_to()}}: Coarsen an age column in a data frame, using
+target labels that can differ between groups.
+\item \code{\link[=age_set_open_right]{age_set_open_right()}}: Merge only the oldest age groups, into an
+open age group.
+}
+
+Period and cohort versions
+\itemize{
+\item \code{\link[=period_coarsen]{period_coarsen()}}
+\item \code{\link[=cohort_coarsen]{cohort_coarsen()}}
 }
 }

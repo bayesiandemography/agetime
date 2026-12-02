@@ -42,12 +42,16 @@
 #' @return Character vector.
 #'
 #' @seealso
-#' - [age_labels()] Create labels without broad age groups
-#' - [age_set_order_tree()] Order existing labels as a tree
-#' - [age_df_diagnose_values()] Check labels, including with
-#'   `valid_tree = TRUE`
-#' - [period_labels_tree()] Period equivalent of `age_labels_tree()`
-#' - [cohort_labels_tree()] Cohort equivalent of `age_labels_tree()`
+#' Alternatives
+#' - [age_labels()], [age_labels_one()], [age_labels_five()],
+#'   [age_labels_ten()], [age_labels_life()]: Create labels with a single
+#'   level of detail.
+#' - [age_set_order_tree()]: Order existing labels as a reporting tree,
+#'   rather than creating new ones.
+#'
+#' Period and cohort versions
+#' - [period_labels_tree()]
+#' - [cohort_labels_tree()]
 #'
 #' @examples
 #' ## census with 5-year and 10-year age groups,

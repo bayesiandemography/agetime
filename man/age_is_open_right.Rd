@@ -36,13 +36,20 @@ labels <- c("20+", "infant", "100+", "60to79", "80 years or more")
 age_is_open_right(labels)
 }
 \seealso{
+Alternatives
 \itemize{
-\item \code{\link[=cohort_is_open_left]{cohort_is_open_left()}} Identify cohorts open on left
-\item \code{\link[=cohort_is_open_right]{cohort_is_open_right()}} Identify cohorts open on right
-\item \code{\link[=period_is_open_left]{period_is_open_left()}} Identify periods open on left
-\item \code{\link[=period_is_open_right]{period_is_open_right()}} Identify periods open on right
-\item \code{\link[=age_is_total]{age_is_total()}} Identify totals for age groups
-\item \code{\link[=age_is_missing]{age_is_missing()}} Identify missing age group labels
-\item \code{\link[=age_set_open_right]{age_set_open_right()}} Specify age group open on right
+\item \code{\link[=age_is_total]{age_is_total()}}: Find labels for totals.
+\item \code{\link[=age_is_subtotal]{age_is_subtotal()}}: Find labels for subtotals.
+\item \code{\link[=age_is_missing]{age_is_missing()}}: Find labels for missing values.
+\item \code{\link[=age_set_open_right]{age_set_open_right()}}: Make an age group open, rather than
+finding open age groups.
+\item \code{\link[=age_diagnose_levels]{age_diagnose_levels()}}, \code{\link[=age_assert_levels]{age_assert_levels()}}: Check the whole
+set of levels, rather than finding individual labels.
+}
+
+Period and cohort versions
+\itemize{
+\item \code{\link[=period_is_open_left]{period_is_open_left()}}, \code{\link[=period_is_open_right]{period_is_open_right()}}
+\item \code{\link[=cohort_is_open_left]{cohort_is_open_left()}}, \code{\link[=cohort_is_open_right]{cohort_is_open_right()}}
 }
 }

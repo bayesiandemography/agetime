@@ -208,12 +208,24 @@ dat |>
   )
 }
 \seealso{
+Alternatives
 \itemize{
-\item \code{\link[=age_diagnose_levels]{age_diagnose_levels()}} Diagnoses for age factor levels
-\item \code{\link[=age_assert_levels]{age_assert_levels()}} Assertions for age factor levels
-\item \code{\link[=period_df_diagnose_values]{period_df_diagnose_values()}} Diagnoses for period observed values
-\item \code{\link[=period_df_assert_values]{period_df_assert_values()}} Assertions for period observed values
-\item \code{\link[=cohort_df_diagnose_values]{cohort_df_diagnose_values()}} Diagnoses for cohort observed values
-\item \code{\link[=cohort_df_assert_values]{cohort_df_assert_values()}} Assertions for cohort observed values
+\item \code{\link[=age_diagnose_levels]{age_diagnose_levels()}}, \code{\link[=age_assert_levels]{age_assert_levels()}}: Check the levels of
+a factor, including unused levels, rather than the values in a data
+frame column.
+\item \code{\link[=age_is_total]{age_is_total()}}: Find which labels are totals, rather than
+checking the whole set.
+\item \code{\link[=age_is_subtotal]{age_is_subtotal()}}: Find which labels are subtotals, rather
+than checking the whole set.
+\item \code{\link[=age_is_missing]{age_is_missing()}}: Find which labels are missing values, rather
+than checking the whole set.
+\item \code{\link[=age_is_open_right]{age_is_open_right()}}: Find which age groups have no upper limit,
+rather than checking the whole set.
+}
+
+Period and cohort versions
+\itemize{
+\item \code{\link[=period_df_diagnose_values]{period_df_diagnose_values()}}, \code{\link[=period_df_assert_values]{period_df_assert_values()}}
+\item \code{\link[=cohort_df_diagnose_values]{cohort_df_diagnose_values()}}, \code{\link[=cohort_df_assert_values]{cohort_df_assert_values()}}
 }
 }

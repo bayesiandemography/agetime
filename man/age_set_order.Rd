@@ -62,8 +62,17 @@ labels <- c("0-4", "50+", "Total", NA, "20-24")
 age_set_order(labels)
 }
 \seealso{
+Alternatives
 \itemize{
-\item \code{\link[=period_set_order]{period_set_order()}} Period equivalent of \code{age_set_order()}
-\item \code{\link[=cohort_set_order]{cohort_set_order()}} Cohort equivalent of \code{age_set_order()}
+\item \code{\link[=age_set_order_tree]{age_set_order_tree()}}: Order labels that form a reporting tree.
+\item \code{\link[=age_lower]{age_lower()}}, \code{\link[=age_mid]{age_mid()}}, \code{\link[=age_upper]{age_upper()}}, \code{\link[=age_width]{age_width()}},
+\code{\link[=age_interval]{age_interval()}}: Extract lower limits and other numbers, for
+example to sort rows, rather than ordering levels.
+}
+
+Period and cohort versions
+\itemize{
+\item \code{\link[=period_set_order]{period_set_order()}}
+\item \code{\link[=cohort_set_order]{cohort_set_order()}}
 }
 }

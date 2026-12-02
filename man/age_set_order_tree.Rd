@@ -74,10 +74,17 @@ labels <- c(age_labels_five(lower_last = 85),
 levels(age_set_order_tree(labels))
 }
 \seealso{
+Alternatives
 \itemize{
-\item \code{\link[=age_set_order]{age_set_order()}} Order age groups by lower limit
-\item \code{\link[=age_is_missing]{age_is_missing()}} Identify labels for missing values
-\item \code{\link[=period_set_order_tree]{period_set_order_tree()}} Period equivalent of \code{age_set_order_tree()}
-\item \code{\link[=cohort_set_order_tree]{cohort_set_order_tree()}} Cohort equivalent of \code{age_set_order_tree()}
+\item \code{\link[=age_set_order]{age_set_order()}}: Order age groups by lower limit, for labels that
+do not form a reporting tree.
+\item \code{\link[=age_labels_tree]{age_labels_tree()}}: Create new labels for a reporting tree, rather
+than ordering existing ones.
+}
+
+Period and cohort versions
+\itemize{
+\item \code{\link[=period_set_order_tree]{period_set_order_tree()}}
+\item \code{\link[=cohort_set_order_tree]{cohort_set_order_tree()}}
 }
 }

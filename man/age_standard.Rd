@@ -44,10 +44,18 @@ labels <- c("Under 5", "5to9", "10--14", "100plus", "all")
 age_standard(labels)
 }
 \seealso{
+Alternatives
 \itemize{
-\item \code{\link[=period_standard]{period_standard()}} Period equivalent of \code{age_standard()}
-\item \code{\link[=cohort_standard]{cohort_standard()}} Cohort equivalent of \code{age_standard()}
-\item \code{\link[=age_labels]{age_labels()}} Create age group labels
-\item \code{\link[=age_coarsen_to]{age_coarsen_to()}} Map labels onto an existing set of labels
+\item \code{\link[=age_labels]{age_labels()}}, \code{\link[=age_labels_one]{age_labels_one()}}, \code{\link[=age_labels_five]{age_labels_five()}},
+\code{\link[=age_labels_ten]{age_labels_ten()}}, \code{\link[=age_labels_life]{age_labels_life()}}: Create new labels, rather
+than converting existing ones.
+\item \code{\link[=age_coarsen_to]{age_coarsen_to()}}: Convert labels to match an existing set,
+merging age groups where needed.
+}
+
+Period and cohort versions
+\itemize{
+\item \code{\link[=period_standard]{period_standard()}}
+\item \code{\link[=cohort_standard]{cohort_standard()}}
 }
 }

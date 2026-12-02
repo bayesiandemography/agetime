@@ -38,12 +38,22 @@
 #'   if all checks pass, or raises an error.
 #'
 #' @seealso
-#' - [age_diagnose_levels()] Diagnoses for age factor levels
-#' - [age_assert_levels()] Assertions for age factor levels
-#' - [period_df_diagnose_values()] Diagnoses for period observed values
-#' - [period_df_assert_values()] Assertions for period observed values
-#' - [cohort_df_diagnose_values()] Diagnoses for cohort observed values
-#' - [cohort_df_assert_values()] Assertions for cohort observed values
+#' Alternatives
+#' - [age_diagnose_levels()], [age_assert_levels()]: Check the levels of
+#'   a factor, including unused levels, rather than the values in a data
+#'   frame column.
+#' - [age_is_total()]: Find which labels are totals, rather than
+#'   checking the whole set.
+#' - [age_is_subtotal()]: Find which labels are subtotals, rather
+#'   than checking the whole set.
+#' - [age_is_missing()]: Find which labels are missing values, rather
+#'   than checking the whole set.
+#' - [age_is_open_right()]: Find which age groups have no upper limit,
+#'   rather than checking the whole set.
+#'
+#' Period and cohort versions
+#' - [period_df_diagnose_values()], [period_df_assert_values()]
+#' - [cohort_df_diagnose_values()], [cohort_df_assert_values()]
 #'
 #' @examples
 #' dat <- data.frame(

@@ -30,8 +30,15 @@
 #' @return Factor with the same length as `labels`.
 #'
 #' @seealso
-#' - [period_set_order()] Period equivalent of `age_set_order()`
-#' - [cohort_set_order()] Cohort equivalent of `age_set_order()`
+#' Alternatives
+#' - [age_set_order_tree()]: Order labels that form a reporting tree.
+#' - [age_lower()], [age_mid()], [age_upper()], [age_width()],
+#'   [age_interval()]: Extract lower limits and other numbers, for
+#'   example to sort rows, rather than ordering levels.
+#'
+#' Period and cohort versions
+#' - [period_set_order()]
+#' - [cohort_set_order()]
 #'
 #' @examples
 #' labels <- c("0-4", "50+", "Total", NA, "20-24")

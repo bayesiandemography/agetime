@@ -7,19 +7,22 @@ the global CLAUDE.md ("See also sections").
 
 ### Groups
 
-Up to three groups, always in this order, each with a bold label ending
-in a colon:
+Up to two groups, always in this order, each introduced by a label in
+plain text, on its own line, with no colon:
 
-1. **Alternatives:** functions that do a similar job in a different
-   way.
-2. **Concepts:** concept pages (`reporting_trees`, `life_table_ages`)
-   that are central to the page.
-3. **Period and cohort versions:** on age pages; **Age and cohort
-   versions:** on period pages; **Age and period versions:** on cohort
-   pages.
+1. "Alternatives": functions that do a similar job in a different way.
+2. "Period and cohort versions" on age pages; "Age and cohort versions"
+   on period pages; "Age and period versions" on cohort pages.
 
-Every group has its label, even when it has a single entry. Groups with
-no entries are left out.
+Labels are plain text because bold labels dominate the rendered page;
+position and indentation are enough. Every group has its label, even
+when it has a single entry. Groups with no entries are left out.
+
+See also does not link concept pages (`reporting_trees`,
+`life_table_ages`). They are linked from the text where the idea comes
+up (e.g. the `valid_tree` argument, the `*_life()` descriptions). With
+only two narrow concept pages, a See also group would mostly repeat
+those links.
 
 There is no group for "what to do next". Users do not work through the
 package in a fixed order (e.g. someone may use `age_lower()` only to
@@ -27,7 +30,7 @@ sort labels), so See also does not try to anticipate the next task.
 
 ### Entries
 
-Alternatives and Concepts entries are bullets: a link, a colon, then a
+Alternatives entries are bullets: a link, a colon, then a
 short description that contrasts the target with the current page
 ("Check age labels in a data frame column, rather than the levels of a
 factor.").
@@ -35,7 +38,7 @@ factor.").
 Version entries are bare links, one bullet per page:
 
 ```r
-#' **Period and cohort versions:**
+#' Period and cohort versions
 #' - [period_diagnose_levels()], [period_assert_levels()]
 #' - [cohort_diagnose_levels()], [cohort_assert_levels()]
 ```

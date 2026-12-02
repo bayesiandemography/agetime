@@ -49,11 +49,18 @@ df |>
   filter(!age_is_total(age))
 }
 \seealso{
+Alternatives
 \itemize{
-\item \code{\link[=period_is_total]{period_is_total()}} Period equivalent of \code{age_is_total()}
-\item \code{\link[=cohort_is_total]{cohort_is_total()}} Cohort equivalent of \code{age_is_total()}
-\item \code{\link[=age_is_subtotal]{age_is_subtotal()}} Identify subtotals
-\item \code{\link[=age_is_missing]{age_is_missing()}} Identify missing age group labels
-\item \code{\link[=age_is_open_right]{age_is_open_right()}} Identify age groups open on right
+\item \code{\link[=age_is_subtotal]{age_is_subtotal()}}: Find labels for subtotals.
+\item \code{\link[=age_is_missing]{age_is_missing()}}: Find labels for missing values.
+\item \code{\link[=age_is_open_right]{age_is_open_right()}}: Find age groups with no upper limit.
+\item \code{\link[=age_diagnose_levels]{age_diagnose_levels()}}, \code{\link[=age_assert_levels]{age_assert_levels()}}: Check the whole
+set of levels, rather than finding individual labels.
+}
+
+Period and cohort versions
+\itemize{
+\item \code{\link[=period_is_total]{period_is_total()}}
+\item \code{\link[=cohort_is_total]{cohort_is_total()}}
 }
 }

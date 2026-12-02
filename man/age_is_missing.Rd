@@ -37,10 +37,18 @@ labels <- c("0-4", NA, "not stated", "Total", "missing")
 age_is_missing(labels)
 }
 \seealso{
+Alternatives
 \itemize{
-\item \code{\link[=period_is_missing]{period_is_missing()}} Period equivalent of \code{age_is_missing()}
-\item \code{\link[=cohort_is_missing]{cohort_is_missing()}} Cohort equivalent of \code{age_is_missing()}
-\item \code{\link[=age_is_total]{age_is_total()}} Identify totals for age groups
-\item \code{\link[=age_is_open_right]{age_is_open_right()}} Identify age groups open on right
+\item \code{\link[=age_is_total]{age_is_total()}}: Find labels for totals.
+\item \code{\link[=age_is_subtotal]{age_is_subtotal()}}: Find labels for subtotals.
+\item \code{\link[=age_is_open_right]{age_is_open_right()}}: Find age groups with no upper limit.
+\item \code{\link[=age_diagnose_levels]{age_diagnose_levels()}}, \code{\link[=age_assert_levels]{age_assert_levels()}}: Check the whole
+set of levels, rather than finding individual labels.
+}
+
+Period and cohort versions
+\itemize{
+\item \code{\link[=period_is_missing]{period_is_missing()}}
+\item \code{\link[=cohort_is_missing]{cohort_is_missing()}}
 }
 }

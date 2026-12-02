@@ -22,10 +22,17 @@
 #' @return Character vector.
 #'
 #' @seealso
-#' - [age_standard()] Clean existing labels
-#' - [age_coarsen_to()] Map labels onto an existing set of labels
-#' - [period_labels()] Period equivalent of `age_labels()`
-#' - [cohort_labels()] Cohort equivalent of `age_labels()`
+#' Alternatives
+#' - [age_labels_tree()]: Create labels that mix detailed and broad age
+#'   groups.
+#' - [age_extend()]: Add labels to the end of an existing set, rather
+#'   than creating a new set.
+#' - [age_standard()]: Convert existing labels to the standard format,
+#'   rather than creating new ones.
+#'
+#' Period and cohort versions
+#' - [period_labels()], [period_labels_one()], [period_labels_five()], [period_labels_ten()]
+#' - [cohort_labels()], [cohort_labels_one()], [cohort_labels_five()], [cohort_labels_ten()]
 #'
 #' @examples
 #' ## single-year age groups, with an open age group of 90+

@@ -74,19 +74,20 @@
 #' - `age_assert_levels()` returns `labels` invisibly, or raises an error.
 #'
 #' @seealso
-#' **Alternatives:**
+#' Alternatives
 #' - [age_df_diagnose_values()], [age_df_assert_values()]: Check age
 #'   labels in a data frame column, rather than the levels of a factor.
 #'   Can check within groups.
-#' - [age_is_total()]: Test individual labels, rather than the whole
-#'   set of levels.
+#' - [age_is_total()]: Find which labels are totals, rather than
+#'   checking the whole set.
+#' - [age_is_subtotal()]: Find which labels are subtotals, rather
+#'   than checking the whole set.
+#' - [age_is_missing()]: Find which labels are missing values, rather
+#'   than checking the whole set.
+#' - [age_is_open_right()]: Find which age groups have no upper limit,
+#'   rather than checking the whole set.
 #'
-#' **Concepts:**
-#' - [reporting_trees]: Labels that mix levels of detail (`valid_tree`).
-#' - [life_table_ages]: Age groups for complete and abridged life
-#'   tables (`valid_life`).
-#'
-#' **Period and cohort versions:**
+#' Period and cohort versions
 #' - [period_diagnose_levels()], [period_assert_levels()]
 #' - [cohort_diagnose_levels()], [cohort_assert_levels()]
 #'

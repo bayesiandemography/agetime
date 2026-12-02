@@ -101,9 +101,15 @@ x <- c("0--4", "0-4", "5+")
 age_mapping(x)
 }
 \seealso{
+Alternatives
 \itemize{
-\item \code{\link[=age_coarsen_to]{age_coarsen_to()}} Recode labels into another classification
-\item \code{\link[=period_mapping]{period_mapping()}} Period equivalent of \code{age_mapping()}
-\item \code{\link[=cohort_mapping]{cohort_mapping()}} Cohort equivalent of \code{age_mapping()}
+\item \code{\link[=age_coarsen_to]{age_coarsen_to()}}: Recode labels to another classification, rather
+than showing how the two relate.
+}
+
+Period and cohort versions
+\itemize{
+\item \code{\link[=period_mapping]{period_mapping()}}
+\item \code{\link[=cohort_mapping]{cohort_mapping()}}
 }
 }

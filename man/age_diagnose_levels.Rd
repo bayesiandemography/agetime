@@ -159,23 +159,22 @@ fac <- factor(c("0", "1-4", "5-9", "10+"))
 age_assert_levels(fac, valid_life = TRUE)
 }
 \seealso{
-\strong{Alternatives:}
+Alternatives
 \itemize{
 \item \code{\link[=age_df_diagnose_values]{age_df_diagnose_values()}}, \code{\link[=age_df_assert_values]{age_df_assert_values()}}: Check age
 labels in a data frame column, rather than the levels of a factor.
 Can check within groups.
-\item \code{\link[=age_is_total]{age_is_total()}}: Test individual labels, rather than the whole
-set of levels.
+\item \code{\link[=age_is_total]{age_is_total()}}: Find which labels are totals, rather than
+checking the whole set.
+\item \code{\link[=age_is_subtotal]{age_is_subtotal()}}: Find which labels are subtotals, rather
+than checking the whole set.
+\item \code{\link[=age_is_missing]{age_is_missing()}}: Find which labels are missing values, rather
+than checking the whole set.
+\item \code{\link[=age_is_open_right]{age_is_open_right()}}: Find which age groups have no upper limit,
+rather than checking the whole set.
 }
 
-\strong{Concepts:}
-\itemize{
-\item \link{reporting_trees}: Labels that mix levels of detail (\code{valid_tree}).
-\item \link{life_table_ages}: Age groups for complete and abridged life
-tables (\code{valid_life}).
-}
-
-\strong{Period and cohort versions:}
+Period and cohort versions
 \itemize{
 \item \code{\link[=period_diagnose_levels]{period_diagnose_levels()}}, \code{\link[=period_assert_levels]{period_assert_levels()}}
 \item \code{\link[=cohort_diagnose_levels]{cohort_diagnose_levels()}}, \code{\link[=cohort_assert_levels]{cohort_assert_levels()}}

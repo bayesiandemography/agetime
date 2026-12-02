@@ -37,10 +37,15 @@
 #' @return Factor with the same length as `labels`.
 #'
 #' @seealso
-#' - [age_set_order()] Order age groups by lower limit
-#' - [age_is_missing()] Identify labels for missing values
-#' - [period_set_order_tree()] Period equivalent of `age_set_order_tree()`
-#' - [cohort_set_order_tree()] Cohort equivalent of `age_set_order_tree()`
+#' Alternatives
+#' - [age_set_order()]: Order age groups by lower limit, for labels that
+#'   do not form a reporting tree.
+#' - [age_labels_tree()]: Create new labels for a reporting tree, rather
+#'   than ordering existing ones.
+#'
+#' Period and cohort versions
+#' - [period_set_order_tree()]
+#' - [cohort_set_order_tree()]
 #'
 #' @examples
 #' labels <- c("Missing", "15+", "0-14", "70+", "60-69", "50-59",

@@ -45,9 +45,13 @@
 #' depending on the value of `format`.
 #'
 #' @seealso
-#' - [age_coarsen_to()] Recode labels into another classification
-#' - [period_mapping()] Period equivalent of `age_mapping()`
-#' - [cohort_mapping()] Cohort equivalent of `age_mapping()`
+#' Alternatives
+#' - [age_coarsen_to()]: Recode labels to another classification, rather
+#'   than showing how the two relate.
+#'
+#' Period and cohort versions
+#' - [period_mapping()]
+#' - [cohort_mapping()]
 #'
 #' @examples
 #' x <- c("0-4", "10", "5-7")

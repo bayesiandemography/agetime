@@ -17,8 +17,18 @@
 #' @return Factor with the same length as `labels`.
 #'
 #' @seealso
-#' - [period_fill()] Period equivalent of `age_fill()`
-#' - [cohort_fill()] Cohort equivalent of `age_fill()`
+#' Alternatives
+#' - [age_extend()]: Add age groups at the end of an existing set, rather
+#'   than inside it.
+#' - [age_coarsen()]: Merge existing age groups at break points, rather
+#'   than adding new ones.
+#' - [age_coarsen_five()], [age_coarsen_ten()], [age_coarsen_life()]:
+#'   Merge existing age groups into standard age groups, rather than
+#'   adding new ones.
+#'
+#' Period and cohort versions
+#' - [period_fill()], [period_fill_one()], [period_fill_five()], [period_fill_ten()]
+#' - [cohort_fill()], [cohort_fill_one()], [cohort_fill_five()], [cohort_fill_ten()]
 #'
 #' @examples
 #' labels <- factor(c("0-4", "20-24"))

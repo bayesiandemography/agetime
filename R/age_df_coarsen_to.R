@@ -44,9 +44,13 @@
 #' selected column recoded as a factor.
 #'
 #' @seealso
-#' - [age_coarsen_to()] Recode a vector to a target classification
-#' - [period_df_coarsen_to()], [cohort_df_coarsen_to()]
-#' - [age_df_assert_values()] Check labels before recoding or after aggregation
+#' Alternatives
+#' - [age_coarsen_to()]: Coarsen a vector of labels, using a single set
+#'   of target labels.
+#'
+#' Period and cohort versions
+#' - [period_df_coarsen_to()]
+#' - [cohort_df_coarsen_to()]
 #'
 #' @examples
 #' deaths <- data.frame(
