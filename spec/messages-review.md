@@ -1,10 +1,10 @@
 # Message review, November 2026
 
-Step 2 of dev/messages.md. Based on inventory.csv at commit 712b122
+Step 2 of spec/messages.md. Based on inventory.csv at commit 712b122
 (97 sites, 187 bullets). Row numbers below are inventory rows; locations
 are `file:text_line`.
 
-Status: agreed 2026-11-25. Conventions recorded as rules in dev/messages.md;
+Status: agreed 2026-11-25. Conventions recorded as rules in spec/messages.md;
 step 3 applies them. Answers at the end.
 
 ## Classification

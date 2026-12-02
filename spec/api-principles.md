@@ -119,7 +119,7 @@ Rules that new formats must follow:
 ## Errors, warnings and messages
 
 Conventions for wording and bullet types, and the inventory script that
-checks them: dev/messages.md.
+checks them: spec/messages.md.
 
 - Errors report the function the user called. Internal helpers pass
   `call = user_frame()`.
@@ -139,7 +139,7 @@ checks them: dev/messages.md.
   about the data use other bullet types and are kept. Arguments named
   through `x_arg`, `to_arg`, `data_arg` or `arg_nm()` are the caller's
   names, so bullets that use them are not hints. Background:
-  dev/developer-functions.md.
+  spec/developer-functions.md.
 - **Callers pass `by` explicitly.** Functions called from other packages
   should always receive `by`, even when it is `NULL`: an omitted `by`
   picks up the grouping of a grouped data frame, which the calling

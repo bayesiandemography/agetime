@@ -7,7 +7,7 @@ Status: built (2026-11-25). Run the script after changing messages.
 Keep agetime's errors, warnings and messages consistently worded, and
 separate hints (advice about agetime's own interface) from the rest of a
 message, so that hints can be dropped when another package calls agetime
-(dev/developer-functions.md).
+(spec/developer-functions.md).
 
 This is package infrastructure: a script in `dev/messages/` that we run
 periodically, not a one-off review. `dev/` is in `.Rbuildignore`.
@@ -20,7 +20,7 @@ periodically, not a one-off review. `dev/` is in `.Rbuildignore`.
 - `dev/messages/README.md`: how to run the script and read its output.
 
 Conventions are in this note, with a pointer from
-dev/api-principles.md.
+spec/api-principles.md.
 
 ## The inventory
 
@@ -49,7 +49,7 @@ Details of what the script sees: dev/messages/README.md.
 
 ### Hints
 
-Convention (2026-11-24; dev/developer-functions.md): a bullet named `i`
+Convention (2026-11-24; spec/developer-functions.md): a bullet named `i`
 is a hint, and may be dropped; every other type is not.
 
 - Until messages follow the convention: a heuristic flag, `TRUE` when a
@@ -79,7 +79,7 @@ signalling call is a decision for step 2.
 
 ## Conventions
 
-Agreed 2026-11-25, from the review (dev/messages/review.md). They apply
+Agreed 2026-11-25, from the review (spec/messages-review.md). They apply
 to errors, warnings and messages.
 
 1. **Bullet types.**
@@ -120,7 +120,7 @@ wherever dev/ is absent, as in the built package).
 | Check | Breach |
 |---|---|
 | `hint_not_interface` | An `i` bullet that does not name a function, a literal argument or code |
-| `interface_not_hint` | A `*` bullet that does (headers and `x` bullets may name arguments literally: A4 in dev/messages/review.md) |
+| `interface_not_hint` | A `*` bullet that does (headers and `x` bullets may name arguments literally: A4 in spec/messages-review.md) |
 | `must_header` | A header using "must" (convention 2) |
 | `header_semicolon` | A header joining two sentences with ";" (convention 2: short headers) |
 | `advice_not_question` | An `i` or `*` bullet starting "Use", "Supply", "Set", "Add", "Remove", "Rename", "Select", "Give", "Write", "Recode", "Or", "To" or "If" that does not end in "?" (convention 3) |
@@ -139,8 +139,8 @@ those messages by hand when reviewing the inventory.
    Run it, commit the CSV.
 2. **Review the inventory.** Classify each bullet (fact, advice about the
    data, hint); note inconsistencies; settle conventions and record them
-   above. Done 2026-11-25: dev/messages/review.md.
-3. **The `i` convention** (dev/developer-functions.md): re-type bullets
+   above. Done 2026-11-25: spec/messages-review.md.
+3. **The `i` convention** (spec/developer-functions.md): re-type bullets
    so that `i` means hint; `local_caller()` records whether the call is
    direct; wrappers around the cli signalling functions drop `i` bullets
    for indirect calls; drop "Checking the whole dataset"; update the
@@ -165,7 +165,7 @@ those messages by hand when reviewing the inventory.
    - **3c** (done 2026-11-25): the `call` docs (man-roxygen templates
      and the help pages that document `call` themselves) say that
      supplying `call` drops hints; the data-frame check functions also
-     ask wrappers to pass `by`. dev/api-principles.md gains the hints
+     ask wrappers to pass `by`. spec/api-principles.md gains the hints
      rule, the definition of a hint, the wrappers and the `by` rule.
 
    Afterwards (user, 2026-11-25): once we are happy with the changes,

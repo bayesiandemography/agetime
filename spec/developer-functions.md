@@ -1,6 +1,6 @@
 # Calling agetime from other packages
 
-Status: hints rule built (2026-11-25; dev/messages.md, steps 3a-3c).
+Status: hints rule built (2026-11-25; spec/messages.md, steps 3a-3c).
 Dot functions and error classes deferred (below); popcounts follow-up
 done (popcounts dcad20b).
 Date: 23 November 2026; rewritten 24 November 2026.
@@ -74,7 +74,7 @@ Decided 2026-11-24 (replacing a proposed `hint()` helper):
   then signal as before (passing `call` and `.envir` through, so `{...}`
   is interpolated in the caller's environment). All agetime messages go
   through the wrappers; converting the existing calls is mechanical.
-- The message inventory (dev/messages.md) reports hints exactly
+- The message inventory (spec/messages.md) reports hints exactly
   (`type == "i"`), and checks for likely misclassifications.
 
 ### Group lines in data-frame functions
@@ -94,8 +94,8 @@ tibble, which the developer did not choose.
 - The shared `call` documentation (man-roxygen templates) gains:
   "Supplying `call` also drops hints that name agetime functions and
   arguments, which may not make sense to users of the calling function."
-- dev/api-principles.md: the rule, the definition of a hint, and the `by`
-  rule, pointing to dev/messages.md.
+- spec/api-principles.md: the rule, the definition of a hint, and the `by`
+  rule, pointing to spec/messages.md.
 - Tests: the wrappers and `local_caller()`'s `direct`; snapshots of
   representative messages called directly and from a wrapper that
   supplies `call`.

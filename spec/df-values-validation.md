@@ -397,7 +397,7 @@ observations matter.
 5. Update the package overview and function table, cookbook recipes,
    cross-references, and any pkgdown configuration or other examples that
    refer to the removed functions. Show assertions directly in pipelines.
-6. Update `dev/api-principles.md`, whose current validation descriptions
+6. Update `spec/api-principles.md`, whose current validation descriptions
    predate even the explicit `_levels` names, to describe the final API.
 7. Regenerate Rd and NAMESPACE. Do not add a NEWS item, following the
    existing project decision for the unreleased package.
