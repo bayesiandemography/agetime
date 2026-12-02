@@ -65,12 +65,11 @@ age_extend(labels, n = 2, include_labels = FALSE)
 \seealso{
 Related age functions
 \itemize{
-\item \code{\link[=age_fill]{age_fill()}}, \code{\link[=age_fill_one]{age_fill_one()}}, \code{\link[=age_fill_five]{age_fill_five()}}, \code{\link[=age_fill_ten]{age_fill_ten()}},
-\code{\link[=age_fill_life]{age_fill_life()}}: Add age groups inside an existing set, rather
-than at the end.
+\item \code{\link[=age_fill]{age_fill()}}, \code{\link[=age_fill_one]{age_fill_one()}}, \code{\link[=age_fill_five]{age_fill_five()}},
+\code{\link[=age_fill_ten]{age_fill_ten()}}, \code{\link[=age_fill_life]{age_fill_life()}}: Add missing age groups inside
+a set.
 \item \code{\link[=age_labels]{age_labels()}}, \code{\link[=age_labels_one]{age_labels_one()}}, \code{\link[=age_labels_five]{age_labels_five()}},
-\code{\link[=age_labels_ten]{age_labels_ten()}}, \code{\link[=age_labels_life]{age_labels_life()}}: Create a new set of labels,
-rather than adding to an existing set.
+\code{\link[=age_labels_ten]{age_labels_ten()}}, \code{\link[=age_labels_life]{age_labels_life()}}: Create age group labels.
 }
 
 Period and cohort versions

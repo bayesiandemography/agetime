@@ -29,11 +29,9 @@
 #' @seealso
 #' Related period functions
 #' - [period_fill()], [period_fill_one()], [period_fill_five()],
-#'   [period_fill_ten()]: Add periods inside an existing set, rather
-#'   than at the end.
+#'   [period_fill_ten()]: Add missing periods inside a set.
 #' - [period_labels()], [period_labels_one()], [period_labels_five()],
-#'   [period_labels_ten()]: Create a new set of labels, rather than
-#'   adding to an existing set.
+#'   [period_labels_ten()]: Create period labels.
 #'
 #' Age and cohort versions
 #' - [age_extend()]

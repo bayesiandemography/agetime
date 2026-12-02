@@ -226,8 +226,7 @@ cohort_lower(cohorts)
 \seealso{
 Related cohort functions
 \itemize{
-\item \code{\link[=cohort_set_order]{cohort_set_order()}}: Put cohorts in order, rather than extracting
-limits to sort by.
+\item \code{\link[=cohort_set_order]{cohort_set_order()}}: Order cohorts by lower limit.
 }
 
 Age and period versions

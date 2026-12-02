@@ -19,13 +19,10 @@
 #'
 #' @seealso
 #' Related period functions
-#' - [period_extend()]: Add periods at the end of an existing set,
-#'   rather than inside it.
-#' - [period_coarsen()]: Merge existing periods at break points, rather
-#'   than adding new ones.
-#' - [period_coarsen_five()], [period_coarsen_ten()]: Merge existing
-#'   periods into five- or ten-year periods, rather than adding new
-#'   ones.
+#' - [period_extend()]: Add periods to the end of a set.
+#' - [period_coarsen()]: Coarsen to periods defined by break points.
+#' - [period_coarsen_five()], [period_coarsen_ten()]: Coarsen to five-
+#'   or ten-year periods.
 #'
 #' Age and cohort versions
 #' - [age_fill()], [age_fill_one()], [age_fill_five()],

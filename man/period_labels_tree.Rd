@@ -127,9 +127,8 @@ period_labels_tree(
 Related period functions
 \itemize{
 \item \code{\link[=period_labels]{period_labels()}}, \code{\link[=period_labels_one]{period_labels_one()}}, \code{\link[=period_labels_five]{period_labels_five()}},
-\code{\link[=period_labels_ten]{period_labels_ten()}}: Create labels with a single level of detail.
-\item \code{\link[=period_set_order_tree]{period_set_order_tree()}}: Order existing labels as a reporting
-tree, rather than creating new ones.
+\code{\link[=period_labels_ten]{period_labels_ten()}}: Create period labels.
+\item \code{\link[=period_set_order_tree]{period_set_order_tree()}}: Order labels as a reporting tree.
 }
 
 Age and cohort versions

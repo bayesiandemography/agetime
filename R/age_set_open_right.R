@@ -10,10 +10,8 @@
 #'
 #' @seealso
 #' Related age functions
-#' - [age_is_open_right()]: Find age groups with no upper limit, rather
-#'   than creating one.
-#' - [age_coarsen()]: Merge age groups at any break points, not just at
-#'   the top.
+#' - [age_is_open_right()]: Find age groups with no upper limit.
+#' - [age_coarsen()]: Coarsen to age groups defined by break points.
 #'
 #' Period and cohort versions
 #' - [period_set_open_left()], [period_set_open_right()]

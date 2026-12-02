@@ -177,13 +177,10 @@ labels |>
 \seealso{
 Related period functions
 \itemize{
-\item \code{\link[=period_extend]{period_extend()}}: Add periods at the end of an existing set,
-rather than inside it.
-\item \code{\link[=period_coarsen]{period_coarsen()}}: Merge existing periods at break points, rather
-than adding new ones.
-\item \code{\link[=period_coarsen_five]{period_coarsen_five()}}, \code{\link[=period_coarsen_ten]{period_coarsen_ten()}}: Merge existing
-periods into five- or ten-year periods, rather than adding new
-ones.
+\item \code{\link[=period_extend]{period_extend()}}: Add periods to the end of a set.
+\item \code{\link[=period_coarsen]{period_coarsen()}}: Coarsen to periods defined by break points.
+\item \code{\link[=period_coarsen_five]{period_coarsen_five()}}, \code{\link[=period_coarsen_ten]{period_coarsen_ten()}}: Coarsen to five-
+or ten-year periods.
 }
 
 Age and cohort versions

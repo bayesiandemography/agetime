@@ -75,13 +75,12 @@
 #' @seealso
 #' Related cohort functions
 #' - [cohort_coarsen_five()], [cohort_coarsen_ten()]: Coarsen to five-
-#'   or ten-year cohorts, rather than to break points.
-#' - [cohort_coarsen_to()]: Coarsen to an existing set of labels, rather
-#'   than to break points.
+#'   or ten-year cohorts.
+#' - [cohort_coarsen_to()]: Coarsen to an existing set of labels.
 #' - [cohort_df_coarsen_to()]: Coarsen a cohort column in a data frame,
 #'   using target labels that can differ between groups.
-#' - [cohort_set_open_left()], [cohort_set_open_right()]: Merge only the
-#'   earliest or latest cohorts, into an open cohort.
+#' - [cohort_set_open_left()], [cohort_set_open_right()]: Create an open
+#'   cohort, merging cohorts where needed.
 #'
 #' Age and period versions
 #' - [age_coarsen()]
@@ -157,14 +156,11 @@ cohort_coarsen <- function(labels,
 #' cohort_coarsen_to(c("2020", "2021"), to)
 #' @seealso
 #' Related cohort functions
-#' - [cohort_coarsen()]: Coarsen to break points, rather than to an
-#'   existing set of labels.
+#' - [cohort_coarsen()]: Coarsen to cohorts defined by break points.
 #' - [cohort_df_coarsen_to()]: Coarsen a cohort column in a data frame,
 #'   using target labels that can differ between groups.
-#' - [cohort_mapping()]: Show how two sets of labels relate, rather than
-#'   recoding.
-#' - [cohort_standard()]: Convert labels to the standard format, without
-#'   merging cohorts.
+#' - [cohort_mapping()]: Show how two sets of labels relate.
+#' - [cohort_standard()]: Convert labels to the standard format.
 #'
 #' Age and period versions
 #' - [age_coarsen_to()]
@@ -230,13 +226,10 @@ cohort_coarsen_to <- function(labels,
 #'
 #' @seealso
 #' Related cohort functions
-#' - [cohort_coarsen()]: Coarsen to break points, rather than to five-
-#'   or ten-year cohorts.
-#' - [cohort_coarsen_to()]: Coarsen to an existing set of labels, rather
-#'   than to five- or ten-year cohorts.
+#' - [cohort_coarsen()]: Coarsen to cohorts defined by break points.
+#' - [cohort_coarsen_to()]: Coarsen to an existing set of labels.
 #' - [cohort_fill()], [cohort_fill_one()], [cohort_fill_five()],
-#'   [cohort_fill_ten()]: Add cohorts that are missing, rather than
-#'   merging existing ones.
+#'   [cohort_fill_ten()]: Add missing cohorts inside a set.
 #'
 #' Age and period versions
 #' - [age_coarsen_five()], [age_coarsen_ten()], [age_coarsen_life()]

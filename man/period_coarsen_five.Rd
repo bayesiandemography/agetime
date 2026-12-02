@@ -201,13 +201,10 @@ period_coarsen_five(c("2010", "2020-2025"), open_right = TRUE)
 \seealso{
 Related period functions
 \itemize{
-\item \code{\link[=period_coarsen]{period_coarsen()}}: Coarsen to break points, rather than to five-
-or ten-year periods.
-\item \code{\link[=period_coarsen_to]{period_coarsen_to()}}: Coarsen to an existing set of labels, rather
-than to five- or ten-year periods.
+\item \code{\link[=period_coarsen]{period_coarsen()}}: Coarsen to periods defined by break points.
+\item \code{\link[=period_coarsen_to]{period_coarsen_to()}}: Coarsen to an existing set of labels.
 \item \code{\link[=period_fill]{period_fill()}}, \code{\link[=period_fill_one]{period_fill_one()}}, \code{\link[=period_fill_five]{period_fill_five()}},
-\code{\link[=period_fill_ten]{period_fill_ten()}}: Add periods that are missing, rather than
-merging existing ones.
+\code{\link[=period_fill_ten]{period_fill_ten()}}: Add missing periods inside a set.
 }
 
 Age and cohort versions

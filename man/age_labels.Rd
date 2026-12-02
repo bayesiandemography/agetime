@@ -127,17 +127,16 @@ age_labels_life(lower_last = 75)
 \seealso{
 Related age functions
 \itemize{
-\item \code{\link[=age_labels_tree]{age_labels_tree()}}: Create labels that mix detailed and broad age
-groups.
-\item \code{\link[=age_extend]{age_extend()}}: Add labels to the end of an existing set, rather
-than creating a new set.
-\item \code{\link[=age_standard]{age_standard()}}: Convert existing labels to the standard format,
-rather than creating new ones.
+\item \code{\link[=age_labels_tree]{age_labels_tree()}}: Create labels for a reporting tree.
+\item \code{\link[=age_extend]{age_extend()}}: Add age groups to the end of a set.
+\item \code{\link[=age_standard]{age_standard()}}: Convert labels to the standard format.
 }
 
 Period and cohort versions
 \itemize{
-\item \code{\link[=period_labels]{period_labels()}}, \code{\link[=period_labels_one]{period_labels_one()}}, \code{\link[=period_labels_five]{period_labels_five()}}, \code{\link[=period_labels_ten]{period_labels_ten()}}
-\item \code{\link[=cohort_labels]{cohort_labels()}}, \code{\link[=cohort_labels_one]{cohort_labels_one()}}, \code{\link[=cohort_labels_five]{cohort_labels_five()}}, \code{\link[=cohort_labels_ten]{cohort_labels_ten()}}
+\item \code{\link[=period_labels]{period_labels()}}, \code{\link[=period_labels_one]{period_labels_one()}}, \code{\link[=period_labels_five]{period_labels_five()}},
+\code{\link[=period_labels_ten]{period_labels_ten()}}
+\item \code{\link[=cohort_labels]{cohort_labels()}}, \code{\link[=cohort_labels_one]{cohort_labels_one()}}, \code{\link[=cohort_labels_five]{cohort_labels_five()}},
+\code{\link[=cohort_labels_ten]{cohort_labels_ten()}}
 }
 }

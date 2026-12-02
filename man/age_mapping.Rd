@@ -103,8 +103,7 @@ age_mapping(x)
 \seealso{
 Related age functions
 \itemize{
-\item \code{\link[=age_coarsen_to]{age_coarsen_to()}}: Recode labels to another classification, rather
-than showing how the two relate.
+\item \code{\link[=age_coarsen_to]{age_coarsen_to()}}: Coarsen to an existing set of labels.
 }
 
 Period and cohort versions

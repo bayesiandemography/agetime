@@ -133,11 +133,10 @@ period_set_order(labels)
 \seealso{
 Related period functions
 \itemize{
-\item \code{\link[=period_set_order_tree]{period_set_order_tree()}}: Order labels that form a reporting tree.
+\item \code{\link[=period_set_order_tree]{period_set_order_tree()}}: Order labels as a reporting tree.
 \item \code{\link[=period_lower]{period_lower()}}, \code{\link[=period_mid]{period_mid()}}, \code{\link[=period_upper]{period_upper()}},
-\code{\link[=period_width]{period_width()}}, \code{\link[=period_interval]{period_interval()}}: Extract lower limits and
-other numbers, for example to sort rows, rather than ordering
-levels.
+\code{\link[=period_width]{period_width()}}, \code{\link[=period_interval]{period_interval()}}: Extract limits, midpoints,
+widths, and intervals.
 }
 
 Age and cohort versions

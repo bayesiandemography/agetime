@@ -35,10 +35,8 @@
 #'
 #' @seealso
 #' Related cohort functions
-#' - [cohort_set_order()]: Order cohorts by lower limit, for labels that
-#'   do not form a reporting tree.
-#' - [cohort_labels_tree()]: Create new labels for a reporting tree,
-#'   rather than ordering existing ones.
+#' - [cohort_set_order()]: Order cohorts by lower limit.
+#' - [cohort_labels_tree()]: Create labels for a reporting tree.
 #'
 #' Age and period versions
 #' - [age_set_order_tree()]

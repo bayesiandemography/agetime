@@ -120,9 +120,8 @@ cohort_labels_tree(
 Related cohort functions
 \itemize{
 \item \code{\link[=cohort_labels]{cohort_labels()}}, \code{\link[=cohort_labels_one]{cohort_labels_one()}}, \code{\link[=cohort_labels_five]{cohort_labels_five()}},
-\code{\link[=cohort_labels_ten]{cohort_labels_ten()}}: Create labels with a single level of detail.
-\item \code{\link[=cohort_set_order_tree]{cohort_set_order_tree()}}: Order existing labels as a reporting
-tree, rather than creating new ones.
+\code{\link[=cohort_labels_ten]{cohort_labels_ten()}}: Create cohort labels.
+\item \code{\link[=cohort_set_order_tree]{cohort_set_order_tree()}}: Order labels as a reporting tree.
 }
 
 Age and period versions

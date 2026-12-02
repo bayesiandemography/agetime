@@ -16,7 +16,7 @@
 #' - [period_is_open_left()], [period_is_open_right()]: Find periods
 #'   that are open on the left or right.
 #' - [period_diagnose_levels()], [period_assert_levels()]: Check the
-#'   whole set of levels, rather than finding individual labels.
+#'   levels of a factor, including unused levels.
 #'
 #' Age and cohort versions
 #' - [age_is_total()]
@@ -86,7 +86,7 @@ period_is_total <- function(labels,
 #' - [period_is_open_left()], [period_is_open_right()]: Find periods
 #'   that are open on the left or right.
 #' - [period_diagnose_levels()], [period_assert_levels()]: Check the
-#'   whole set of levels, rather than finding individual labels.
+#'   levels of a factor, including unused levels.
 #'
 #' Age and cohort versions
 #' - [age_is_missing()]
@@ -145,10 +145,10 @@ period_is_missing <- function(labels,
 #' - [period_is_total()]: Find labels for totals.
 #' - [period_is_subtotal()]: Find labels for subtotals.
 #' - [period_is_missing()]: Find labels for missing values.
-#' - [period_set_open_left()], [period_set_open_right()]: Make a period
-#'   open, rather than finding open periods.
+#' - [period_set_open_left()], [period_set_open_right()]: Create an open
+#'   period, merging periods where needed.
 #' - [period_diagnose_levels()], [period_assert_levels()]: Check the
-#'   whole set of levels, rather than finding individual labels.
+#'   levels of a factor, including unused levels.
 #'
 #' Age and cohort versions
 #' - [age_is_open_right()]

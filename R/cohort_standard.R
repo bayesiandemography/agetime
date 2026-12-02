@@ -20,10 +20,8 @@
 #' @seealso
 #' Related cohort functions
 #' - [cohort_labels()], [cohort_labels_one()], [cohort_labels_five()],
-#'   [cohort_labels_ten()]: Create new labels, rather than converting
-#'   existing ones.
-#' - [cohort_coarsen_to()]: Convert labels to match an existing set,
-#'   merging cohorts where needed.
+#'   [cohort_labels_ten()]: Create cohort labels.
+#' - [cohort_coarsen_to()]: Coarsen to an existing set of labels.
 #'
 #' Age and period versions
 #' - [age_standard()]

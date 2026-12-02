@@ -12,8 +12,8 @@
 #' - [age_is_subtotal()]: Find labels for subtotals.
 #' - [age_is_missing()]: Find labels for missing values.
 #' - [age_is_open_right()]: Find age groups with no upper limit.
-#' - [age_diagnose_levels()], [age_assert_levels()]: Check the whole
-#'   set of levels, rather than finding individual labels.
+#' - [age_diagnose_levels()], [age_assert_levels()]: Check the levels of
+#'   a factor, including unused levels.
 #'
 #' Period and cohort versions
 #' - [period_is_total()]
@@ -69,8 +69,8 @@ age_is_total <- function(labels,
 #' - [age_is_total()]: Find labels for totals.
 #' - [age_is_subtotal()]: Find labels for subtotals.
 #' - [age_is_open_right()]: Find age groups with no upper limit.
-#' - [age_diagnose_levels()], [age_assert_levels()]: Check the whole
-#'   set of levels, rather than finding individual labels.
+#' - [age_diagnose_levels()], [age_assert_levels()]: Check the levels of
+#'   a factor, including unused levels.
 #'
 #' Period and cohort versions
 #' - [period_is_missing()]
@@ -112,10 +112,10 @@ age_is_missing <- function(labels,
 #' - [age_is_total()]: Find labels for totals.
 #' - [age_is_subtotal()]: Find labels for subtotals.
 #' - [age_is_missing()]: Find labels for missing values.
-#' - [age_set_open_right()]: Make an age group open, rather than
-#'   finding open age groups.
-#' - [age_diagnose_levels()], [age_assert_levels()]: Check the whole
-#'   set of levels, rather than finding individual labels.
+#' - [age_set_open_right()]: Create an open age group, merging age
+#'   groups where needed.
+#' - [age_diagnose_levels()], [age_assert_levels()]: Check the levels of
+#'   a factor, including unused levels.
 #'
 #' Period and cohort versions
 #' - [period_is_open_left()], [period_is_open_right()]

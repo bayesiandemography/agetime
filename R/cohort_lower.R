@@ -103,8 +103,7 @@
 #'
 #' @seealso
 #' Related cohort functions
-#' - [cohort_set_order()]: Put cohorts in order, rather than extracting
-#'   limits to sort by.
+#' - [cohort_set_order()]: Order cohorts by lower limit.
 #'
 #' Age and period versions
 #' - [age_lower()], [age_mid()], [age_upper()], [age_width()],

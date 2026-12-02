@@ -88,10 +88,8 @@ age_labels_tree(
 Related age functions
 \itemize{
 \item \code{\link[=age_labels]{age_labels()}}, \code{\link[=age_labels_one]{age_labels_one()}}, \code{\link[=age_labels_five]{age_labels_five()}},
-\code{\link[=age_labels_ten]{age_labels_ten()}}, \code{\link[=age_labels_life]{age_labels_life()}}: Create labels with a single
-level of detail.
-\item \code{\link[=age_set_order_tree]{age_set_order_tree()}}: Order existing labels as a reporting tree,
-rather than creating new ones.
+\code{\link[=age_labels_ten]{age_labels_ten()}}, \code{\link[=age_labels_life]{age_labels_life()}}: Create age group labels.
+\item \code{\link[=age_set_order_tree]{age_set_order_tree()}}: Order labels as a reporting tree.
 }
 
 Period and cohort versions

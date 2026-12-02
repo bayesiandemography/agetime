@@ -56,12 +56,9 @@
 #'
 #' @seealso
 #' Related cohort functions
-#' - [cohort_labels_tree()]: Create labels that mix detailed and broad
-#'   cohorts.
-#' - [cohort_extend()]: Add labels to the end of an existing set, rather
-#'   than creating a new set.
-#' - [cohort_standard()]: Convert existing labels to the standard
-#'   format, rather than creating new ones.
+#' - [cohort_labels_tree()]: Create labels for a reporting tree.
+#' - [cohort_extend()]: Add cohorts to the end of a set.
+#' - [cohort_standard()]: Convert labels to the standard format.
 #'
 #' Age and period versions
 #' - [age_labels()], [age_labels_one()], [age_labels_five()],

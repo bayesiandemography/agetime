@@ -186,13 +186,12 @@ period_coarsen(
 Related period functions
 \itemize{
 \item \code{\link[=period_coarsen_five]{period_coarsen_five()}}, \code{\link[=period_coarsen_ten]{period_coarsen_ten()}}: Coarsen to five-
-or ten-year periods, rather than to break points.
-\item \code{\link[=period_coarsen_to]{period_coarsen_to()}}: Coarsen to an existing set of labels, rather
-than to break points.
+or ten-year periods.
+\item \code{\link[=period_coarsen_to]{period_coarsen_to()}}: Coarsen to an existing set of labels.
 \item \code{\link[=period_df_coarsen_to]{period_df_coarsen_to()}}: Coarsen a period column in a data frame,
 using target labels that can differ between groups.
-\item \code{\link[=period_set_open_left]{period_set_open_left()}}, \code{\link[=period_set_open_right]{period_set_open_right()}}: Merge only the
-earliest or latest periods, into an open period.
+\item \code{\link[=period_set_open_left]{period_set_open_left()}}, \code{\link[=period_set_open_right]{period_set_open_right()}}: Create an open
+period, merging periods where needed.
 }
 
 Age and cohort versions

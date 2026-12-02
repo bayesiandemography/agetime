@@ -125,10 +125,8 @@ cohort_standard(labels)
 Related cohort functions
 \itemize{
 \item \code{\link[=cohort_labels]{cohort_labels()}}, \code{\link[=cohort_labels_one]{cohort_labels_one()}}, \code{\link[=cohort_labels_five]{cohort_labels_five()}},
-\code{\link[=cohort_labels_ten]{cohort_labels_ten()}}: Create new labels, rather than converting
-existing ones.
-\item \code{\link[=cohort_coarsen_to]{cohort_coarsen_to()}}: Convert labels to match an existing set,
-merging cohorts where needed.
+\code{\link[=cohort_labels_ten]{cohort_labels_ten()}}: Create cohort labels.
+\item \code{\link[=cohort_coarsen_to]{cohort_coarsen_to()}}: Coarsen to an existing set of labels.
 }
 
 Age and period versions

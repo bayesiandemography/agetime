@@ -26,12 +26,11 @@
 #'
 #' @seealso
 #' Related age functions
-#' - [age_fill()], [age_fill_one()], [age_fill_five()], [age_fill_ten()],
-#'   [age_fill_life()]: Add age groups inside an existing set, rather
-#'   than at the end.
+#' - [age_fill()], [age_fill_one()], [age_fill_five()],
+#'   [age_fill_ten()], [age_fill_life()]: Add missing age groups inside
+#'   a set.
 #' - [age_labels()], [age_labels_one()], [age_labels_five()],
-#'   [age_labels_ten()], [age_labels_life()]: Create a new set of labels,
-#'   rather than adding to an existing set.
+#'   [age_labels_ten()], [age_labels_life()]: Create age group labels.
 #'
 #' Period and cohort versions
 #' - [period_extend()]

@@ -133,11 +133,10 @@ cohort_set_order(labels)
 \seealso{
 Related cohort functions
 \itemize{
-\item \code{\link[=cohort_set_order_tree]{cohort_set_order_tree()}}: Order labels that form a reporting tree.
+\item \code{\link[=cohort_set_order_tree]{cohort_set_order_tree()}}: Order labels as a reporting tree.
 \item \code{\link[=cohort_lower]{cohort_lower()}}, \code{\link[=cohort_mid]{cohort_mid()}}, \code{\link[=cohort_upper]{cohort_upper()}},
-\code{\link[=cohort_width]{cohort_width()}}, \code{\link[=cohort_interval]{cohort_interval()}}: Extract lower limits and
-other numbers, for example to sort rows, rather than ordering
-levels.
+\code{\link[=cohort_width]{cohort_width()}}, \code{\link[=cohort_interval]{cohort_interval()}}: Extract limits, midpoints,
+widths, and intervals.
 }
 
 Age and period versions

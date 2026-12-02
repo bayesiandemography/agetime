@@ -156,7 +156,7 @@ Related period functions
 \item \code{\link[=period_is_open_left]{period_is_open_left()}}, \code{\link[=period_is_open_right]{period_is_open_right()}}: Find periods
 that are open on the left or right.
 \item \code{\link[=period_diagnose_levels]{period_diagnose_levels()}}, \code{\link[=period_assert_levels]{period_assert_levels()}}: Check the
-whole set of levels, rather than finding individual labels.
+levels of a factor, including unused levels.
 }
 
 Age and cohort versions

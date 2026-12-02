@@ -145,10 +145,8 @@ cohort_set_order_tree(labels)
 \seealso{
 Related cohort functions
 \itemize{
-\item \code{\link[=cohort_set_order]{cohort_set_order()}}: Order cohorts by lower limit, for labels that
-do not form a reporting tree.
-\item \code{\link[=cohort_labels_tree]{cohort_labels_tree()}}: Create new labels for a reporting tree,
-rather than ordering existing ones.
+\item \code{\link[=cohort_set_order]{cohort_set_order()}}: Order cohorts by lower limit.
+\item \code{\link[=cohort_labels_tree]{cohort_labels_tree()}}: Create labels for a reporting tree.
 }
 
 Age and period versions

@@ -180,8 +180,7 @@ cohort_mapping(x)
 \seealso{
 Related cohort functions
 \itemize{
-\item \code{\link[=cohort_coarsen_to]{cohort_coarsen_to()}}: Recode labels to another classification,
-rather than showing how the two relate.
+\item \code{\link[=cohort_coarsen_to]{cohort_coarsen_to()}}: Coarsen to an existing set of labels.
 }
 
 Age and period versions

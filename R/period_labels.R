@@ -56,12 +56,9 @@
 #'
 #' @seealso
 #' Related period functions
-#' - [period_labels_tree()]: Create labels that mix detailed and broad
-#'   periods.
-#' - [period_extend()]: Add labels to the end of an existing set, rather
-#'   than creating a new set.
-#' - [period_standard()]: Convert existing labels to the standard
-#'   format, rather than creating new ones.
+#' - [period_labels_tree()]: Create labels for a reporting tree.
+#' - [period_extend()]: Add periods to the end of a set.
+#' - [period_standard()]: Convert labels to the standard format.
 #'
 #' Age and cohort versions
 #' - [age_labels()], [age_labels_one()], [age_labels_five()],

@@ -61,14 +61,11 @@ age_coarsen_to(c("0", "1"), to)
 \seealso{
 Related age functions
 \itemize{
-\item \code{\link[=age_coarsen]{age_coarsen()}}: Coarsen to break points, rather than to an
-existing set of labels.
+\item \code{\link[=age_coarsen]{age_coarsen()}}: Coarsen to age groups defined by break points.
 \item \code{\link[=age_df_coarsen_to]{age_df_coarsen_to()}}: Coarsen an age column in a data frame, using
 target labels that can differ between groups.
-\item \code{\link[=age_mapping]{age_mapping()}}: Show how two sets of labels relate, rather than
-recoding.
-\item \code{\link[=age_standard]{age_standard()}}: Convert labels to the standard format, without
-merging age groups.
+\item \code{\link[=age_mapping]{age_mapping()}}: Show how two sets of labels relate.
+\item \code{\link[=age_standard]{age_standard()}}: Convert labels to the standard format.
 }
 
 Period and cohort versions

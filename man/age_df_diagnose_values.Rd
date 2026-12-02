@@ -211,16 +211,11 @@ dat |>
 Related age functions
 \itemize{
 \item \code{\link[=age_diagnose_levels]{age_diagnose_levels()}}, \code{\link[=age_assert_levels]{age_assert_levels()}}: Check the levels of
-a factor, including unused levels, rather than the values in a data
-frame column.
-\item \code{\link[=age_is_total]{age_is_total()}}: Find which labels are totals, rather than
-checking the whole set.
-\item \code{\link[=age_is_subtotal]{age_is_subtotal()}}: Find which labels are subtotals, rather
-than checking the whole set.
-\item \code{\link[=age_is_missing]{age_is_missing()}}: Find which labels are missing values, rather
-than checking the whole set.
-\item \code{\link[=age_is_open_right]{age_is_open_right()}}: Find which age groups have no upper limit,
-rather than checking the whole set.
+a factor, including unused levels.
+\item \code{\link[=age_is_total]{age_is_total()}}: Find labels for totals.
+\item \code{\link[=age_is_subtotal]{age_is_subtotal()}}: Find labels for subtotals.
+\item \code{\link[=age_is_missing]{age_is_missing()}}: Find labels for missing values.
+\item \code{\link[=age_is_open_right]{age_is_open_right()}}: Find age groups with no upper limit.
 }
 
 Period and cohort versions

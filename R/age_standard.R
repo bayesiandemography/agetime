@@ -17,10 +17,8 @@
 #' @seealso
 #' Related age functions
 #' - [age_labels()], [age_labels_one()], [age_labels_five()],
-#'   [age_labels_ten()], [age_labels_life()]: Create new labels, rather
-#'   than converting existing ones.
-#' - [age_coarsen_to()]: Convert labels to match an existing set,
-#'   merging age groups where needed.
+#'   [age_labels_ten()], [age_labels_life()]: Create age group labels.
+#' - [age_coarsen_to()]: Coarsen to an existing set of labels.
 #'
 #' Period and cohort versions
 #' - [period_standard()]

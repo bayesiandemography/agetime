@@ -20,10 +20,8 @@
 #' @seealso
 #' Related period functions
 #' - [period_labels()], [period_labels_one()], [period_labels_five()],
-#'   [period_labels_ten()]: Create new labels, rather than converting
-#'   existing ones.
-#' - [period_coarsen_to()]: Convert labels to match an existing set,
-#'   merging periods where needed.
+#'   [period_labels_ten()]: Create period labels.
+#' - [period_coarsen_to()]: Coarsen to an existing set of labels.
 #'
 #' Age and cohort versions
 #' - [age_standard()]

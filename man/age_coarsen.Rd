@@ -84,13 +84,12 @@ age_coarsen(
 Related age functions
 \itemize{
 \item \code{\link[=age_coarsen_five]{age_coarsen_five()}}, \code{\link[=age_coarsen_ten]{age_coarsen_ten()}}, \code{\link[=age_coarsen_life]{age_coarsen_life()}}:
-Coarsen to standard age groups, rather than to break points.
-\item \code{\link[=age_coarsen_to]{age_coarsen_to()}}: Coarsen to an existing set of labels, rather
-than to break points.
+Coarsen to standard age groups.
+\item \code{\link[=age_coarsen_to]{age_coarsen_to()}}: Coarsen to an existing set of labels.
 \item \code{\link[=age_df_coarsen_to]{age_df_coarsen_to()}}: Coarsen an age column in a data frame, using
 target labels that can differ between groups.
-\item \code{\link[=age_set_open_right]{age_set_open_right()}}: Merge only the oldest age groups, into an
-open age group.
+\item \code{\link[=age_set_open_right]{age_set_open_right()}}: Create an open age group, merging age
+groups where needed.
 }
 
 Period and cohort versions

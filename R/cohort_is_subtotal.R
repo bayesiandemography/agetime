@@ -28,7 +28,7 @@
 #' - [cohort_is_open_left()], [cohort_is_open_right()]: Find cohorts
 #'   that are open on the left or right.
 #' - [cohort_diagnose_levels()], [cohort_assert_levels()]: Check the
-#'   whole set of levels, rather than finding individual labels.
+#'   levels of a factor, including unused levels.
 #'
 #' Age and period versions
 #' - [age_is_subtotal()]

@@ -25,11 +25,10 @@
 #'
 #' @seealso
 #' Related period functions
-#' - [period_set_order_tree()]: Order labels that form a reporting tree.
+#' - [period_set_order_tree()]: Order labels as a reporting tree.
 #' - [period_lower()], [period_mid()], [period_upper()],
-#'   [period_width()], [period_interval()]: Extract lower limits and
-#'   other numbers, for example to sort rows, rather than ordering
-#'   levels.
+#'   [period_width()], [period_interval()]: Extract limits, midpoints,
+#'   widths, and intervals.
 #'
 #' Age and cohort versions
 #' - [age_set_order()]

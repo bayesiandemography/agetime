@@ -64,10 +64,9 @@ age_set_order(labels)
 \seealso{
 Related age functions
 \itemize{
-\item \code{\link[=age_set_order_tree]{age_set_order_tree()}}: Order labels that form a reporting tree.
+\item \code{\link[=age_set_order_tree]{age_set_order_tree()}}: Order labels as a reporting tree.
 \item \code{\link[=age_lower]{age_lower()}}, \code{\link[=age_mid]{age_mid()}}, \code{\link[=age_upper]{age_upper()}}, \code{\link[=age_width]{age_width()}},
-\code{\link[=age_interval]{age_interval()}}: Extract lower limits and other numbers, for
-example to sort rows, rather than ordering levels.
+\code{\link[=age_interval]{age_interval()}}: Extract limits, midpoints, widths, and intervals.
 }
 
 Period and cohort versions

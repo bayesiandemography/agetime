@@ -48,9 +48,8 @@
 #' @seealso
 #' Related cohort functions
 #' - [cohort_labels()], [cohort_labels_one()], [cohort_labels_five()],
-#'   [cohort_labels_ten()]: Create labels with a single level of detail.
-#' - [cohort_set_order_tree()]: Order existing labels as a reporting
-#'   tree, rather than creating new ones.
+#'   [cohort_labels_ten()]: Create cohort labels.
+#' - [cohort_set_order_tree()]: Order labels as a reporting tree.
 #'
 #' Age and period versions
 #' - [age_labels_tree()]

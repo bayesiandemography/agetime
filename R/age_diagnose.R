@@ -76,16 +76,11 @@
 #' @seealso
 #' Related age functions
 #' - [age_df_diagnose_values()], [age_df_assert_values()]: Check age
-#'   labels in a data frame column, rather than the levels of a factor.
-#'   Can check within groups.
-#' - [age_is_total()]: Find which labels are totals, rather than
-#'   checking the whole set.
-#' - [age_is_subtotal()]: Find which labels are subtotals, rather
-#'   than checking the whole set.
-#' - [age_is_missing()]: Find which labels are missing values, rather
-#'   than checking the whole set.
-#' - [age_is_open_right()]: Find which age groups have no upper limit,
-#'   rather than checking the whole set.
+#'   labels in a data frame column, optionally within groups.
+#' - [age_is_total()]: Find labels for totals.
+#' - [age_is_subtotal()]: Find labels for subtotals.
+#' - [age_is_missing()]: Find labels for missing values.
+#' - [age_is_open_right()]: Find age groups with no upper limit.
 #'
 #' Period and cohort versions
 #' - [period_diagnose_levels()], [period_assert_levels()]

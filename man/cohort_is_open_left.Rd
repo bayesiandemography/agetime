@@ -137,10 +137,10 @@ Related cohort functions
 \item \code{\link[=cohort_is_total]{cohort_is_total()}}: Find labels for totals.
 \item \code{\link[=cohort_is_subtotal]{cohort_is_subtotal()}}: Find labels for subtotals.
 \item \code{\link[=cohort_is_missing]{cohort_is_missing()}}: Find labels for missing values.
-\item \code{\link[=cohort_set_open_left]{cohort_set_open_left()}}, \code{\link[=cohort_set_open_right]{cohort_set_open_right()}}: Make a cohort
-open, rather than finding open cohorts.
+\item \code{\link[=cohort_set_open_left]{cohort_set_open_left()}}, \code{\link[=cohort_set_open_right]{cohort_set_open_right()}}: Create an open
+cohort, merging cohorts where needed.
 \item \code{\link[=cohort_diagnose_levels]{cohort_diagnose_levels()}}, \code{\link[=cohort_assert_levels]{cohort_assert_levels()}}: Check the
-whole set of levels, rather than finding individual labels.
+levels of a factor, including unused levels.
 }
 
 Age and period versions

@@ -44,10 +44,8 @@
 #' @seealso
 #' Related age functions
 #' - [age_labels()], [age_labels_one()], [age_labels_five()],
-#'   [age_labels_ten()], [age_labels_life()]: Create labels with a single
-#'   level of detail.
-#' - [age_set_order_tree()]: Order existing labels as a reporting tree,
-#'   rather than creating new ones.
+#'   [age_labels_ten()], [age_labels_life()]: Create age group labels.
+#' - [age_set_order_tree()]: Order labels as a reporting tree.
 #'
 #' Period and cohort versions
 #' - [period_labels_tree()]

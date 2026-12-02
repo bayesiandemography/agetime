@@ -17,9 +17,8 @@
 #' @seealso
 #' Related period functions
 #' - [period_is_open_left()], [period_is_open_right()]: Find periods
-#'   that are open on the left or right, rather than creating one.
-#' - [period_coarsen()]: Merge periods at any break points, not just at
-#'   the ends.
+#'   that are open on the left or right.
+#' - [period_coarsen()]: Coarsen to periods defined by break points.
 #'
 #' Age and cohort versions
 #' - [age_set_open_right()]

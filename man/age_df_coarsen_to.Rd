@@ -109,8 +109,7 @@ try(age_df_coarsen_to(
 \seealso{
 Related age functions
 \itemize{
-\item \code{\link[=age_coarsen_to]{age_coarsen_to()}}: Coarsen a vector of labels, using a single set
-of target labels.
+\item \code{\link[=age_coarsen_to]{age_coarsen_to()}}: Coarsen to an existing set of labels.
 }
 
 Period and cohort versions

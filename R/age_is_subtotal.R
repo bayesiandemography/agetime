@@ -24,8 +24,8 @@
 #' - [age_is_total()]: Find labels for totals.
 #' - [age_is_missing()]: Find labels for missing values.
 #' - [age_is_open_right()]: Find age groups with no upper limit.
-#' - [age_diagnose_levels()], [age_assert_levels()]: Check the whole
-#'   set of levels, rather than finding individual labels.
+#' - [age_diagnose_levels()], [age_assert_levels()]: Check the levels of
+#'   a factor, including unused levels.
 #'
 #' Period and cohort versions
 #' - [period_is_subtotal()]

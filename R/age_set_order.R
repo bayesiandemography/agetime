@@ -31,10 +31,9 @@
 #'
 #' @seealso
 #' Related age functions
-#' - [age_set_order_tree()]: Order labels that form a reporting tree.
+#' - [age_set_order_tree()]: Order labels as a reporting tree.
 #' - [age_lower()], [age_mid()], [age_upper()], [age_width()],
-#'   [age_interval()]: Extract lower limits and other numbers, for
-#'   example to sort rows, rather than ordering levels.
+#'   [age_interval()]: Extract limits, midpoints, widths, and intervals.
 #'
 #' Period and cohort versions
 #' - [period_set_order()]

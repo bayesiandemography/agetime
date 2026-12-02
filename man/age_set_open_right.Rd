@@ -44,10 +44,8 @@ age_set_open_right(c("0-4", "60-64"), at = 70)
 \seealso{
 Related age functions
 \itemize{
-\item \code{\link[=age_is_open_right]{age_is_open_right()}}: Find age groups with no upper limit, rather
-than creating one.
-\item \code{\link[=age_coarsen]{age_coarsen()}}: Merge age groups at any break points, not just at
-the top.
+\item \code{\link[=age_is_open_right]{age_is_open_right()}}: Find age groups with no upper limit.
+\item \code{\link[=age_coarsen]{age_coarsen()}}: Coarsen to age groups defined by break points.
 }
 
 Period and cohort versions

@@ -177,13 +177,10 @@ labels |>
 \seealso{
 Related cohort functions
 \itemize{
-\item \code{\link[=cohort_extend]{cohort_extend()}}: Add cohorts at the end of an existing set,
-rather than inside it.
-\item \code{\link[=cohort_coarsen]{cohort_coarsen()}}: Merge existing cohorts at break points, rather
-than adding new ones.
-\item \code{\link[=cohort_coarsen_five]{cohort_coarsen_five()}}, \code{\link[=cohort_coarsen_ten]{cohort_coarsen_ten()}}: Merge existing
-cohorts into five- or ten-year cohorts, rather than adding new
-ones.
+\item \code{\link[=cohort_extend]{cohort_extend()}}: Add cohorts to the end of a set.
+\item \code{\link[=cohort_coarsen]{cohort_coarsen()}}: Coarsen to cohorts defined by break points.
+\item \code{\link[=cohort_coarsen_five]{cohort_coarsen_five()}}, \code{\link[=cohort_coarsen_ten]{cohort_coarsen_ten()}}: Coarsen to five-
+or ten-year cohorts.
 }
 
 Age and period versions

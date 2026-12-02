@@ -29,11 +29,9 @@
 #' @seealso
 #' Related cohort functions
 #' - [cohort_fill()], [cohort_fill_one()], [cohort_fill_five()],
-#'   [cohort_fill_ten()]: Add cohorts inside an existing set, rather
-#'   than at the end.
+#'   [cohort_fill_ten()]: Add missing cohorts inside a set.
 #' - [cohort_labels()], [cohort_labels_one()], [cohort_labels_five()],
-#'   [cohort_labels_ten()]: Create a new set of labels, rather than
-#'   adding to an existing set.
+#'   [cohort_labels_ten()]: Create cohort labels.
 #'
 #' Age and period versions
 #' - [age_extend()]

@@ -27,6 +27,7 @@
 ## - duplicate:   the same page linked twice
 ## - versions:    versions group missing, or not linking exactly the
 ##                parallel pages in the other domains
+## - consistent:  a page described differently by different pages
 ## - mirror:      period or cohort page whose related functions differ from
 ##                the age page's (pages with no parallel aside)
 ## - vignette:    a link to a vignette
@@ -202,6 +203,7 @@ check_seealso <- function(pages = read_pages()) {
     stats::setNames(rep(p$name, length(p$aliases)), p$aliases)))
   by_name <- stats::setNames(pages, names)
   fails <- list()
+  descs <- list()
   fail <- function(page, check, detail)
     fails[[length(fails) + 1L]] <<- data.frame(
       page = page$name, check = check,
@@ -277,6 +279,10 @@ check_seealso <- function(pages = read_pages()) {
       if (e$group == related_label(page$domain) && !identical(target_domain, page$domain))
         fail(page, "domain", e$target)
       targets <- c(targets, target_name)
+      if (e$group == related_label(page$domain))
+        descs[[length(descs) + 1L]] <- data.frame(
+          page = page$name, target = target_name,
+          desc = sub("^:\\s*", "", gsub("\\s+", " ", e$desc)))
     }
     for (dup in unique(targets[duplicated(targets)]))
       fail(page, "duplicate", dup)
@@ -292,6 +298,20 @@ check_seealso <- function(pages = read_pages()) {
            sprintf("expected [%s], got [%s]",
                    paste(expected, collapse = ", "),
                    paste(got, collapse = ", ")))
+  }
+
+  ## each target page is described the same way everywhere
+  if (length(descs)) {
+    descs <- do.call(rbind, descs)
+    for (tgt in unique(descs$target)) {
+      d <- descs[descs$target == tgt, ]
+      if (length(unique(d$desc)) > 1L) {
+        first <- by_name[[d$page[[1L]]]]
+        fail(first, "consistent",
+             sprintf("%s described differently: %s", tgt,
+                     paste(sprintf("'%s' (%s)", d$desc, d$page), collapse = "; ")))
+      }
+    }
   }
 
   ## mirroring of period and cohort pages to age pages

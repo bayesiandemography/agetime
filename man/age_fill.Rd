@@ -107,18 +107,17 @@ labels |>
 \seealso{
 Related age functions
 \itemize{
-\item \code{\link[=age_extend]{age_extend()}}: Add age groups at the end of an existing set, rather
-than inside it.
-\item \code{\link[=age_coarsen]{age_coarsen()}}: Merge existing age groups at break points, rather
-than adding new ones.
+\item \code{\link[=age_extend]{age_extend()}}: Add age groups to the end of a set.
+\item \code{\link[=age_coarsen]{age_coarsen()}}: Coarsen to age groups defined by break points.
 \item \code{\link[=age_coarsen_five]{age_coarsen_five()}}, \code{\link[=age_coarsen_ten]{age_coarsen_ten()}}, \code{\link[=age_coarsen_life]{age_coarsen_life()}}:
-Merge existing age groups into standard age groups, rather than
-adding new ones.
+Coarsen to standard age groups.
 }
 
 Period and cohort versions
 \itemize{
-\item \code{\link[=period_fill]{period_fill()}}, \code{\link[=period_fill_one]{period_fill_one()}}, \code{\link[=period_fill_five]{period_fill_five()}}, \code{\link[=period_fill_ten]{period_fill_ten()}}
-\item \code{\link[=cohort_fill]{cohort_fill()}}, \code{\link[=cohort_fill_one]{cohort_fill_one()}}, \code{\link[=cohort_fill_five]{cohort_fill_five()}}, \code{\link[=cohort_fill_ten]{cohort_fill_ten()}}
+\item \code{\link[=period_fill]{period_fill()}}, \code{\link[=period_fill_one]{period_fill_one()}}, \code{\link[=period_fill_five]{period_fill_five()}},
+\code{\link[=period_fill_ten]{period_fill_ten()}}
+\item \code{\link[=cohort_fill]{cohort_fill()}}, \code{\link[=cohort_fill_one]{cohort_fill_one()}}, \code{\link[=cohort_fill_five]{cohort_fill_five()}},
+\code{\link[=cohort_fill_ten]{cohort_fill_ten()}}
 }
 }

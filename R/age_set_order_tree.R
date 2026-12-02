@@ -38,10 +38,8 @@
 #'
 #' @seealso
 #' Related age functions
-#' - [age_set_order()]: Order age groups by lower limit, for labels that
-#'   do not form a reporting tree.
-#' - [age_labels_tree()]: Create new labels for a reporting tree, rather
-#'   than ordering existing ones.
+#' - [age_set_order()]: Order age groups by lower limit.
+#' - [age_labels_tree()]: Create labels for a reporting tree.
 #'
 #' Period and cohort versions
 #' - [period_set_order_tree()]

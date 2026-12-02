@@ -34,10 +34,8 @@ sort labels), so See also does not try to anticipate the next task.
 
 ### Entries
 
-Related-function entries are bullets: a link, a colon, then a
-short description that contrasts the target with the current page
-("Check age labels in a data frame column, rather than the levels of a
-factor.").
+Related-function entries are bullets: a link, a colon, then the
+target's standard description (see "Standard descriptions" below).
 
 Version entries are bare links, one bullet per page:
 
@@ -76,6 +74,46 @@ Add near neighbours in purpose whose names differ more, where a reader
 could plausibly have wanted them instead (e.g. `age_coarsen_to()` /
 `age_mapping()`; `age_diagnose_levels()` / `age_is_total()`).
 
+### Standard descriptions
+
+Each page is described the same way wherever it is linked, so readers
+learn to recognise it. Descriptions say what the target does, in words
+that bring out how it differs from its neighbours. They have no "rather
+than" clauses, which make readers work out the comparison.
+
+| Page | Description |
+|---|---|
+| `age_coarsen()` | Coarsen to age groups defined by break points. |
+| `age_coarsen_five()` | Coarsen to standard age groups. |
+| `age_coarsen_to()` | Coarsen to an existing set of labels. |
+| `age_df_coarsen_to()` | Coarsen an age column in a data frame, using target labels that can differ between groups. |
+| `age_diagnose_levels()` | Check the levels of a factor, including unused levels. |
+| `age_df_diagnose_values()` | Check age labels in a data frame column, optionally within groups. |
+| `age_extend()` | Add age groups to the end of a set. |
+| `age_fill()` | Add missing age groups inside a set. |
+| `age_is_missing()` | Find labels for missing values. |
+| `age_is_open_right()` | Find age groups with no upper limit. |
+| `age_is_subtotal()` | Find labels for subtotals. |
+| `age_is_total()` | Find labels for totals. |
+| `age_labels()` | Create age group labels. |
+| `age_labels_tree()` | Create labels for a reporting tree. |
+| `age_lower()` | Extract limits, midpoints, widths, and intervals. |
+| `age_mapping()` | Show how two sets of labels relate. |
+| `age_set_open_right()` | Create an open age group, merging age groups where needed. |
+| `age_set_order()` | Order age groups by lower limit. |
+| `age_set_order_tree()` | Order labels as a reporting tree. |
+| `age_standard()` | Convert labels to the standard format. |
+
+Period and cohort pages use the same descriptions, with "age group"
+replaced by "period" or "cohort", except:
+
+| Page | Period and cohort description |
+|---|---|
+| `*_coarsen_five()` | Coarsen to five- or ten-year periods (cohorts). |
+| `*_is_open_left()` | Find periods (cohorts) that are open on the left or right. |
+
+A page added to the package needs a row here before it is linked.
+
 ### Functions that do not exist
 
 Some functions suggested by the naming pattern are intentionally
@@ -99,5 +137,6 @@ are visible. Do not write these names in help pages.
 `dev/seealso/check-seealso.R` checks See also sections against these
 conventions (run after `devtools::document()`):
 group labels and order, version entries present and correct, no links
-to functions documented on the same page, and period and cohort pages
-mirroring age pages.
+to functions documented on the same page, each page described the same
+way everywhere it is linked, and period and cohort pages mirroring age
+pages. It does not check descriptions against the table above.

@@ -28,7 +28,7 @@
 #' - [period_is_open_left()], [period_is_open_right()]: Find periods
 #'   that are open on the left or right.
 #' - [period_diagnose_levels()], [period_assert_levels()]: Check the
-#'   whole set of levels, rather than finding individual labels.
+#'   levels of a factor, including unused levels.
 #'
 #' Age and cohort versions
 #' - [age_is_subtotal()]

@@ -159,12 +159,9 @@ period_labels_ten(
 \seealso{
 Related period functions
 \itemize{
-\item \code{\link[=period_labels_tree]{period_labels_tree()}}: Create labels that mix detailed and broad
-periods.
-\item \code{\link[=period_extend]{period_extend()}}: Add labels to the end of an existing set, rather
-than creating a new set.
-\item \code{\link[=period_standard]{period_standard()}}: Convert existing labels to the standard
-format, rather than creating new ones.
+\item \code{\link[=period_labels_tree]{period_labels_tree()}}: Create labels for a reporting tree.
+\item \code{\link[=period_extend]{period_extend()}}: Add periods to the end of a set.
+\item \code{\link[=period_standard]{period_standard()}}: Convert labels to the standard format.
 }
 
 Age and cohort versions

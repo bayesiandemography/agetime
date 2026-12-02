@@ -138,14 +138,11 @@ period_coarsen_to(c("2020", "2021"), to)
 \seealso{
 Related period functions
 \itemize{
-\item \code{\link[=period_coarsen]{period_coarsen()}}: Coarsen to break points, rather than to an
-existing set of labels.
+\item \code{\link[=period_coarsen]{period_coarsen()}}: Coarsen to periods defined by break points.
 \item \code{\link[=period_df_coarsen_to]{period_df_coarsen_to()}}: Coarsen a period column in a data frame,
 using target labels that can differ between groups.
-\item \code{\link[=period_mapping]{period_mapping()}}: Show how two sets of labels relate, rather than
-recoding.
-\item \code{\link[=period_standard]{period_standard()}}: Convert labels to the standard format, without
-merging periods.
+\item \code{\link[=period_mapping]{period_mapping()}}: Show how two sets of labels relate.
+\item \code{\link[=period_standard]{period_standard()}}: Convert labels to the standard format.
 }
 
 Age and cohort versions

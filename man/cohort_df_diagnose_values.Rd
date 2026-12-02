@@ -286,17 +286,12 @@ dat |>
 Related cohort functions
 \itemize{
 \item \code{\link[=cohort_diagnose_levels]{cohort_diagnose_levels()}}, \code{\link[=cohort_assert_levels]{cohort_assert_levels()}}: Check the
-levels of a factor, including unused levels, rather than the values
-in a data frame column.
-\item \code{\link[=cohort_is_total]{cohort_is_total()}}: Find which labels are totals, rather than
-checking the whole set.
-\item \code{\link[=cohort_is_subtotal]{cohort_is_subtotal()}}: Find which labels are subtotals, rather
-than checking the whole set.
-\item \code{\link[=cohort_is_missing]{cohort_is_missing()}}: Find which labels are missing values, rather
-than checking the whole set.
-\item \code{\link[=cohort_is_open_left]{cohort_is_open_left()}}, \code{\link[=cohort_is_open_right]{cohort_is_open_right()}}: Find which
-cohorts are open on the left or right, rather than checking the
-whole set.
+levels of a factor, including unused levels.
+\item \code{\link[=cohort_is_total]{cohort_is_total()}}: Find labels for totals.
+\item \code{\link[=cohort_is_subtotal]{cohort_is_subtotal()}}: Find labels for subtotals.
+\item \code{\link[=cohort_is_missing]{cohort_is_missing()}}: Find labels for missing values.
+\item \code{\link[=cohort_is_open_left]{cohort_is_open_left()}}, \code{\link[=cohort_is_open_right]{cohort_is_open_right()}}: Find cohorts
+that are open on the left or right.
 }
 
 Age and period versions

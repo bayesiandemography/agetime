@@ -47,10 +47,8 @@ age_standard(labels)
 Related age functions
 \itemize{
 \item \code{\link[=age_labels]{age_labels()}}, \code{\link[=age_labels_one]{age_labels_one()}}, \code{\link[=age_labels_five]{age_labels_five()}},
-\code{\link[=age_labels_ten]{age_labels_ten()}}, \code{\link[=age_labels_life]{age_labels_life()}}: Create new labels, rather
-than converting existing ones.
-\item \code{\link[=age_coarsen_to]{age_coarsen_to()}}: Convert labels to match an existing set,
-merging age groups where needed.
+\code{\link[=age_labels_ten]{age_labels_ten()}}, \code{\link[=age_labels_life]{age_labels_life()}}: Create age group labels.
+\item \code{\link[=age_coarsen_to]{age_coarsen_to()}}: Coarsen to an existing set of labels.
 }
 
 Period and cohort versions

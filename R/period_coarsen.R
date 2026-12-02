@@ -75,13 +75,12 @@
 #' @seealso
 #' Related period functions
 #' - [period_coarsen_five()], [period_coarsen_ten()]: Coarsen to five-
-#'   or ten-year periods, rather than to break points.
-#' - [period_coarsen_to()]: Coarsen to an existing set of labels, rather
-#'   than to break points.
+#'   or ten-year periods.
+#' - [period_coarsen_to()]: Coarsen to an existing set of labels.
 #' - [period_df_coarsen_to()]: Coarsen a period column in a data frame,
 #'   using target labels that can differ between groups.
-#' - [period_set_open_left()], [period_set_open_right()]: Merge only the
-#'   earliest or latest periods, into an open period.
+#' - [period_set_open_left()], [period_set_open_right()]: Create an open
+#'   period, merging periods where needed.
 #'
 #' Age and cohort versions
 #' - [age_coarsen()]
@@ -157,14 +156,11 @@ period_coarsen <- function(labels,
 #' period_coarsen_to(c("2020", "2021"), to)
 #' @seealso
 #' Related period functions
-#' - [period_coarsen()]: Coarsen to break points, rather than to an
-#'   existing set of labels.
+#' - [period_coarsen()]: Coarsen to periods defined by break points.
 #' - [period_df_coarsen_to()]: Coarsen a period column in a data frame,
 #'   using target labels that can differ between groups.
-#' - [period_mapping()]: Show how two sets of labels relate, rather than
-#'   recoding.
-#' - [period_standard()]: Convert labels to the standard format, without
-#'   merging periods.
+#' - [period_mapping()]: Show how two sets of labels relate.
+#' - [period_standard()]: Convert labels to the standard format.
 #'
 #' Age and cohort versions
 #' - [age_coarsen_to()]
@@ -231,13 +227,10 @@ period_coarsen_to <- function(labels,
 #'
 #' @seealso
 #' Related period functions
-#' - [period_coarsen()]: Coarsen to break points, rather than to five-
-#'   or ten-year periods.
-#' - [period_coarsen_to()]: Coarsen to an existing set of labels, rather
-#'   than to five- or ten-year periods.
+#' - [period_coarsen()]: Coarsen to periods defined by break points.
+#' - [period_coarsen_to()]: Coarsen to an existing set of labels.
 #' - [period_fill()], [period_fill_one()], [period_fill_five()],
-#'   [period_fill_ten()]: Add periods that are missing, rather than
-#'   merging existing ones.
+#'   [period_fill_ten()]: Add missing periods inside a set.
 #'
 #' Age and cohort versions
 #' - [age_coarsen_five()], [age_coarsen_ten()], [age_coarsen_life()]

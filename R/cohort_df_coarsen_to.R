@@ -16,8 +16,7 @@
 #'
 #' @seealso
 #' Related cohort functions
-#' - [cohort_coarsen_to()]: Coarsen a vector of labels, using a single
-#'   set of target labels.
+#' - [cohort_coarsen_to()]: Coarsen to an existing set of labels.
 #'
 #' Age and period versions
 #' - [age_df_coarsen_to()]

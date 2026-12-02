@@ -169,17 +169,12 @@ period_diagnose_levels(fac, no_gap = TRUE)
 Related period functions
 \itemize{
 \item \code{\link[=period_df_diagnose_values]{period_df_diagnose_values()}}, \code{\link[=period_df_assert_values]{period_df_assert_values()}}: Check
-period labels in a data frame column, rather than the levels of a
-factor. Can check within groups.
-\item \code{\link[=period_is_total]{period_is_total()}}: Find which labels are totals, rather than
-checking the whole set.
-\item \code{\link[=period_is_subtotal]{period_is_subtotal()}}: Find which labels are subtotals, rather
-than checking the whole set.
-\item \code{\link[=period_is_missing]{period_is_missing()}}: Find which labels are missing values, rather
-than checking the whole set.
-\item \code{\link[=period_is_open_left]{period_is_open_left()}}, \code{\link[=period_is_open_right]{period_is_open_right()}}: Find which
-periods are open on the left or right, rather than checking the
-whole set.
+period labels in a data frame column, optionally within groups.
+\item \code{\link[=period_is_total]{period_is_total()}}: Find labels for totals.
+\item \code{\link[=period_is_subtotal]{period_is_subtotal()}}: Find labels for subtotals.
+\item \code{\link[=period_is_missing]{period_is_missing()}}: Find labels for missing values.
+\item \code{\link[=period_is_open_left]{period_is_open_left()}}, \code{\link[=period_is_open_right]{period_is_open_right()}}: Find periods
+that are open on the left or right.
 }
 
 Age and cohort versions

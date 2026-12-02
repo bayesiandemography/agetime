@@ -139,9 +139,8 @@ period_set_open_right(labels, at = 2030)
 Related period functions
 \itemize{
 \item \code{\link[=period_is_open_left]{period_is_open_left()}}, \code{\link[=period_is_open_right]{period_is_open_right()}}: Find periods
-that are open on the left or right, rather than creating one.
-\item \code{\link[=period_coarsen]{period_coarsen()}}: Merge periods at any break points, not just at
-the ends.
+that are open on the left or right.
+\item \code{\link[=period_coarsen]{period_coarsen()}}: Coarsen to periods defined by break points.
 }
 
 Age and cohort versions

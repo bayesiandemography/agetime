@@ -156,7 +156,7 @@ Related cohort functions
 \item \code{\link[=cohort_is_open_left]{cohort_is_open_left()}}, \code{\link[=cohort_is_open_right]{cohort_is_open_right()}}: Find cohorts
 that are open on the left or right.
 \item \code{\link[=cohort_diagnose_levels]{cohort_diagnose_levels()}}, \code{\link[=cohort_assert_levels]{cohort_assert_levels()}}: Check the
-whole set of levels, rather than finding individual labels.
+levels of a factor, including unused levels.
 }
 
 Age and period versions

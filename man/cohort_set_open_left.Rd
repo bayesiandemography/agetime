@@ -141,9 +141,8 @@ cohort_set_open_right(labels, at = 2030)
 Related cohort functions
 \itemize{
 \item \code{\link[=cohort_is_open_left]{cohort_is_open_left()}}, \code{\link[=cohort_is_open_right]{cohort_is_open_right()}}: Find cohorts
-that are open on the left or right, rather than creating one.
-\item \code{\link[=cohort_coarsen]{cohort_coarsen()}}: Merge cohorts at any break points, not just at
-the ends.
+that are open on the left or right.
+\item \code{\link[=cohort_coarsen]{cohort_coarsen()}}: Coarsen to cohorts defined by break points.
 }
 
 Age and period versions

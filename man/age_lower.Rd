@@ -121,13 +121,14 @@ age_lower(pop)
 \seealso{
 Related age functions
 \itemize{
-\item \code{\link[=age_set_order]{age_set_order()}}: Put age groups in order, rather than extracting
-limits to sort by.
+\item \code{\link[=age_set_order]{age_set_order()}}: Order age groups by lower limit.
 }
 
 Period and cohort versions
 \itemize{
-\item \code{\link[=period_lower]{period_lower()}}, \code{\link[=period_mid]{period_mid()}}, \code{\link[=period_upper]{period_upper()}}, \code{\link[=period_width]{period_width()}}, \code{\link[=period_interval]{period_interval()}}
-\item \code{\link[=cohort_lower]{cohort_lower()}}, \code{\link[=cohort_mid]{cohort_mid()}}, \code{\link[=cohort_upper]{cohort_upper()}}, \code{\link[=cohort_width]{cohort_width()}}, \code{\link[=cohort_interval]{cohort_interval()}}
+\item \code{\link[=period_lower]{period_lower()}}, \code{\link[=period_mid]{period_mid()}}, \code{\link[=period_upper]{period_upper()}},
+\code{\link[=period_width]{period_width()}}, \code{\link[=period_interval]{period_interval()}}
+\item \code{\link[=cohort_lower]{cohort_lower()}}, \code{\link[=cohort_mid]{cohort_mid()}}, \code{\link[=cohort_upper]{cohort_upper()}},
+\code{\link[=cohort_width]{cohort_width()}}, \code{\link[=cohort_interval]{cohort_interval()}}
 }
 }

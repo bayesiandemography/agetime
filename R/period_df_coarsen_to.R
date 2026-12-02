@@ -16,8 +16,7 @@
 #'
 #' @seealso
 #' Related period functions
-#' - [period_coarsen_to()]: Coarsen a vector of labels, using a single
-#'   set of target labels.
+#' - [period_coarsen_to()]: Coarsen to an existing set of labels.
 #'
 #' Age and cohort versions
 #' - [age_df_coarsen_to()]

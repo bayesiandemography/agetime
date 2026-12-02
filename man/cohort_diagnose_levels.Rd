@@ -170,17 +170,12 @@ cohort_diagnose_levels(fac, no_gap = TRUE)
 Related cohort functions
 \itemize{
 \item \code{\link[=cohort_df_diagnose_values]{cohort_df_diagnose_values()}}, \code{\link[=cohort_df_assert_values]{cohort_df_assert_values()}}: Check
-cohort labels in a data frame column, rather than the levels of a
-factor. Can check within groups.
-\item \code{\link[=cohort_is_total]{cohort_is_total()}}: Find which labels are totals, rather than
-checking the whole set.
-\item \code{\link[=cohort_is_subtotal]{cohort_is_subtotal()}}: Find which labels are subtotals, rather
-than checking the whole set.
-\item \code{\link[=cohort_is_missing]{cohort_is_missing()}}: Find which labels are missing values, rather
-than checking the whole set.
-\item \code{\link[=cohort_is_open_left]{cohort_is_open_left()}}, \code{\link[=cohort_is_open_right]{cohort_is_open_right()}}: Find which
-cohorts are open on the left or right, rather than checking the
-whole set.
+cohort labels in a data frame column, optionally within groups.
+\item \code{\link[=cohort_is_total]{cohort_is_total()}}: Find labels for totals.
+\item \code{\link[=cohort_is_subtotal]{cohort_is_subtotal()}}: Find labels for subtotals.
+\item \code{\link[=cohort_is_missing]{cohort_is_missing()}}: Find labels for missing values.
+\item \code{\link[=cohort_is_open_left]{cohort_is_open_left()}}, \code{\link[=cohort_is_open_right]{cohort_is_open_right()}}: Find cohorts
+that are open on the left or right.
 }
 
 Age and period versions

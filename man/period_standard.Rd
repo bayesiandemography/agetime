@@ -125,10 +125,8 @@ period_standard(labels)
 Related period functions
 \itemize{
 \item \code{\link[=period_labels]{period_labels()}}, \code{\link[=period_labels_one]{period_labels_one()}}, \code{\link[=period_labels_five]{period_labels_five()}},
-\code{\link[=period_labels_ten]{period_labels_ten()}}: Create new labels, rather than converting
-existing ones.
-\item \code{\link[=period_coarsen_to]{period_coarsen_to()}}: Convert labels to match an existing set,
-merging periods where needed.
+\code{\link[=period_labels_ten]{period_labels_ten()}}: Create period labels.
+\item \code{\link[=period_coarsen_to]{period_coarsen_to()}}: Coarsen to an existing set of labels.
 }
 
 Age and cohort versions

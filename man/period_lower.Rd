@@ -228,8 +228,7 @@ period_lower(periods)
 \seealso{
 Related period functions
 \itemize{
-\item \code{\link[=period_set_order]{period_set_order()}}: Put periods in order, rather than extracting
-limits to sort by.
+\item \code{\link[=period_set_order]{period_set_order()}}: Order periods by lower limit.
 }
 
 Age and cohort versions

@@ -143,11 +143,9 @@ cohort_extend(labels, n = 2, include_labels = FALSE)
 Related cohort functions
 \itemize{
 \item \code{\link[=cohort_fill]{cohort_fill()}}, \code{\link[=cohort_fill_one]{cohort_fill_one()}}, \code{\link[=cohort_fill_five]{cohort_fill_five()}},
-\code{\link[=cohort_fill_ten]{cohort_fill_ten()}}: Add cohorts inside an existing set, rather
-than at the end.
+\code{\link[=cohort_fill_ten]{cohort_fill_ten()}}: Add missing cohorts inside a set.
 \item \code{\link[=cohort_labels]{cohort_labels()}}, \code{\link[=cohort_labels_one]{cohort_labels_one()}}, \code{\link[=cohort_labels_five]{cohort_labels_five()}},
-\code{\link[=cohort_labels_ten]{cohort_labels_ten()}}: Create a new set of labels, rather than
-adding to an existing set.
+\code{\link[=cohort_labels_ten]{cohort_labels_ten()}}: Create cohort labels.
 }
 
 Age and period versions

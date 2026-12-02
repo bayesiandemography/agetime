@@ -17,9 +17,8 @@
 #' @seealso
 #' Related cohort functions
 #' - [cohort_is_open_left()], [cohort_is_open_right()]: Find cohorts
-#'   that are open on the left or right, rather than creating one.
-#' - [cohort_coarsen()]: Merge cohorts at any break points, not just at
-#'   the ends.
+#'   that are open on the left or right.
+#' - [cohort_coarsen()]: Coarsen to cohorts defined by break points.
 #'
 #' Age and period versions
 #' - [age_set_open_right()]

@@ -40,17 +40,12 @@
 #' @seealso
 #' Related cohort functions
 #' - [cohort_diagnose_levels()], [cohort_assert_levels()]: Check the
-#'   levels of a factor, including unused levels, rather than the values
-#'   in a data frame column.
-#' - [cohort_is_total()]: Find which labels are totals, rather than
-#'   checking the whole set.
-#' - [cohort_is_subtotal()]: Find which labels are subtotals, rather
-#'   than checking the whole set.
-#' - [cohort_is_missing()]: Find which labels are missing values, rather
-#'   than checking the whole set.
-#' - [cohort_is_open_left()], [cohort_is_open_right()]: Find which
-#'   cohorts are open on the left or right, rather than checking the
-#'   whole set.
+#'   levels of a factor, including unused levels.
+#' - [cohort_is_total()]: Find labels for totals.
+#' - [cohort_is_subtotal()]: Find labels for subtotals.
+#' - [cohort_is_missing()]: Find labels for missing values.
+#' - [cohort_is_open_left()], [cohort_is_open_right()]: Find cohorts
+#'   that are open on the left or right.
 #'
 #' Age and period versions
 #' - [age_df_diagnose_values()], [age_df_assert_values()]

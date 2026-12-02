@@ -76,10 +76,8 @@ levels(age_set_order_tree(labels))
 \seealso{
 Related age functions
 \itemize{
-\item \code{\link[=age_set_order]{age_set_order()}}: Order age groups by lower limit, for labels that
-do not form a reporting tree.
-\item \code{\link[=age_labels_tree]{age_labels_tree()}}: Create new labels for a reporting tree, rather
-than ordering existing ones.
+\item \code{\link[=age_set_order]{age_set_order()}}: Order age groups by lower limit.
+\item \code{\link[=age_labels_tree]{age_labels_tree()}}: Create labels for a reporting tree.
 }
 
 Period and cohort versions

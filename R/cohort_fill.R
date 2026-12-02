@@ -19,13 +19,10 @@
 #'
 #' @seealso
 #' Related cohort functions
-#' - [cohort_extend()]: Add cohorts at the end of an existing set,
-#'   rather than inside it.
-#' - [cohort_coarsen()]: Merge existing cohorts at break points, rather
-#'   than adding new ones.
-#' - [cohort_coarsen_five()], [cohort_coarsen_ten()]: Merge existing
-#'   cohorts into five- or ten-year cohorts, rather than adding new
-#'   ones.
+#' - [cohort_extend()]: Add cohorts to the end of a set.
+#' - [cohort_coarsen()]: Coarsen to cohorts defined by break points.
+#' - [cohort_coarsen_five()], [cohort_coarsen_ten()]: Coarsen to five-
+#'   or ten-year cohorts.
 #'
 #' Age and period versions
 #' - [age_fill()], [age_fill_one()], [age_fill_five()],

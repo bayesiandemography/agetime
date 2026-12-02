@@ -49,8 +49,7 @@
 #'
 #' @seealso
 #' Related cohort functions
-#' - [cohort_coarsen_to()]: Recode labels to another classification,
-#'   rather than showing how the two relate.
+#' - [cohort_coarsen_to()]: Coarsen to an existing set of labels.
 #'
 #' Age and period versions
 #' - [age_mapping()]

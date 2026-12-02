@@ -145,10 +145,8 @@ period_set_order_tree(labels)
 \seealso{
 Related period functions
 \itemize{
-\item \code{\link[=period_set_order]{period_set_order()}}: Order periods by lower limit, for labels that
-do not form a reporting tree.
-\item \code{\link[=period_labels_tree]{period_labels_tree()}}: Create new labels for a reporting tree,
-rather than ordering existing ones.
+\item \code{\link[=period_set_order]{period_set_order()}}: Order periods by lower limit.
+\item \code{\link[=period_labels_tree]{period_labels_tree()}}: Create labels for a reporting tree.
 }
 
 Age and cohort versions

@@ -25,11 +25,10 @@
 #'
 #' @seealso
 #' Related cohort functions
-#' - [cohort_set_order_tree()]: Order labels that form a reporting tree.
+#' - [cohort_set_order_tree()]: Order labels as a reporting tree.
 #' - [cohort_lower()], [cohort_mid()], [cohort_upper()],
-#'   [cohort_width()], [cohort_interval()]: Extract lower limits and
-#'   other numbers, for example to sort rows, rather than ordering
-#'   levels.
+#'   [cohort_width()], [cohort_interval()]: Extract limits, midpoints,
+#'   widths, and intervals.
 #'
 #' Age and period versions
 #' - [age_set_order()]

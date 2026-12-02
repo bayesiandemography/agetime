@@ -166,12 +166,9 @@ cohort_labels_ten(
 \seealso{
 Related cohort functions
 \itemize{
-\item \code{\link[=cohort_labels_tree]{cohort_labels_tree()}}: Create labels that mix detailed and broad
-cohorts.
-\item \code{\link[=cohort_extend]{cohort_extend()}}: Add labels to the end of an existing set, rather
-than creating a new set.
-\item \code{\link[=cohort_standard]{cohort_standard()}}: Convert existing labels to the standard
-format, rather than creating new ones.
+\item \code{\link[=cohort_labels_tree]{cohort_labels_tree()}}: Create labels for a reporting tree.
+\item \code{\link[=cohort_extend]{cohort_extend()}}: Add cohorts to the end of a set.
+\item \code{\link[=cohort_standard]{cohort_standard()}}: Convert labels to the standard format.
 }
 
 Age and period versions

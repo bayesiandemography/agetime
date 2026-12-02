@@ -51,13 +51,12 @@
 #' @seealso
 #' Related age functions
 #' - [age_coarsen_five()], [age_coarsen_ten()], [age_coarsen_life()]:
-#'   Coarsen to standard age groups, rather than to break points.
-#' - [age_coarsen_to()]: Coarsen to an existing set of labels, rather
-#'   than to break points.
+#'   Coarsen to standard age groups.
+#' - [age_coarsen_to()]: Coarsen to an existing set of labels.
 #' - [age_df_coarsen_to()]: Coarsen an age column in a data frame, using
 #'   target labels that can differ between groups.
-#' - [age_set_open_right()]: Merge only the oldest age groups, into an
-#'   open age group.
+#' - [age_set_open_right()]: Create an open age group, merging age
+#'   groups where needed.
 #'
 #' Period and cohort versions
 #' - [period_coarsen()]
@@ -119,14 +118,11 @@ age_coarsen <- function(labels,
 #' age_coarsen_to(c("0", "1"), to)
 #' @seealso
 #' Related age functions
-#' - [age_coarsen()]: Coarsen to break points, rather than to an
-#'   existing set of labels.
+#' - [age_coarsen()]: Coarsen to age groups defined by break points.
 #' - [age_df_coarsen_to()]: Coarsen an age column in a data frame, using
 #'   target labels that can differ between groups.
-#' - [age_mapping()]: Show how two sets of labels relate, rather than
-#'   recoding.
-#' - [age_standard()]: Convert labels to the standard format, without
-#'   merging age groups.
+#' - [age_mapping()]: Show how two sets of labels relate.
+#' - [age_standard()]: Convert labels to the standard format.
 #'
 #' Period and cohort versions
 #' - [period_coarsen_to()]
@@ -183,13 +179,11 @@ age_coarsen_to <- function(labels,
 #'
 #' @seealso
 #' Related age functions
-#' - [age_coarsen()]: Coarsen to break points, rather than to standard
-#'   age groups.
-#' - [age_coarsen_to()]: Coarsen to an existing set of labels, rather
-#'   than to standard age groups.
-#' - [age_fill()], [age_fill_one()], [age_fill_five()], [age_fill_ten()],
-#'   [age_fill_life()]: Add age groups that are missing, rather than
-#'   merging existing ones.
+#' - [age_coarsen()]: Coarsen to age groups defined by break points.
+#' - [age_coarsen_to()]: Coarsen to an existing set of labels.
+#' - [age_fill()], [age_fill_one()], [age_fill_five()],
+#'   [age_fill_ten()], [age_fill_life()]: Add missing age groups inside
+#'   a set.
 #'
 #' Period and cohort versions
 #' - [period_coarsen_five()], [period_coarsen_ten()]

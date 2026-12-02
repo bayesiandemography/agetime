@@ -42,8 +42,8 @@ Related age functions
 \item \code{\link[=age_is_total]{age_is_total()}}: Find labels for totals.
 \item \code{\link[=age_is_subtotal]{age_is_subtotal()}}: Find labels for subtotals.
 \item \code{\link[=age_is_open_right]{age_is_open_right()}}: Find age groups with no upper limit.
-\item \code{\link[=age_diagnose_levels]{age_diagnose_levels()}}, \code{\link[=age_assert_levels]{age_assert_levels()}}: Check the whole
-set of levels, rather than finding individual labels.
+\item \code{\link[=age_diagnose_levels]{age_diagnose_levels()}}, \code{\link[=age_assert_levels]{age_assert_levels()}}: Check the levels of
+a factor, including unused levels.
 }
 
 Period and cohort versions

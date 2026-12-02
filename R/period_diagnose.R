@@ -74,17 +74,12 @@
 #' @seealso
 #' Related period functions
 #' - [period_df_diagnose_values()], [period_df_assert_values()]: Check
-#'   period labels in a data frame column, rather than the levels of a
-#'   factor. Can check within groups.
-#' - [period_is_total()]: Find which labels are totals, rather than
-#'   checking the whole set.
-#' - [period_is_subtotal()]: Find which labels are subtotals, rather
-#'   than checking the whole set.
-#' - [period_is_missing()]: Find which labels are missing values, rather
-#'   than checking the whole set.
-#' - [period_is_open_left()], [period_is_open_right()]: Find which
-#'   periods are open on the left or right, rather than checking the
-#'   whole set.
+#'   period labels in a data frame column, optionally within groups.
+#' - [period_is_total()]: Find labels for totals.
+#' - [period_is_subtotal()]: Find labels for subtotals.
+#' - [period_is_missing()]: Find labels for missing values.
+#' - [period_is_open_left()], [period_is_open_right()]: Find periods
+#'   that are open on the left or right.
 #'
 #' Age and cohort versions
 #' - [age_diagnose_levels()], [age_assert_levels()]

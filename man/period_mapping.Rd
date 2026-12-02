@@ -180,8 +180,7 @@ period_mapping(x)
 \seealso{
 Related period functions
 \itemize{
-\item \code{\link[=period_coarsen_to]{period_coarsen_to()}}: Recode labels to another classification,
-rather than showing how the two relate.
+\item \code{\link[=period_coarsen_to]{period_coarsen_to()}}: Coarsen to an existing set of labels.
 }
 
 Age and cohort versions
