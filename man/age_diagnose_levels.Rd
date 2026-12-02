@@ -161,8 +161,9 @@ age_assert_levels(fac, valid_life = TRUE)
 \seealso{
 \strong{Alternatives:}
 \itemize{
-\item \code{\link[=age_df_diagnose_values]{age_df_diagnose_values()}}: Check age labels in a data frame
-column, rather than the levels of a factor. Can check within groups.
+\item \code{\link[=age_df_diagnose_values]{age_df_diagnose_values()}}, \code{\link[=age_df_assert_values]{age_df_assert_values()}}: Check age
+labels in a data frame column, rather than the levels of a factor.
+Can check within groups.
 \item \code{\link[=age_is_total]{age_is_total()}}: Test individual labels, rather than the whole
 set of levels.
 }
@@ -176,7 +177,7 @@ tables (\code{valid_life}).
 
 \strong{Period and cohort versions:}
 \itemize{
-\item \code{\link[=period_diagnose_levels]{period_diagnose_levels()}}
-\item \code{\link[=cohort_diagnose_levels]{cohort_diagnose_levels()}}
+\item \code{\link[=period_diagnose_levels]{period_diagnose_levels()}}, \code{\link[=period_assert_levels]{period_assert_levels()}}
+\item \code{\link[=cohort_diagnose_levels]{cohort_diagnose_levels()}}, \code{\link[=cohort_assert_levels]{cohort_assert_levels()}}
 }
 }

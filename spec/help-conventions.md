@@ -32,16 +32,24 @@ short description that contrasts the target with the current page
 ("Check age labels in a data frame column, rather than the levels of a
 factor.").
 
-Version entries are bare links, one per bullet:
+Version entries are bare links, one bullet per page:
 
 ```r
 #' **Period and cohort versions:**
-#' - [period_diagnose_levels()]
-#' - [cohort_diagnose_levels()]
+#' - [period_diagnose_levels()], [period_assert_levels()]
+#' - [cohort_diagnose_levels()], [cohort_assert_levels()]
 ```
 
-When a page documents several functions, link the page's first
-function, both in version entries and when other pages link to it.
+An entry stands for a page, not a function. When the target page
+documents several functions, the entry links them all, in the order the
+page lists them, with one description covering them all:
+
+```r
+#' - [age_df_diagnose_values()], [age_df_assert_values()]: Check age
+#'   labels in a data frame column, rather than the levels of a factor.
+```
+
+Never link functions on the current page.
 
 ### Alternatives
 

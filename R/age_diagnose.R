@@ -75,8 +75,9 @@
 #'
 #' @seealso
 #' **Alternatives:**
-#' - [age_df_diagnose_values()]: Check age labels in a data frame
-#'   column, rather than the levels of a factor. Can check within groups.
+#' - [age_df_diagnose_values()], [age_df_assert_values()]: Check age
+#'   labels in a data frame column, rather than the levels of a factor.
+#'   Can check within groups.
 #' - [age_is_total()]: Test individual labels, rather than the whole
 #'   set of levels.
 #'
@@ -86,8 +87,8 @@
 #'   tables (`valid_life`).
 #'
 #' **Period and cohort versions:**
-#' - [period_diagnose_levels()]
-#' - [cohort_diagnose_levels()]
+#' - [period_diagnose_levels()], [period_assert_levels()]
+#' - [cohort_diagnose_levels()], [cohort_assert_levels()]
 #'
 #' @examples
 #' fac <- factor(c("0-4", "5-9", "0-4", "5-9"))

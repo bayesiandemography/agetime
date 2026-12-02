@@ -19,8 +19,9 @@
 ##                an Alternatives entry that does
 ## - domain:      an Alternatives entry linking another domain
 ## - unresolved:  a link to a topic that does not exist
-## - not_first:   a link that does not use the target page's first
-##                function (its \name)
+## - all_functions: an entry that does not link every function on its
+##                target page, in the page's order, or that links
+##                functions from more than one page
 ## - self:        a link to a function on the same page
 ## - duplicate:   the same page linked twice
 ## - versions:    versions group missing, or not linking exactly the
@@ -107,17 +108,22 @@ parse_seealso <- function(seealso) {
     if (tag == "\\strong") {
       label <- trimws(rd_text(el))
       add(kind = "label", group = label, target = NA_character_,
+          all_targets = "",
           link_first = NA, desc = NA_character_, n_links = 0L, text = label)
     } else if (tag == "\\itemize" && !is.na(label)) {
       for (item in split_items(el)) {
         item <- Filter(Negate(is_blank), item)
         links <- rd_links(item)
-        first <- if (length(item)) item[[1L]] else list()
-        link_first <- length(rd_links(first)) > 0L
-        rest <- if (length(item) > 1L) item[-1L] else list()
+        has_link <- vapply(item, function(x) length(rd_links(x)) > 0L, TRUE)
+        link_first <- length(item) > 0L && has_link[[1L]]
+        ## description: everything after the last link
+        last <- if (any(has_link)) max(which(has_link)) else 0L
+        rest <- if (last < length(item)) item[seq.int(last + 1L, length(item))] else list()
         desc <- trimws(rd_text(rest))
+        topics <- vapply(links, link_topic, "")
         add(kind = "entry", group = label,
-            target = if (length(links)) link_topic(links[[1L]]) else NA,
+            target = if (length(links)) topics[[1L]] else NA,
+            all_targets = paste(topics, collapse = "|"),
             link_first = link_first,
             desc = desc,
             n_links = length(links),
@@ -125,6 +131,7 @@ parse_seealso <- function(seealso) {
       }
     } else if (!is_blank(el)) {
       add(kind = "stray", group = NA_character_, target = NA_character_,
+          all_targets = "",
           link_first = NA,
           desc = NA_character_, n_links = 0L, text = trimws(rd_text(el)))
     }
@@ -133,6 +140,7 @@ parse_seealso <- function(seealso) {
     do.call(rbind, rows)
   else
     data.frame(kind = character(), group = character(), target = character(),
+               all_targets = character(),
                link_first = logical(), desc = character(),
                n_links = integer(), text = character())
 }
@@ -239,15 +247,25 @@ check_seealso <- function(pages = read_pages()) {
         fail(page, "concept", paste("not a concept page:", e$target))
       if (e$group == "Alternatives:" && e$target %in% CONCEPTS)
         fail(page, "concept", paste("concept page in Alternatives:", e$target))
-      target_name <- alias_to_name[e$target]
-      if (is.na(target_name)) {
-        fail(page, "unresolved", e$target)
+      topics <- strsplit(e$all_targets, "|", fixed = TRUE)[[1L]]
+      topic_names <- unname(alias_to_name[topics])
+      if (anyNA(topic_names)) {
+        fail(page, "unresolved", paste(topics[is.na(topic_names)], collapse = ", "))
         next
       }
-      if (e$target != target_name)
-        fail(page, "not_first", sprintf("%s (use %s)", e$target, target_name))
-      if (target_name == page$name)
-        fail(page, "self", e$target)
+      target_name <- topic_names[[1L]]
+      if (any(topic_names == page$name)) {
+        fail(page, "self", paste(topics[topic_names == page$name], collapse = ", "))
+        next
+      }
+      if (length(unique(topic_names)) > 1L)
+        fail(page, "all_functions",
+             paste("entry links more than one page:", e$text))
+      else if (!(target_name %in% CONCEPTS) &&
+                 !identical(topics, by_name[[target_name]]$aliases))
+        fail(page, "all_functions",
+             sprintf("%s (want %s)", paste(topics, collapse = ", "),
+                     paste(by_name[[target_name]]$aliases, collapse = ", ")))
       target_domain <- by_name[[target_name]]$domain
       if (e$group == "Alternatives:" && !(target_name %in% CONCEPTS) &&
             !identical(target_domain, page$domain))
