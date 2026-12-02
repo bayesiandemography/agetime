@@ -11,6 +11,7 @@ and cohorts.
 }
 \details{
 For an introduction to reporting trees, see \link{reporting_trees}.
+For age groups in life tables, see \link{life_table_ages}.
 }
 \section{Functions}{
 

@@ -71,20 +71,10 @@ and the intermediate age groups are added as factor levels.
 \item \code{age_fill_one()} adds age groups with width 1.
 \item \code{age_fill_five()} adds age groups with width 5.
 \item \code{age_fill_ten()} adds age groups with width 10.
-\item \code{age_fill_life()} adds age groups used by an abridged life table.
+\item \code{age_fill_life()} adds age groups used by an
+\link[=life_table_ages]{abridged life table}.
 }
 }
-\section{Abridged and complete life tables}{
-
-\itemize{
-\item An abridged life table uses age groups \code{"0"}
-and \code{"1-4"}, followed by 5-year age groups such as \code{"5-9"} and \code{"10-14"}.
-\item A complete life table uses single-year age groups such as \code{"0"}, \code{"1"}, and \code{"2"}.
-\item Both types of life table usually have an open age group
-such as \code{"85+"} or \code{"100+"}.
-}
-}
-
 \examples{
 labels <- factor(c("0-4", "20-24"))
 labels

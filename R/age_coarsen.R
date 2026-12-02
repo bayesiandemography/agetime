@@ -151,7 +151,8 @@ age_coarsen_to <- function(labels,
 #'
 #' - `age_coarsen_five()` Five-year age groups
 #' - `age_coarsen_ten()` Ten-year age groups
-#' - `age_coarsen_life()` Age groups used in abridged life tables
+#' - `age_coarsen_life()` Age groups used in
+#'   [abridged life tables][life_table_ages]
 #'
 #' @details
 #'
@@ -161,7 +162,6 @@ age_coarsen_to <- function(labels,
 #' If `labels` is a factor, its levels are modified
 #' along with its elements.
 #'
-#' @inheritSection age_diagnose_levels Abridged and complete life tables
 #' @inheritParams age_lower
 #' @inheritParams age_coarsen
 #' @return Factor with the same length as `labels`.

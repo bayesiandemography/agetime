@@ -1,10 +1,10 @@
 #' Create New Age Group Labels
 #'
 #' Create a new set of age group labels.
+#' `age_labels_life()` creates the age groups used in an
+#' [abridged life table][life_table_ages].
 #'
 #' @inheritSection age_standard Rules for formatting output
-#'
-#' @inheritSection age_diagnose_levels Abridged and complete life tables
 #'
 #' @param breaks Boundaries between age groups.
 #' A numeric vector.

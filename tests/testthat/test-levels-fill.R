@@ -229,14 +229,14 @@ test_that("age_fill_life() returns a factor for one level", {
 test_that("age_fill_life() errors for non-life-table labels", {
   expect_error(
     age_fill_life(c("0-4", "5-9")),
-    "Label .0-4. is not valid for a life table"
+    "Label .0-4. is not valid for an abridged life table"
   )
 })
 
 test_that("age_fill_life() names the invalid label when synonyms are present", {
   expect_error(
     age_fill_life(c("0", "infant", "3-7")),
-    "Label .3-7. is not valid for a life table"
+    "Label .3-7. is not valid for an abridged life table"
   )
 })
 

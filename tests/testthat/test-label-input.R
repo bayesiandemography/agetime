@@ -1,45 +1,52 @@
 intervals_with_bounds <- function(label, lower, upper) {
   m <- matrix(
     c(lower, upper),
-    nrow = 1L,
+    nrow = length(label),
     ncol = 2L,
     dimnames = list(label, c("1", "2"))
   )
+  i <- seq_along(label)
   out <- list(
     labels_unique = label,
     labels_unique_norm_unique = label,
     m = m,
-    i = 1L,
-    i_x_to_xu = 1L,
-    i_xun_to_xunu = 1L
+    i = i,
+    i_x_to_xu = i,
+    i_xun_to_xunu = i
   )
   class(out) <- c("agetime_intervals_age", "agetime_intervals")
   out
 }
 
-test_that("label_non_life() flags an interval with lower 1 and upper 4", {
-  intervals <- intervals_with_bounds("1-4", lower = 1, upper = 4)
-  expect_identical(agetime:::label_non_life(intervals), "1-4")
+test_that("is_life_abridged() accepts abridged age groups only", {
+  intervals <- intervals_with_bounds(
+    c("0", "1-4", "5-9", "85+", "1", "5-14", "7-12", "7+", "<5", "Total"),
+    lower = c(0, 1, 5, 85, 1, 5, 7, 7, -Inf, NA),
+    upper = c(1, 5, 10, Inf, 2, 15, 13, Inf, 5, NA)
+  )
+  expect_identical(
+    agetime:::is_life_abridged(intervals),
+    c(TRUE, TRUE, TRUE, TRUE, FALSE, FALSE, FALSE, FALSE, FALSE, TRUE)
+  )
 })
 
-test_that("label_non_life() flags an interval with lower 10 and upper 13", {
-  intervals <- intervals_with_bounds("10-13", lower = 10, upper = 13)
-  expect_identical(agetime:::label_non_life(intervals), "10-13")
+test_that("is_life_complete() accepts complete age groups only", {
+  intervals <- intervals_with_bounds(
+    c("0", "1", "99", "1+", "87+", "0+", "1-4", "<5", "Total"),
+    lower = c(0, 1, 99, 1, 87, 0, 1, -Inf, NA),
+    upper = c(1, 2, 100, Inf, Inf, Inf, 5, 5, NA)
+  )
+  expect_identical(
+    agetime:::is_life_complete(intervals),
+    c(TRUE, TRUE, TRUE, TRUE, TRUE, FALSE, FALSE, FALSE, TRUE)
+  )
 })
 
-test_that("label_non_life() skips intervals with missing lower bounds", {
+test_that("label_non_abridged() returns first unusable label, or NULL", {
+  intervals <- intervals_with_bounds("10-13", lower = 10, upper = 14)
+  expect_identical(agetime:::label_non_abridged(intervals), "10-13")
   intervals <- intervals_with_bounds("Total", lower = NA_real_, upper = NA_real_)
-  expect_null(agetime:::label_non_life(intervals))
-})
-
-test_that("label_non_life() flags open-left intervals", {
-  intervals <- intervals_with_bounds("<5", lower = -Inf, upper = 5)
-  expect_identical(agetime:::label_non_life(intervals), "<5")
-})
-
-test_that("label_non_life() flags a lower bound not divisible by 5", {
-  intervals <- intervals_with_bounds("7-12", lower = 7, upper = 12)
-  expect_identical(agetime:::label_non_life(intervals), "7-12")
+  expect_null(agetime:::label_non_abridged(intervals))
 })
 
 test_that("label_name() errors for an invalid label_type", {

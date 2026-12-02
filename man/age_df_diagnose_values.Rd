@@ -110,15 +110,9 @@ Default is \code{FALSE} (don't check).}
 age group has a lower limit of zero.
 Default is \code{FALSE} (don't check).}
 
-\item{valid_life}{Check that the age groups form a full classification
-for an abridged life table. All intervals must be admissible for an
-abridged life table. Together they must cover all ages from zero through
-an open final age group, with no gaps or overlaps.
-Repeated labels and synonyms count as overlaps
-under the same rules as \code{no_overlap}. Totals and missing values are
-ignored; use \code{no_total} and \code{no_missing} to forbid them.
-Empty classifications fail. See \code{\link[=age_diagnose_levels]{age_diagnose_levels()}} for life-table
-conventions.
+\item{valid_life}{Check that the age groups form a full
+classification for a complete or abridged
+\link[=life_table_ages]{life table}.
 Default is \code{FALSE} (don't check).}
 
 \item{valid_tree}{Check that age groups form a

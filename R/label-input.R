@@ -1,51 +1,81 @@
 # label-input.R
 # Coerce user label vectors and supply domain-specific label helpers.
 # Used at the start of inner_* functions and in life-table checks.
-#' Find First Non-Life Label
+#' Which Intervals Can Be Used in Abridged Life Tables
+#'
+#' Abridged life tables use `"0"`, `"1-4"`, 5-year age groups
+#' starting at multiples of five, and an open age group
+#' starting at a multiple of five.
 #'
 #' @param intervals An `agetime_intervals` object.
-#' @returns First non-life-table label, or `NULL` if all are valid.
+#' @returns Logical vector, one element per row of `get_m(intervals)`.
+#' Rows without limits (totals, missing values, unparsed labels)
+#' are `TRUE`.
 #'
 #' @noRd
-
-
-label_non_life <- function(intervals) {
+is_life_abridged <- function(intervals) {
   m <- get_m(intervals)
+  l <- m[, 1L]
+  u <- m[, 2L]
+  ans <- (l == 0 & u == 1) |
+    (l == 1 & u == 5) |
+    (is.finite(l) & l >= 5 & l %% 5 == 0 & (u == Inf | u - l == 5))
+  ans[is.na(l)] <- TRUE
+  unname(ans)
+}
+
+
+#' Which Intervals Can Be Used in Complete Life Tables
+#'
+#' Complete life tables use single-year age groups starting
+#' at zero, and an open age group starting at one or older.
+#'
+#' @inheritParams is_life_abridged
+#' @returns Logical vector, one element per row of `get_m(intervals)`.
+#' Rows without limits (totals, missing values, unparsed labels)
+#' are `TRUE`.
+#'
+#' @noRd
+is_life_complete <- function(intervals) {
+  m <- get_m(intervals)
+  l <- m[, 1L]
+  u <- m[, 2L]
+  is_whole <- is.finite(l) & l == round(l)
+  ans <- is_whole & l >= 0 & (u - l == 1 | (u == Inf & l >= 1))
+  ans[is.na(l)] <- TRUE
+  unname(ans)
+}
+
+
+#' Label for a Row of the Interval Matrix
+#'
+#' The interval matrix is indexed by unique normalized labels,
+#' which is shorter than the unique labels when two labels are
+#' synonyms.
+#'
+#' @inheritParams is_life_abridged
+#' @param i Row of `get_m(intervals)`.
+#' @returns Character scalar.
+#'
+#' @noRd
+label_for_m_row <- function(intervals, i) {
   labels <- get_labels_unique(intervals)
   i_xun_to_xunu <- get_i_xun_to_xunu(intervals)
-  n <- nrow(m)
-  is_equal <- function(x, y) {
-    isTRUE(all.equal(x, y, check.attributes = FALSE))
-  }
-  for (i in seq_len(n)) {
-    l <- m[i, 1L]
-    u <- m[i, 2L]
-    ## m is indexed by unique normalized labels, which is shorter
-    ## than labels_unique when two labels are synonyms
-    label <- labels[[match(i, i_xun_to_xunu)]]
-    if (is.na(l)) {
-      NULL
-    } else if (is.infinite(l)) {
-      return(label)
-    } else if (is_equal(l, 0L)) {
-      if (!is_equal(u, 1L)) {
-        return(label)
-      }
-    } else if (is_equal(l, 1L)) {
-      if (!is_equal(u, 5L)) {
-        return(label)
-      }
-    } else {
-      if (l %% 5L != 0L) {
-        return(label)
-      }
-      if (is.finite(u) && (((u - l) %% 5L) != 0L)) {
-        return(label)
-      }
-    }
-  }
-  NULL
+  labels[[match(i, i_xun_to_xunu)]]
 }
+
+
+#' Find First Label Not Usable in an Abridged Life Table
+#'
+#' @inheritParams is_life_abridged
+#' @returns First such label, or `NULL` if all can be used.
+#'
+#' @noRd
+label_non_abridged <- function(intervals) {
+  i <- match(FALSE, is_life_abridged(intervals))
+  if (is.na(i)) NULL else label_for_m_row(intervals, i)
+}
+
 
 #' Name for a Label Type
 #'

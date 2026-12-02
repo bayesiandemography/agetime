@@ -8,9 +8,8 @@
 #' - `age_fill_one()` adds age groups with width 1.
 #' - `age_fill_five()` adds age groups with width 5.
 #' - `age_fill_ten()` adds age groups with width 10.
-#' - `age_fill_life()` adds age groups used by an abridged life table.
-#'
-#' @inheritSection age_diagnose_levels Abridged and complete life tables
+#' - `age_fill_life()` adds age groups used by an
+#'   [abridged life table][life_table_ages].
 #'
 #' @inheritParams age_lower
 #' @param breaks Boundaries of newly-created age groups.

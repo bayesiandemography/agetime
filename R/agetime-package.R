@@ -4,6 +4,7 @@
 #' and cohorts.
 #'
 #' For an introduction to reporting trees, see [reporting_trees].
+#' For age groups in life tables, see [life_table_ages].
 #'
 #' @section Functions:
 #'

@@ -56,7 +56,8 @@ pattern:
 \itemize{
 \item \code{age_coarsen_five()} Five-year age groups
 \item \code{age_coarsen_ten()} Ten-year age groups
-\item \code{age_coarsen_life()} Age groups used in abridged life tables
+\item \code{age_coarsen_life()} Age groups used in
+\link[=life_table_ages]{abridged life tables}
 }
 }
 \details{
@@ -66,17 +67,6 @@ age groups.
 If \code{labels} is a factor, its levels are modified
 along with its elements.
 }
-\section{Abridged and complete life tables}{
-
-\itemize{
-\item An abridged life table uses age groups \code{"0"}
-and \code{"1-4"}, followed by 5-year age groups such as \code{"5-9"} and \code{"10-14"}.
-\item A complete life table uses single-year age groups such as \code{"0"}, \code{"1"}, and \code{"2"}.
-\item Both types of life table usually have an open age group
-such as \code{"85+"} or \code{"100+"}.
-}
-}
-
 \section{The \code{open_right} argument}{
 
 

@@ -2,7 +2,6 @@ test_that("valid_life accepts full abridged classifications", {
   classifications <- list(
     c("0", "1-4", "5-9", "10+"),
     c("10+", "1-4", "0", "5-9"),
-    c("0", "1-4", "5-14", "15+"),
     age_labels_life()
   )
   for (age in classifications) {
@@ -18,14 +17,38 @@ test_that("valid_life accepts full abridged classifications", {
   }
 })
 
+test_that("valid_life accepts full complete classifications", {
+  classifications <- list(
+    age_labels_one(lower_last = 10),
+    c("2+", "1", "0"),
+    c("0", "1+"),
+    c("0", "1", "2+", "Total", "Missing")
+  )
+  for (age in classifications) {
+    data <- data.frame(age = age)
+    fac <- factor(age)
+    expect_true(diagnostic_ok(age_diagnose_levels(fac, valid_life = TRUE)))
+    expect_identical(age_df_assert_values(data, age, valid_life = TRUE), data)
+  }
+})
+
 test_that("valid_life rejects incomplete and overlapping classifications", {
   cases <- list(
     list(age = c("0", "1-4", "10+"), comment = "gap"),
     list(age = c("1-4", "5-9", "10+"), comment = "Lowest interval"),
     list(age = c("0", "1-4", "5-9"), comment = "Highest interval"),
-    list(age = c("0", "1-4", "5-14", "10+"), comment = "overlap"),
+    list(age = c("0", "1-4", "5-9", "10+", "5+"), comment = "overlap"),
     list(age = c("0", "1-4", "5-9", "10+", "infant"), comment = "same interval"),
-    list(age = c("0-4", "5+"), comment = "Not valid for life table")
+    list(age = c("0", "1", "2"), comment = "Highest interval"),
+    list(age = c("0", "1", "3+"), comment = "gap"),
+    list(age = c("0-4", "5+"),
+         comment = 'complete or abridged life table among .*: "0-4"$'),
+    list(age = c("0", "1-4", "5-14", "15+"),
+         comment = 'complete or abridged life table among .*: "5-14"$'),
+    list(age = c("0+"),
+         comment = 'complete or abridged life table among .*: "0\\+"$'),
+    list(age = c("0", "1", "2", "3", "4", "5-9", "10+"),
+         comment = 'complete or abridged life table among .*: "1" and "5-9"$')
   )
   for (case in cases) {
     data <- data.frame(age = case$age)

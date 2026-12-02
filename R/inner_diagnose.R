@@ -795,6 +795,9 @@ inner_diagnose_has_open_right <- function(intervals, on) {
 }
 #' Inner Diagnose Valid Life
 #'
+#' Checks that the intervals form a full classification for
+#' a complete or an abridged life table.
+#'
 #' @param intervals An `agetime_intervals` object.
 #' @param on Universe checked: `"levels"` or `"values"`.
 #' @returns One-row tibble with condition result details.
@@ -803,12 +806,22 @@ inner_diagnose_has_open_right <- function(intervals, on) {
 
 
 inner_diagnose_valid_life <- function(intervals, on) {
-  val <- label_non_life(intervals)
+  is_abridged <- is_life_abridged(intervals)
+  is_complete <- is_life_complete(intervals)
+  i_neither <- match(FALSE, is_abridged | is_complete)
   comment <- NA_character_
-  if (!is.null(val)) {
+  if (!is.na(i_neither)) {
     comment <- sprintf(
-      "Not valid for life table among %s: \"%s\"",
-      on, val
+      "Not valid for a complete or abridged life table among %s: \"%s\"",
+      on, label_for_m_row(intervals, i_neither)
+    )
+  } else if (!all(is_abridged) && !all(is_complete)) {
+    ## each label fits one type, but not all fit the same type
+    comment <- sprintf(
+      "Not valid for a complete or abridged life table among %s: \"%s\" and \"%s\"",
+      on,
+      label_for_m_row(intervals, match(FALSE, is_abridged)),
+      label_for_m_row(intervals, match(FALSE, is_complete))
     )
   } else {
     ## Reuse the individual checks, retaining their explanatory comments.

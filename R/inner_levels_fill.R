@@ -281,9 +281,9 @@ inner_levels_fill_life <- function(labels,
     interpret_multi = "below_upper",
     interpret_fail = interpret_fail
   )
-  val <- label_non_life(intervals)
+  val <- label_non_abridged(intervals)
   if (!is.null(val)) {
-    abort_msg("Label {.val {val}} is not valid for a life table.", call = user_frame())
+    abort_msg("Label {.val {val}} is not valid for an abridged life table.", call = user_frame())
   }
   m <- get_m(intervals)
   n <- nrow(m)
