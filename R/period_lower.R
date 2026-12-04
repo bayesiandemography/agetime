@@ -1,7 +1,7 @@
 ## HAS_TESTS
 #' Limits, Widths, Midpoints, and Intervals from Period Labels
 #'
-#' Calculate lower limits, upper limits,
+#' Derive lower limits, upper limits,
 #' widths, midpoints, and intervals from period labels.
 #'
 #' Lower and upper limits can be used
@@ -9,11 +9,12 @@
 #' See below for examples.
 #'
 #' `period_mid()` assigns open periods (e.g., `"2025+"`)
-#' honorary midpoints, which are useful for plotting.
+#' honorary midpoints.
 #' An interval that is open on the right gets a midpoint
 #' half the width of the closed period with the highest lower limit,
 #' and an interval that is open on the left gets a midpoint
 #' half the width of the closed period with the lowest upper limit.
+#' Honorary midpoints are useful for plotting.
 #'
 #' `period_interval()` describes each period using
 #' interval notation. For instance, `"[2020, 2025)"`

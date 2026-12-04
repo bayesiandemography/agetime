@@ -1,7 +1,7 @@
 ## HAS_TESTS
 #' Limits, Widths, Midpoints, and Intervals from Cohort Labels
 #'
-#' Calculate lower limits, upper limits,
+#' Derive lower limits, upper limits,
 #' widths, midpoints, and intervals from cohort labels.
 #'
 #' Lower and upper limits can be used
@@ -9,11 +9,12 @@
 #' See below for examples.
 #'
 #' `cohort_mid()` assigns open cohorts (e.g., `"<2000"`)
-#' honorary midpoints, which are useful for plotting.
+#' honorary midpoints.
 #' An interval that is open on the right gets a midpoint
 #' half the width of the closed cohort with the highest lower limit,
 #' and an interval that is open on the left gets a midpoint
 #' half the width of the closed cohort with the lowest upper limit.
+#' Honorary midpoints are useful for plotting.
 #'
 #' `cohort_interval()` describes each cohort using
 #' interval notation. For instance, `"[2020, 2025)"`

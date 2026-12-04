@@ -82,7 +82,7 @@ The result has the same length as \code{labels}.
 If \code{labels} has names, the result has the same names.
 }
 \description{
-Calculate lower limits, upper limits,
+Derive lower limits, upper limits,
 widths, midpoints, and intervals from cohort labels.
 }
 \details{
@@ -91,11 +91,12 @@ to filter on cohorts.
 See below for examples.
 
 \code{cohort_mid()} assigns open cohorts (e.g., \code{"<2000"})
-honorary midpoints, which are useful for plotting.
+honorary midpoints.
 An interval that is open on the right gets a midpoint
 half the width of the closed cohort with the highest lower limit,
 and an interval that is open on the left gets a midpoint
 half the width of the closed cohort with the lowest upper limit.
+Honorary midpoints are useful for plotting.
 
 \code{cohort_interval()} describes each cohort using
 interval notation. For instance, \code{"[2020, 2025)"}

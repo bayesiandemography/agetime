@@ -1,20 +1,21 @@
 ## HAS_TESTS
 #' Limits, Widths, Midpoints, and Intervals from Age Group Labels
 #'
-#' Calculate lower limits, upper limits,
+#' Derive lower limits, upper limits,
 #' widths, midpoints, and intervals from age group labels.
 #'
 #' Lower and upper limits can be used
 #' to filter on age. See below for examples.
 #'
 #' `age_mid()` assigns open age groups (e.g., `"100+"`)
-#' honorary midpoints, which are useful for plotting.
+#' honorary midpoints.
 #' An open age group gets a midpoint half the width of the
 #' closed age group with the highest lower limit, so that,
 #' for instance, the midpoint of `"100+"` is `102.5` when
 #' the other age groups are five-year groups.
 #' If `labels` has no closed age groups, `age_mid()`
 #' throws an error.
+#' Honorary midpoints are useful for plotting.
 #'
 #' `age_interval()` describes each age group using
 #' interval notation. For instance, `"[5, 10)"`
