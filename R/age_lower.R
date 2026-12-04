@@ -9,7 +9,7 @@
 #'
 #' `age_mid()` assigns open age groups (e.g., `"100+"`)
 #' honorary midpoints.
-#' An open age group gets a midpoint half the width of the
+#' An open age group is treated as having the same width as the
 #' closed age group with the highest lower limit, so that,
 #' for instance, the midpoint of `"100+"` is `102.5` when
 #' the other age groups are five-year groups.

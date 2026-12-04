@@ -92,10 +92,10 @@ See below for examples.
 
 \code{period_mid()} assigns open periods (e.g., \code{"2025+"})
 honorary midpoints.
-An interval that is open on the right gets a midpoint
-half the width of the closed period with the highest lower limit,
-and an interval that is open on the left gets a midpoint
-half the width of the closed period with the lowest upper limit.
+An interval that is open on the right is treated as having
+the same width as the closed period with the highest lower limit,
+and an interval that is open on the left is treated as having
+the same width as the closed period with the lowest upper limit.
 Honorary midpoints are useful for plotting.
 
 \code{period_interval()} describes each period using

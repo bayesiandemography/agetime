@@ -10,10 +10,10 @@
 #'
 #' `cohort_mid()` assigns open cohorts (e.g., `"<2000"`)
 #' honorary midpoints.
-#' An interval that is open on the right gets a midpoint
-#' half the width of the closed cohort with the highest lower limit,
-#' and an interval that is open on the left gets a midpoint
-#' half the width of the closed cohort with the lowest upper limit.
+#' An interval that is open on the right is treated as having
+#' the same width as the closed cohort with the highest lower limit,
+#' and an interval that is open on the left is treated as having
+#' the same width as the closed cohort with the lowest upper limit.
 #' Honorary midpoints are useful for plotting.
 #'
 #' `cohort_interval()` describes each cohort using
