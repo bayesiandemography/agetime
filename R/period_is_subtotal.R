@@ -29,6 +29,8 @@
 #'   that are open on the left or right.
 #' - [period_diagnose_levels()], [period_assert_levels()]: Check the
 #'   levels of a factor, including unused levels.
+#' - [period_df_diagnose_values()], [period_df_assert_values()]: Check
+#'   period labels in a data frame column, optionally within groups.
 #'
 #' Age and cohort versions
 #' - [age_is_subtotal()]

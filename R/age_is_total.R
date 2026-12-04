@@ -14,6 +14,8 @@
 #' - [age_is_open_right()]: Find age groups with no upper limit.
 #' - [age_diagnose_levels()], [age_assert_levels()]: Check the levels of
 #'   a factor, including unused levels.
+#' - [age_df_diagnose_values()], [age_df_assert_values()]: Check age
+#'   labels in a data frame column, optionally within groups.
 #'
 #' Period and cohort versions
 #' - [period_is_total()]
@@ -71,6 +73,8 @@ age_is_total <- function(labels,
 #' - [age_is_open_right()]: Find age groups with no upper limit.
 #' - [age_diagnose_levels()], [age_assert_levels()]: Check the levels of
 #'   a factor, including unused levels.
+#' - [age_df_diagnose_values()], [age_df_assert_values()]: Check age
+#'   labels in a data frame column, optionally within groups.
 #'
 #' Period and cohort versions
 #' - [period_is_missing()]
