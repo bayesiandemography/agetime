@@ -7,9 +7,8 @@
   a reporting tree, such as census tables with
   detailed ages, broad ages, and age not stated. Levels are ordered
   as leaves (by lower limit), then broader groups (each after the
-  groups inside it), then missing values. Leaves can lie at different
-  depths. Overlapping labels that do not nest, and totals, are
-  errors.
+  groups inside it), then missing values, then totals. Leaves can lie
+  at different depths. Overlapping labels that do not nest are errors.
 - The diagnose and assert functions for ages, periods, and cohorts
   (for instance `age_diagnose_values()` and `age_assert_levels()`)
   have a new condition, `valid_tree`, which checks that labels form a

@@ -16,14 +16,14 @@
 #' 3. Labels that could not be interpreted, if `interpret_fail`
 #'    is `"warn"` or `"silent"`.
 #' 4. Labels for missing values, as defined by [cohort_is_missing()].
+#' 5. Labels for totals, as defined by [cohort_is_total()].
 #'
 #' Different labels that describe the same cohort are placed
 #' next to each other, in the order in which they first appear.
 #'
 #' `cohort_set_order_tree()` checks only that the cohorts nest.
 #' It does not check, for instance, that the leaves cover the
-#' full span. Labels for totals, as defined by [cohort_is_total()], are
-#' not part of a reporting tree, and cause an error.
+#' full span.
 #'
 #' `cohort_set_order_tree()` has no effect on the
 #' values of `labels`. Only the levels are changed.

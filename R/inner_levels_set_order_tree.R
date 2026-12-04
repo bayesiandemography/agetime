@@ -2,7 +2,7 @@
 #'
 #' Order levels of labels that form a reporting tree: leaves,
 #' then internal nodes (children before parents), then
-#' unparsed labels, then missing labels.
+#' unparsed labels, then missing labels, then totals.
 #'
 #' @param labels Vector of labels.
 #' @param label_type Label domain: `"age"`, `"cohort"`, or `"period"`.
@@ -48,21 +48,8 @@ inner_levels_set_order_tree <- function(labels,
   i_xun_to_xunu <- get_i_xun_to_xunu(intervals)
   label_for_row <- function(i) label_for_m_row(intervals, i)
   noun <- tree_noun(label_type)
-  if (any(is_total)) {
-    labels_total <- labels_unique[is_total[i_xun_to_xunu]]
-    hint_recode <- sprintf("%s[%s_is_total(%s)] <- \"Missing\"",
-                           label_type, label_type, label_type)
-    abort_msg(c(
-      "{noun} include a total, so do not form a reporting tree.",
-      x = "Total{?s}: {.val {labels_total}}.",
-      i = paste("If a total means {label_type} not stated,",
-                "recode it to {.val Missing} first,",
-                "e.g. {.code {hint_recode}}?"),
-      "*" = "If a total is a sum over other {tolower(noun)}, remove it?"
-    ), call = user_frame())
-  }
-  is_failed <- !is_missing & (is.na(m[, 1L]) | is.na(m[, 2L]))
-  is_valid <- !is_missing & !is_failed
+  is_failed <- !is_missing & !is_total & (is.na(m[, 1L]) | is.na(m[, 2L]))
+  is_valid <- !is_missing & !is_total & !is_failed
   i_valid <- which(is_valid)
   m_valid <- m[is_valid, , drop = FALSE]
   pairs <- tree_find_partial_overlaps(m_valid)
@@ -85,7 +72,7 @@ inner_levels_set_order_tree <- function(labels,
     abort_msg(msg, call = user_frame())
   }
   ord_valid <- i_valid[tree_order(m_valid)]
-  ord_norm <- c(ord_valid, which(is_failed), which(is_missing))
+  ord_norm <- c(ord_valid, which(is_failed), which(is_missing), which(is_total))
   rank_norm <- match(seq_along(is_missing), ord_norm)
   i_rank <- rank_norm[i_xun_to_xunu]
   i_xun <- seq_along(i_xun_to_xunu)

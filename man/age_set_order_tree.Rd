@@ -46,6 +46,7 @@ entirely above it. For instance, \code{"15-64"}, \code{"65+"}, and
 \item Labels that could not be interpreted, if \code{interpret_fail}
 is \code{"warn"} or \code{"silent"}.
 \item Labels for missing values, as defined by \code{\link[=age_is_missing]{age_is_missing()}}.
+\item Labels for totals, as defined by \code{\link[=age_is_total]{age_is_total()}}.
 }
 
 Different labels that describe the same age group, such as
@@ -54,8 +55,6 @@ in the order in which they first appear.
 
 \code{age_set_order_tree()} checks only that the age groups nest.
 It does not check, for instance, that the leaves cover all ages.
-Labels for totals, as defined by \code{\link[=age_is_total]{age_is_total()}}, are
-not part of a reporting tree, and cause an error.
 
 If \code{labels} is not a factor, and so
 does not have levels, it is converted to a factor

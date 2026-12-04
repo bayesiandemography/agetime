@@ -17,6 +17,7 @@
 #' 3. Labels that could not be interpreted, if `interpret_fail`
 #'    is `"warn"` or `"silent"`.
 #' 4. Labels for missing values, as defined by [age_is_missing()].
+#' 5. Labels for totals, as defined by [age_is_total()].
 #'
 #' Different labels that describe the same age group, such as
 #' `"0-4"` and `"Under 5"`, are placed next to each other,
@@ -24,8 +25,6 @@
 #'
 #' `age_set_order_tree()` checks only that the age groups nest.
 #' It does not check, for instance, that the leaves cover all ages.
-#' Labels for totals, as defined by [age_is_total()], are
-#' not part of a reporting tree, and cause an error.
 #'
 #' If `labels` is not a factor, and so
 #' does not have levels, it is converted to a factor
