@@ -51,7 +51,8 @@ intervals of two or more other labels in the same set. For example, in
 Subtotals are distinct from grand total labels such as \code{"Total"} or \code{"All"},
 which are identified by \code{\link[=period_is_total]{period_is_total()}}.
 
-In a \link[=reporting_trees]{reporting tree}, subtotals are the broader groups.
+In a \link[=reporting_trees]{reporting tree}, subtotals are the labels
+between the root and the leaves.
 
 If \code{labels} is a factor, unused levels are ignored.
 }
