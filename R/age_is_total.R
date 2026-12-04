@@ -120,6 +120,8 @@ age_is_missing <- function(labels,
 #'   groups where needed.
 #' - [age_diagnose_levels()], [age_assert_levels()]: Check the levels of
 #'   a factor, including unused levels.
+#' - [age_df_diagnose_values()], [age_df_assert_values()]: Check age
+#'   labels in a data frame column, optionally within groups.
 #'
 #' Period and cohort versions
 #' - [period_is_open_left()], [period_is_open_right()]

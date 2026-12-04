@@ -141,6 +141,8 @@ Related cohort functions
 cohort, merging cohorts where needed.
 \item \code{\link[=cohort_diagnose_levels]{cohort_diagnose_levels()}}, \code{\link[=cohort_assert_levels]{cohort_assert_levels()}}: Check the
 levels of a factor, including unused levels.
+\item \code{\link[=cohort_df_diagnose_values]{cohort_df_diagnose_values()}}, \code{\link[=cohort_df_assert_values]{cohort_df_assert_values()}}: Check
+cohort labels in a data frame column, optionally within groups.
 }
 
 Age and period versions

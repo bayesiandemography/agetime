@@ -141,6 +141,8 @@ Related period functions
 period, merging periods where needed.
 \item \code{\link[=period_diagnose_levels]{period_diagnose_levels()}}, \code{\link[=period_assert_levels]{period_assert_levels()}}: Check the
 levels of a factor, including unused levels.
+\item \code{\link[=period_df_diagnose_values]{period_df_diagnose_values()}}, \code{\link[=period_df_assert_values]{period_df_assert_values()}}: Check
+period labels in a data frame column, optionally within groups.
 }
 
 Age and cohort versions
