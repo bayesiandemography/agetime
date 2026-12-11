@@ -160,17 +160,14 @@ You have two age variables, one with a coarser classification than the other. Yo
 Use `age_coarsen_to()` to recode the variable with the finer classification.
 
 ```{r recode-classification}
-age_narrow <- c("0", "1", "5", "10", "11"),
+age_narrow <- c("0", "1", "5", "10", "11")
 age_wide <- c("0-4", "5-14")
-age_coarsen_to(age_narrow, to = age_wide))
+age_coarsen_to(age_narrow, to = age_wide)
 ```
 
 ### Discussion
 
-Every age group in `labels` must lie inside exactly one age group in `to`. Otherwise `age_coarsen_to()` throws an error, which distinguishes two problems:
-
-- an age group *would be split* when it overlaps two or more age groups in `to`, as `"5-9"` overlaps `"0-6"` and `"7-14"`;
-- an age group is *not fully covered* when part of it lies outside all the age groups in `to`, as `"20"` lies above `"7-14"`.
+Every age group in `labels` must lie inside exactly one age group in `to`. Otherwise `age_coarsen_to()` throws an error:
 
 ```{r recode-classification-error, error = TRUE}
 age_coarsen_to(c("0-4", "5-9", "20"), to = c("0-6", "7-14"))
@@ -188,15 +185,23 @@ age_coarsen_to(c("0-4", "5-9", "20"), to = c("0-6", "7-14"))
 
 ### Problem
 
-You have labels for past periods, and you need labels for future periods, for use in a forecast.
+You have labels for past periods and you need labels for future periods to use in a forecast.
 
 ### Solution
 
 Use `period_extend()`.
 
 ```{r extend}
-recent <- c("2020-2025", "2025-2030")
+recent <- c("2015-2025", "2025-2030")
 period_extend(recent, n = 2)
+```
+
+### Discussion
+
+By default `period_extend()` gives future periods the same width as the most recent past period. To override the default, use the `width` argument.
+
+```{r extend-width}
+period_extend(recent, n = 2, width = 10)
 ```
 
 ### See Also
