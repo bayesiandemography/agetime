@@ -28,7 +28,7 @@ encounter when using `agetime`, and suggests solutions.
 
 # Reading labels
 
-## "Don't know how to interpret label"
+## "Can't interpret labels"
 
 ### Problem
 
