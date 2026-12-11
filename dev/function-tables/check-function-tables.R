@@ -6,7 +6,7 @@
 ##
 ## The tables are in the Functions section of the package help
 ## (R/agetime-package.R) and the section "Complete list of functions in
-## agetime" of the Quick start vignette (vignettes/agetime.Rmd). Each is a
+## agetime" of the Get started vignette (vignettes/agetime.Rmd). Each is a
 ## series of groups: a bold heading, then a table with one row per
 ## function and one column each for age, period and cohort (blank where
 ## a function does not exist).

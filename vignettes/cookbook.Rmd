@@ -17,7 +17,9 @@ knitr::opts_chunk$set(
 )
 ```
 
-This vignette provides recipes for common tasks involving age group, period, and cohort labels. Each recipe describes a problem and gives a solution. For an overview of the `agetime` package, see [Get started](agetime.html).
+This vignette shows how to use `agetime` to carry out tasks involving age, period, and cohort labels. It consists of a set of recipes, each with a problem and a solution.
+
+For an overview of the `agetime` package, see [Get started](agetime.html).
 
 ```{r libs}
 library(agetime)
@@ -61,7 +63,7 @@ cohort_labels(
 
 ### Discussion
 
-There is no universally accepted set of conventions on how age, period, and cohort labels should be formatted. `agetime` tries to reflect common practices in demography and official statistics.
+Data producers follow a variety of different conventions for formatting age, period, and cohort labels. `agetime` tries to reflect common practices in demography and official statistics.
 
 ### See Also
 
@@ -101,6 +103,7 @@ If the `labels` argument is a factor, then the `standard` functions standardize 
 
 Not-stated categories become `"Missing"`. To remove them, see [Drop "Not stated" categories from a dataset](#drop-missing).
 
+`agetime` functions can interpret a wide variety of age, period, and cohort labels, so you don't necessarily need to convert your labels into the `agetime` format to use the package.
 
 ### See Also
 
@@ -134,7 +137,7 @@ use `age_coarsen_life()` in place of `age_coarsen_five()`.
 ### Discussion
 
 `agetime` reads a number on its own as a single year of age. Without
-coarsening, `5` is the interval from age 5 up to age 6, not up to age 10.
+coarsening, `5` is the interval from age 5 up to age 6, not age 5 up to age 10.
 
 ```{r lower-limits-single}
 age_interval(age)
@@ -150,22 +153,16 @@ age_interval(age)
 
 ### Problem
 
-You have two age variables, and you want to switch the finer one to the coarser age groups used by the other.
+You have two age variables, one with a coarser classification than the other. You want to use the coarser classification for both variables.
 
 ### Solution
 
-Use `age_coarsen_to()`.
+Use `age_coarsen_to()` to recode the variable with the finer classification.
 
 ```{r recode-classification}
-df <- tibble(
-  age = c("0", "1", "5", "10", "11"),
-  n = c(3, 1, 4, 6, 7)
-)
+age_narrow <- c("0", "1", "5", "10", "11"),
 age_wide <- c("0-4", "5-14")
-
-df |>
-  mutate(age = age_coarsen_to(age, to = age_wide)) |>
-  count(age, wt = n)
+age_coarsen_to(age_narrow, to = age_wide))
 ```
 
 ### Discussion

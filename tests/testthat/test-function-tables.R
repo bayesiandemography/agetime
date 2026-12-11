@@ -1,5 +1,5 @@
 ## The tables of functions in the package help (R/agetime-package.R)
-## and the Quick start vignette (vignettes/agetime.Rmd) agree with each
+## and the Get started vignette (vignettes/agetime.Rmd) agree with each
 ## other and with NAMESPACE, checked with
 ## dev/function-tables/check-function-tables.R. dev/ is not in the built
 ## package, so this test runs only from a source checkout.
