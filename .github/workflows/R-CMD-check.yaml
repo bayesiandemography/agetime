@@ -45,6 +45,21 @@ jobs:
           extra-packages: any::rcmdcheck
           needs: check
 
+      # Tests that read the source checkout (dev/, man/, vignettes/) skip
+      # under R CMD check, because dev/ is not in the built package.
+      # Run them here, from the source, on one configuration.
+      - name: Check source conventions
+        if: matrix.config.os == 'ubuntu-latest' && matrix.config.r == 'release'
+        env:
+          NOT_CRAN: true
+        run: |
+          testthat::test_dir(
+            "tests/testthat",
+            filter = "function-tables|seealso|messages",
+            load_package = "source"
+          )
+        shell: Rscript {0}
+
       - uses: r-lib/actions/check-r-package@v2
         with:
           upload-snapshots: true
