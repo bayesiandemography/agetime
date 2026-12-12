@@ -1,6 +1,8 @@
 # Create New Age Group Labels
 
-Create a new set of age group labels.
+Create a new set of age group labels. `age_labels_life()` creates the
+age groups used in an [abridged life
+table](https://bayesiandemography.github.io/agetime/reference/life_table_ages.md).
 
 ## Usage
 
@@ -84,30 +86,30 @@ Character vector.
 | multi           | `[a,a+n) -> "a-<a+n-1>"` | `[10,15) -> "10-14"` |
 | open on right   | `[a,Inf) -> "a+"`        | `[85,Inf) -> "85+"`  |
 
-## Abridged and complete life tables
-
-- An abridged life table uses age groups `"0"` and `"1-4"`, followed by
-  5-year age groups such as `"5-9"` and `"10-14"`.
-
-- A complete life table uses single-year age groups such as `"0"`,
-  `"1"`, and `"2"`.
-
-- Both types of life table usually have an open age group such as
-  `"85+"` or `"100+"`.
-
 ## See also
 
-- [`age_standard()`](https://bayesiandemography.github.io/agetime/reference/age_standard.md)
-  Clean existing labels
+Related age functions
 
-- [`age_coarsen_to()`](https://bayesiandemography.github.io/agetime/reference/age_coarsen_to.md)
-  Map labels onto an existing set of labels
+- [`age_labels_tree()`](https://bayesiandemography.github.io/agetime/reference/age_labels_tree.md):
+  Create labels for a reporting tree.
 
-- [`period_labels()`](https://bayesiandemography.github.io/agetime/reference/period_labels.md)
-  Period equivalent of `age_labels()`
+- [`age_extend()`](https://bayesiandemography.github.io/agetime/reference/age_extend.md):
+  Add age groups to the end of a set.
 
-- [`cohort_labels()`](https://bayesiandemography.github.io/agetime/reference/cohort_labels.md)
-  Cohort equivalent of `age_labels()`
+- [`age_standard()`](https://bayesiandemography.github.io/agetime/reference/age_standard.md):
+  Convert labels to the standard format.
+
+Period and cohort versions
+
+- [`period_labels()`](https://bayesiandemography.github.io/agetime/reference/period_labels.md),
+  [`period_labels_one()`](https://bayesiandemography.github.io/agetime/reference/period_labels.md),
+  [`period_labels_five()`](https://bayesiandemography.github.io/agetime/reference/period_labels.md),
+  [`period_labels_ten()`](https://bayesiandemography.github.io/agetime/reference/period_labels.md)
+
+- [`cohort_labels()`](https://bayesiandemography.github.io/agetime/reference/cohort_labels.md),
+  [`cohort_labels_one()`](https://bayesiandemography.github.io/agetime/reference/cohort_labels.md),
+  [`cohort_labels_five()`](https://bayesiandemography.github.io/agetime/reference/cohort_labels.md),
+  [`cohort_labels_ten()`](https://bayesiandemography.github.io/agetime/reference/cohort_labels.md)
 
 ## Examples
 

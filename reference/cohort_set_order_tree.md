@@ -37,20 +37,19 @@ cohort_set_order_tree(
 - interpret_fail:
 
   Action if element of `labels` cannot be interpreted. Choices are
-  `"error"` (the default), `"warn"`, and `"silent"`.
+  `"error"` (the default), `"warn"`, and `"silent"`. Labels that can't
+  be interpreted become `NA`, which other agetime functions read as
+  missing.
 
 - x_arg:
 
-  Name of `labels` to use in error and warning messages. Defaults to the
-  expression supplied for `labels`. A function that calls this function
-  can supply its own name, such as `"data$age"`.
+  For developers. Name of `labels` to use in error and warning messages.
+  Defaults to the expression supplied for `labels`.
 
 - call:
 
-  Execution environment of the function to name in error and warning
-  messages. The default is this function itself. A function that calls
-  this function can supply `call = rlang::current_env()`, so that
-  messages name it instead.
+  For developers. Environment of the function to name in error and
+  warning messages.
 
 ## Value
 
@@ -58,11 +57,9 @@ Factor with the same length as `labels`.
 
 ## Details
 
-In a reporting tree, cohorts nest: any two cohorts either do not
-overlap, or one contains the other. Reporting trees arise, for instance,
-in tables of year of birth, where most records have detailed cohorts
-(`"1960-1970"`), some have only broad cohorts (`"<1960"`), and some have
-no cohort at all (`"Missing"`).
+See
+[reporting_trees](https://bayesiandemography.github.io/agetime/reference/reporting_trees.md)
+for an introduction to reporting trees.
 
 Levels are ordered as follows:
 
@@ -78,18 +75,14 @@ Levels are ordered as follows:
 4.  Labels for missing values, as defined by
     [`cohort_is_missing()`](https://bayesiandemography.github.io/agetime/reference/cohort_is_missing.md).
 
+5.  Labels for totals, as defined by
+    [`cohort_is_total()`](https://bayesiandemography.github.io/agetime/reference/cohort_is_total.md).
+
 Different labels that describe the same cohort are placed next to each
-other, in the order in which they first appear. Leaves do not need to
-lie at the same depth in the tree.
+other, in the order in which they first appear.
 
 `cohort_set_order_tree()` checks only that the cohorts nest. It does not
-check, for instance, that the leaves cover the full span. Labels for
-totals, as defined by
-[`cohort_is_total()`](https://bayesiandemography.github.io/agetime/reference/cohort_is_total.md),
-are not part of a reporting tree, and cause an error. Some tables use
-`"Total"` to mean cohort not stated. In such cases, recode the total to
-`"Missing"` before calling `cohort_set_order_tree()`, for instance using
-`x[cohort_is_total(x)] <- "Missing"`.
+check, for instance, that the leaves cover the full span.
 
 `cohort_set_order_tree()` has no effect on the values of `labels`. Only
 the levels are changed.
@@ -156,14 +149,19 @@ Labels starting with `"-"`, such as `"-2000"`, are not accepted.
 
 ## See also
 
-- [`cohort_set_order()`](https://bayesiandemography.github.io/agetime/reference/cohort_set_order.md)
-  Order cohorts by lower limit
+Related cohort functions
+
+- [`cohort_set_order()`](https://bayesiandemography.github.io/agetime/reference/cohort_set_order.md):
+  Order cohorts by lower limit.
+
+- [`cohort_labels_tree()`](https://bayesiandemography.github.io/agetime/reference/cohort_labels_tree.md):
+  Create labels for a reporting tree.
+
+Age and period versions
 
 - [`age_set_order_tree()`](https://bayesiandemography.github.io/agetime/reference/age_set_order_tree.md)
-  Age equivalent of `cohort_set_order_tree()`
 
 - [`period_set_order_tree()`](https://bayesiandemography.github.io/agetime/reference/period_set_order_tree.md)
-  Period equivalent of `cohort_set_order_tree()`
 
 ## Examples
 

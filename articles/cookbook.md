@@ -1,8 +1,10 @@
 # Cookbook
 
-This vignette provides recipes for common tasks involving age group,
-period, and cohort labels. Each recipe describes a problem and gives a
-solution. For an overview of the `agetime` package, see [Get
+This vignette shows how to use `agetime` to carry out tasks involving
+age, period, and cohort labels. It consists of a set of recipes, each
+with a problem and a solution.
+
+For an overview of the `agetime` package, see [Get
 started](https://bayesiandemography.github.io/agetime/articles/agetime.md).
 
 ``` r
@@ -63,8 +65,8 @@ cohort_labels(
 
 #### Discussion
 
-There is no universally accepted set of conventions on how age, period,
-and cohort labels should be formatted. `agetime` tries to reflect common
+Data producers follow a variety of different conventions for formatting
+age, period, and cohort labels. `agetime` tries to reflect common
 practices in demography and official statistics.
 
 #### See Also
@@ -128,6 +130,10 @@ standardize the factor levels along with the values.
 Not-stated categories become `"Missing"`. To remove them, see [Drop “Not
 stated” categories from a dataset](#drop-missing).
 
+`agetime` functions can interpret a wide variety of age, period, and
+cohort labels, so you don’t necessarily need to convert your labels into
+the `agetime` format to use the package.
+
 #### See Also
 
 - The help pages for
@@ -170,8 +176,8 @@ in place of
 #### Discussion
 
 `agetime` reads a number on its own as a single year of age. Without
-coarsening, `5` is the interval from age 5 up to age 6, not up to age
-10.
+coarsening, `5` is the interval from age 5 up to age 6, not age 5 up to
+age 10.
 
 ``` r
 
@@ -189,30 +195,22 @@ age_interval(age)
 
 #### Problem
 
-You have two age variables, and you want to switch the finer one to the
-coarser age groups used by the other.
+You have two age variables, one with a coarser classification than the
+other. You want to use the coarser classification for both variables.
 
 #### Solution
 
 Use
-[`age_coarsen_to()`](https://bayesiandemography.github.io/agetime/reference/age_coarsen_to.md).
+[`age_coarsen_to()`](https://bayesiandemography.github.io/agetime/reference/age_coarsen_to.md)
+to recode the variable with the finer classification.
 
 ``` r
 
-df <- tibble(
-  age = c("0", "1", "5", "10", "11"),
-  n = c(3, 1, 4, 6, 7)
-)
+age_narrow <- c("0", "1", "5", "10", "11")
 age_wide <- c("0-4", "5-14")
-
-df |>
-  mutate(age = age_coarsen_to(age, to = age_wide)) |>
-  count(age, wt = n)
-#> # A tibble: 2 × 2
-#>   age       n
-#>   <fct> <dbl>
-#> 1 0-4       4
-#> 2 5-14     17
+age_coarsen_to(age_narrow, to = age_wide)
+#> [1] 0-4  0-4  5-14 5-14 5-14
+#> Levels: 0-4 5-14
 ```
 
 #### Discussion
@@ -220,12 +218,7 @@ df |>
 Every age group in `labels` must lie inside exactly one age group in
 `to`. Otherwise
 [`age_coarsen_to()`](https://bayesiandemography.github.io/agetime/reference/age_coarsen_to.md)
-throws an error, which distinguishes two problems:
-
-- an age group *would be split* when it overlaps two or more age groups
-  in `to`, as `"5-9"` overlaps `"0-6"` and `"7-14"`;
-- an age group is *not fully covered* when part of it lies outside all
-  the age groups in `to`, as `"20"` lies above `"7-14"`.
+throws an error:
 
 ``` r
 
@@ -233,9 +226,9 @@ age_coarsen_to(c("0-4", "5-9", "20"), to = c("0-6", "7-14"))
 #> Error in `age_coarsen_to()`:
 #> ! Can't coarsen age groups in `c("0-4", "5-9", "20")`.
 #> ✖ Age group "5-9" would be split by the labels in `c("0-6", "7-14")`.
-#> ℹ "5-9" overlaps "0-6" and "7-14".
+#> ✖ "5-9" overlaps "0-6" and "7-14".
 #> ✖ Age group "20" is not fully covered by the labels in `c("0-6", "7-14")`.
-#> ℹ Add labels to `c("0-6", "7-14")` that cover it?
+#> • Add labels to `c("0-6", "7-14")` that cover it?
 ```
 
 #### See Also
@@ -251,8 +244,8 @@ age_coarsen_to(c("0-4", "5-9", "20"), to = c("0-6", "7-14"))
 
 #### Problem
 
-You have labels for past periods, and you need labels for future
-periods, for use in a forecast.
+You have labels for past periods and you need labels for future periods
+to use in a forecast.
 
 #### Solution
 
@@ -261,9 +254,22 @@ Use
 
 ``` r
 
-recent <- c("2020-2025", "2025-2030")
+recent <- c("2015-2025", "2025-2030")
 period_extend(recent, n = 2)
-#> [1] "2020-2025" "2025-2030" "2030-2035" "2035-2040"
+#> [1] "2015-2025" "2025-2030" "2030-2035" "2035-2040"
+```
+
+#### Discussion
+
+By default
+[`period_extend()`](https://bayesiandemography.github.io/agetime/reference/period_extend.md)
+gives future periods the same width as the most recent past period. To
+override the default, use the `width` argument.
+
+``` r
+
+period_extend(recent, n = 2, width = 10)
+#> [1] "2015-2025" "2025-2030" "2030-2040" "2040-2050"
 ```
 
 #### See Also
@@ -277,12 +283,12 @@ period_extend(recent, n = 2)
 
 #### Problem
 
-You want an open interval at one end of your labels, with a limit
-specified by you. The labels might already have an open interval with a
-different limit, or they might not have one at all.
+You want an open interval at one end of your labels. The current
+intervals are all closed, or the open interval starts in the wrong
+place.
 
-An open interval is one that has no lower limit (e.g. `"<2000"`) or no
-upper limit (e.g. `"85+"`).
+An open interval is an interval with no lower limit (e.g. `"<2000"`) or
+no upper limit (e.g. `"85+"`).
 
 #### Solution
 
@@ -328,8 +334,8 @@ labels_age |>
   - [`cohort_is_open_right()`](https://bayesiandemography.github.io/agetime/reference/cohort_is_open_left.md)
 
   to identify open intervals.
-- The `coarsen`, `fill`, and `set_order` functions, like the `set_open`
-  functions, always return factors
+- The `coarsen`, `set_levels`, and `set_order` functions, like the
+  `set_open` functions, always return factors.
 
 ### Create an age variable that sorts properly
 
@@ -354,7 +360,7 @@ df |>
 #> 3 5-9      15
 ```
 
-You want an age variable that sorts in age order.
+You want an age variable that sorts properly.
 
 #### Solution
 
@@ -376,102 +382,24 @@ If `labels` is not a factor,
 [`age_set_order()`](https://bayesiandemography.github.io/agetime/reference/age_set_order.md)
 turns it into one.
 
+[`age_set_order()`](https://bayesiandemography.github.io/agetime/reference/age_set_order.md)
+orders age labels by lower limits. If two intervals have the same lower
+limit, the narrower one comes first. Missing values come next, then
+totals.
+
 #### See Also
 
+- Use
+  [`age_is_missing()`](https://bayesiandemography.github.io/agetime/reference/age_is_missing.md)
+  and
+  [`age_is_total()`](https://bayesiandemography.github.io/agetime/reference/age_is_total.md)
+  to identify missing values and totals in age labels.
 - Use
   [`period_set_order()`](https://bayesiandemography.github.io/agetime/reference/period_set_order.md)
   and
   [`cohort_set_order()`](https://bayesiandemography.github.io/agetime/reference/cohort_set_order.md)
   to make period and cohort labels sort in the right order.
 - [Order by age when working interactively](#sort-age-interactive)
-- The `set_open`, `coarsen`, and `fill` functions, like the `set_order`
-  functions, always return factors
-
-### Ensure that all age groups appear in a table
-
-#### Problem
-
-You are building a table, and you want it to show every age group,
-including age groups with no observations.
-
-#### Solution
-
-Generate the full set of labels with
-
-- [`age_labels()`](https://bayesiandemography.github.io/agetime/reference/age_labels.md),
-- [`age_labels_one()`](https://bayesiandemography.github.io/agetime/reference/age_labels.md),
-- [`age_labels_five()`](https://bayesiandemography.github.io/agetime/reference/age_labels.md),
-- [`age_labels_ten()`](https://bayesiandemography.github.io/agetime/reference/age_labels.md),
-  or
-- [`age_labels_life()`](https://bayesiandemography.github.io/agetime/reference/age_labels.md),
-
-then join the data on to the set.
-
-``` r
-
-all_ages <- tibble(
-  age = age_labels_five(
-    lower_first = 0,
-    lower_last = 20,
-    open_right = FALSE
-  )
-)
-
-observed <- tibble(
-  age = c("0-4", "10-14"),
-  n = c(30, 25)
-)
-
-all_ages |>
-  left_join(observed, by = "age")
-#> # A tibble: 5 × 2
-#>   age       n
-#>   <chr> <dbl>
-#> 1 0-4      30
-#> 2 5-9      NA
-#> 3 10-14    25
-#> 4 15-19    NA
-#> 5 20-24    NA
-```
-
-Alternatively, to fill gaps between the age groups in the data, use a
-`fill` function, then
-[`complete()`](https://tidyr.tidyverse.org/reference/complete.html) from
-the `tidyr` package.
-
-``` r
-
-library(tidyr)
-
-observed |>
-  mutate(age = age_fill_five(age)) |>
-  complete(age, fill = list(n = 0))
-#> # A tibble: 3 × 2
-#>   age       n
-#>   <fct> <dbl>
-#> 1 0-4      30
-#> 2 5-9       0
-#> 3 10-14    25
-```
-
-[`complete()`](https://tidyr.tidyverse.org/reference/complete.html)
-sorts character vectors alphabetically, so `age` needs to be a factor,
-as it is here.
-
-#### Discussion
-
-[`age_labels_life()`](https://bayesiandemography.github.io/agetime/reference/age_labels.md)
-creates the labels used by an abridged life table, `"0"`, `"1-4"`,
-`"5-9"`, `"10-14"`, …
-
-#### See Also
-
-- Periods and cohorts have equivalent `labels` functions.
-- The `fill` functions
-  (e.g. [`age_fill_five()`](https://bayesiandemography.github.io/agetime/reference/age_fill.md))
-  add intermediate levels to a factor.
-- [Create an age variable that sorts properly](#sort-age-permanently)
-- [Include levels that don’t appear in the data](#fill-levels)
 
 ## Check labels
 
@@ -484,18 +412,14 @@ having no gaps, and either report any problems or stop a pipeline.
 
 #### Solution
 
-Use the `diagnose_values` functions for diagnostics. Use the
-`assert_values` functions to throw an error as soon as a condition is
-violated.
+Use the `df_diagnose_values` functions to report checks on observed
+labels in a data frame. Use the `df_assert_values` functions to stop a
+pipeline when a condition is violated.
 
 ``` r
 
-lab <- c("2020-2025", "2025-2030", "2030-2035")
-period_diagnose_values(lab, no_gap = TRUE, no_overlap = TRUE)
-#> $ok
-#> [1] TRUE
-#> 
-#> $details
+dat <- tibble(period = c("2020-2025", "2025-2030", "2030-2035"))
+period_df_diagnose_values(dat, period = period, no_gap = TRUE, no_overlap = TRUE)
 #> # A tibble: 2 × 3
 #>   condition  passed comment
 #>   <chr>      <lgl>  <chr>  
@@ -508,31 +432,30 @@ pop <- tibble(
 )
 
 pop |>
-  mutate(age = age_assert_values(age, has_zero = TRUE, no_gap = TRUE))
-#> # A tibble: 3 × 2
-#>   age   count
-#>   <chr> <dbl>
-#> 1 0-4     100
-#> 2 5-9     110
-#> 3 10-14   105
+  age_df_assert_values(age = age, has_zero = TRUE, no_gap = TRUE)
 ```
 
 #### Discussion
 
-The `diagnose` functions return a list with an `ok` flag and details.
+The data-frame diagnostic functions return an ungrouped tibble with
+grouping keys, `condition`, `passed`, and `comment`. It includes
+successful checks as well as failures; use `filter(!passed)` to inspect
+failures.
 
-The `assert` functions return their input invisibly when checks pass.
-Returning their inputs allows them to be used in pipelines.
+The data-frame assertion functions return the entire input data frame
+invisibly and unchanged when checks pass. They fit directly into
+pipelines.
 
-The `values` functions treat each element of `labels` as a separate
-group, so a label that appears more than once counts as overlapping.
+The `values` functions check observed labels. Repeated interval labels
+within a group count as overlapping; repeats across groups do not
+interact. Unused factor levels are ignored.
 
 #### See Also
 
-- [`?age_diagnose_levels`](https://bayesiandemography.github.io/agetime/reference/age_diagnose_levels.md),
-  [`?period_diagnose_levels`](https://bayesiandemography.github.io/agetime/reference/period_diagnose_levels.md),
+- [`?age_df_diagnose_values`](https://bayesiandemography.github.io/agetime/reference/age_df_diagnose_values.md),
+  [`?period_df_diagnose_values`](https://bayesiandemography.github.io/agetime/reference/period_df_diagnose_values.md),
   or
-  [`?cohort_diagnose_levels`](https://bayesiandemography.github.io/agetime/reference/cohort_diagnose_levels.md)
+  [`?cohort_df_diagnose_values`](https://bayesiandemography.github.io/agetime/reference/cohort_df_diagnose_values.md)
   for the full set of conditions
 - [Check labels within groups of a data frame](#validate-labels-groups)
 - [Check the levels of a factor](#validate-labels-levels)
@@ -555,14 +478,11 @@ df <- tibble(
 )
 
 df |>
-  mutate(age = age_assert_values(age, no_overlap = TRUE))
-#> Error in `mutate()`:
-#> ℹ In argument: `age = age_assert_values(age, no_overlap = TRUE)`.
-#> Caused by error in `age_assert_values()`:
-#> ! Age group labels in `age` fail check `no_overlap`.
-#> ✖ `no_overlap`: Example of overlap among values: '0-4' appears 2 times. To
-#>   allow repeats, such as one per sex, check within groups, for instance using
-#>   dplyr::group_by().
+  age_df_assert_values(age = age, no_overlap = TRUE)
+#> Error in `age_df_assert_values()`:
+#> ! Age group labels in `df$age` fail check `no_overlap`.
+#> ✖ `no_overlap`: Example of overlap among values: "0-4" appears 2 times.
+#> ℹ Use `age_df_diagnose_values()` to report checks for every group?
 ```
 
 #### Solution
@@ -574,26 +494,161 @@ Group the data first, for instance using
 
 df |>
   group_by(sex) |>
-  mutate(age = age_assert_values(age, no_overlap = TRUE, has_zero = TRUE))
-#> # A tibble: 4 × 3
-#> # Groups:   sex [2]
-#>   age   sex   count
-#>   <chr> <chr> <dbl>
-#> 1 0-4   F        51
-#> 2 5-9   F        49
-#> 3 0-4   M        53
-#> 4 5-9   M        50
+  age_df_assert_values(age = age, no_overlap = TRUE, has_zero = TRUE)
 ```
 
 #### Discussion
 
 Every check is applied separately to each group. For instance,
 `has_zero = TRUE` checks that each sex has an age group starting at
-zero.
+zero. You can also specify grouping columns directly:
+
+``` r
+
+df |>
+  age_df_diagnose_values(age = age, by = sex, no_overlap = TRUE, has_zero = TRUE)
+#> # A tibble: 4 × 4
+#>   sex   condition  passed comment
+#>   <chr> <chr>      <lgl>  <chr>  
+#> 1 F     no_overlap TRUE   NA     
+#> 2 F     has_zero   TRUE   NA     
+#> 3 M     no_overlap TRUE   NA     
+#> 4 M     has_zero   TRUE   NA
+```
+
+The label and grouping columns use tidyselect: use bare names such as
+`age`, combinations such as `c(country, year, sex)`, or helpers such as
+[`starts_with()`](https://tidyselect.r-lib.org/reference/starts_with.html).
+For names stored in character vectors, use
+[`all_of()`](https://tidyselect.r-lib.org/reference/all_of.html):
+
+``` r
+
+label_column <- "age"
+group_columns <- "sex"
+df |>
+  age_df_diagnose_values(
+    age = all_of(label_column), by = all_of(group_columns), no_overlap = TRUE
+  )
+#> # A tibble: 2 × 4
+#>   sex   condition  passed comment
+#>   <chr> <chr>      <lgl>  <chr>  
+#> 1 F     no_overlap TRUE   NA     
+#> 2 M     no_overlap TRUE   NA
+```
+
+Column renaming is not supported. The `*_df_coarsen_to()` functions
+continue to use character-vector mappings between their two data frames.
+
+Omitting `by` uses existing groups, or the whole dataset for ungrouped
+input. Supplying `by` overrides existing groups. Explicit `by = NULL`
+checks all rows together, even for a grouped data frame. Assertions
+always preserve the input’s original grouping.
 
 #### See Also
 
 - [Check for gaps, overlaps, and other problems](#validate-labels)
+
+### Check labels that mix levels of detail
+
+#### Problem
+
+Your data mix levels of detail. Some records use 5-year age groups, some
+use broader groups such as `"15-64"`, and some have no age detail.
+Checking for overlaps fails, but you want to check that the labels fit
+together consistently.
+
+``` r
+
+census <- tibble(
+  age = c("0-4", "5-9", "10-14", "0-14", "15-64", "65+", "15+", "Missing"),
+  count = c(12, 9, 11, 3, 40, 7, 2, 1)
+)
+
+census |>
+  age_df_assert_values(age = age, no_overlap = TRUE)
+#> Error in `age_df_assert_values()`:
+#> ! Age group labels in `census$age` fail check `no_overlap`.
+#> ✖ `no_overlap`: Example of overlap among values: "0-4" and "0-14".
+#> ℹ Use `age_df_diagnose_values()` to report checks for every group?
+```
+
+#### Solution
+
+Check that the labels form a reporting tree, using `valid_tree = TRUE`.
+
+``` r
+
+census |>
+  age_df_assert_values(age = age, valid_tree = TRUE)
+```
+
+#### Discussion
+
+In a reporting tree, broad age groups such as `"0-14"` divide exactly
+into narrower ones, such as `"0-4"`, `"5-9"`, and `"10-14"`. Age groups
+that overlap without one containing the other fail:
+
+``` r
+
+df_overlap <- tibble(age = c("0-9", "10-19", "15-24", "25+"))
+df_overlap |>
+  age_df_assert_values(age = age, valid_tree = TRUE)
+#> Error in `age_df_assert_values()`:
+#> ! Age group labels in `df_overlap$age` fail check `valid_tree`.
+#> ✖ `valid_tree`: Example: "10-19" and "15-24" overlap, but neither contains the
+#>   other.
+#> ℹ Use `age_df_diagnose_values()` to report checks for every group?
+```
+
+So do gaps among the most detailed age groups. When you check values,
+this includes age groups with no records:
+
+``` r
+
+df_gap <- tibble(age = c("0-4", "10-14", "0-14", "15+"))
+df_gap |>
+  age_df_assert_values(age = age, valid_tree = TRUE)
+#> Error in `age_df_assert_values()`:
+#> ! Age group labels in `df_gap$age` fail check `valid_tree`.
+#> ✖ `valid_tree`: Example: gap among most detailed age groups between "0-4" and
+#>   "10-14".
+#> ℹ Use `age_df_diagnose_values()` to report checks for every group?
+```
+
+Unlike `no_overlap`, `valid_tree` allows repeated labels, and different
+labels for the same age group:
+
+``` r
+
+df_repeats <- tibble(age = c("0-4", "0-4", "0", "infant", "1-4", "5+"))
+df_repeats |>
+  age_df_assert_values(age = age, valid_tree = TRUE)
+```
+
+The `valid_tree` check ignores totals, and does not check where the age
+groups start or end. To check those too, add `no_total`, `has_zero`, or
+`has_open_right`:
+
+``` r
+
+census |>
+  age_df_assert_values(
+    age = age,
+    valid_tree = TRUE,
+    no_total = TRUE,
+    has_zero = TRUE,
+    has_open_right = TRUE
+  )
+```
+
+For more on reporting trees, see
+[`?reporting_trees`](https://bayesiandemography.github.io/agetime/reference/reporting_trees.md).
+
+#### See Also
+
+- [Check for gaps, overlaps, and other problems](#validate-labels)
+- [Drop totals from a dataset](#drop-totals)
 
 ### Check the levels of a factor
 
@@ -623,25 +678,24 @@ age_diagnose_levels(age, no_overlap = TRUE, has_open_right = TRUE)
 #>   <chr>          <lgl>  <chr>  
 #> 1 no_overlap     TRUE   NA     
 #> 2 has_open_right TRUE   NA
-age_diagnose_values(age, no_overlap = TRUE, has_open_right = TRUE)
-#> $ok
-#> [1] FALSE
-#> 
-#> $details
+age_df_diagnose_values(tibble(age = age), age = age,
+                       no_overlap = TRUE, has_open_right = TRUE)
 #> # A tibble: 2 × 3
 #>   condition      passed comment                                                 
 #>   <chr>          <lgl>  <chr>                                                   
-#> 1 no_overlap     FALSE  Example of overlap among values: '0-4' appears 2 times.…
-#> 2 has_open_right FALSE  Highest interval among values: '5-9'
+#> 1 no_overlap     FALSE  "Example of overlap among values: \"0-4\" appears 2 tim…
+#> 2 has_open_right FALSE  "Highest interval among values: \"5-9\""
 ```
 
 #### Discussion
 
 The `levels` functions throw an error if `labels` is not a factor.
+Factor-level diagnostics retain their list result with `ok` and
+`details`, while data-frame diagnostics return a flat table directly.
 
 #### See Also
 
-- [Include levels that don’t appear in the data](#fill-levels)
+- [Ensure that all age groups appear in a table](#all-levels)
 
 ### See the intervals implied by a set of labels
 
@@ -903,12 +957,12 @@ or
 [`cohort_set_order()`](https://bayesiandemography.github.io/agetime/reference/cohort_set_order.md).
 See [Create an age variable that sorts properly](#sort-age-permanently).
 
-### Include levels that don’t appear in the data
+### Ensure that all age groups appear in a table
 
 #### Problem
 
-Some age groups, periods, or cohorts don’t appear in your data, but you
-want them to appear in tabulations.
+You are building a table, and you want it to show every age group,
+including age groups with no observations.
 
 ``` r
 
@@ -917,7 +971,7 @@ df <- tibble(
   respondents = c(10, 20, 5)
 )
 
-## misses "5-9"
+## misses "5-9" and "15-19"
 df |>
   count(age, wt = respondents)
 #> # A tibble: 2 × 2
@@ -929,46 +983,75 @@ df |>
 
 #### Solution
 
-Use one of the `fill` functions such as
-[`age_fill_five()`](https://bayesiandemography.github.io/agetime/reference/age_fill.md).
+Create the full set of age groups with a `labels` function, such as
+[`age_labels_five()`](https://bayesiandemography.github.io/agetime/reference/age_labels.md),
+and make it the levels of the age variable with
+[`age_set_levels()`](https://bayesiandemography.github.io/agetime/reference/age_set_levels.md).
+Then use `.drop = FALSE` in
+[`count()`](https://dplyr.tidyverse.org/reference/count.html), so that
+empty age groups are kept.
 
 ``` r
 
-df <- tibble(
-  age = c("0-4", "10-14", "0-4"),
-  respondents = c(10, 20, 5)
-)
+all_ages <- age_labels_five(lower_first = 0, lower_last = 15, open_right = FALSE)
 
-## includes 5-9
 df |>
-  mutate(age = age_fill_five(age)) |>
+  mutate(age = age_set_levels(age, to = all_ages)) |>
   count(age, wt = respondents, .drop = FALSE)
-#> # A tibble: 3 × 2
+#> # A tibble: 4 × 2
 #>   age       n
 #>   <fct> <dbl>
 #> 1 0-4      15
 #> 2 5-9       0
 #> 3 10-14    20
+#> 4 15-19     0
+```
+
+If your data already have one row per age group, use
+[`complete()`](https://tidyr.tidyverse.org/reference/complete.html) from
+the `tidyr` package to add rows for the missing age groups.
+
+``` r
+
+library(tidyr)
+
+totals <- tibble(
+  age = c("0-4", "10-14"),
+  respondents = c(15, 20)
+)
+
+totals |>
+  mutate(age = age_set_levels(age, to = all_ages)) |>
+  complete(age, fill = list(respondents = 0))
+#> # A tibble: 4 × 2
+#>   age   respondents
+#>   <fct>       <dbl>
+#> 1 0-4            15
+#> 2 5-9             0
+#> 3 10-14          20
+#> 4 15-19           0
 ```
 
 #### Discussion
 
-The `fill` functions change the levels of `labels`, not the values. If
-`labels` is not a factor, the `fill` functions turn it into one.
+[`age_set_levels()`](https://bayesiandemography.github.io/agetime/reference/age_set_levels.md)
+changes the levels of the age variable, not the age groups. If the data
+contain an age group that is not in `to`, such as `"1-4"` when `to` has
+five-year age groups,
+[`age_set_levels()`](https://bayesiandemography.github.io/agetime/reference/age_set_levels.md)
+gives an error. To merge age groups, use
+[`age_coarsen_to()`](https://bayesiandemography.github.io/agetime/reference/age_coarsen_to.md).
 
 Tidyverse functions such as
 [`count()`](https://dplyr.tidyverse.org/reference/count.html) and
 [`summarise()`](https://dplyr.tidyverse.org/reference/summarise.html)
-drop unused levels by default. If `.drop = FALSE` is not included in the
-call to [`count()`](https://dplyr.tidyverse.org/reference/count.html),
-then the extra level added by
-[`age_fill_five()`](https://bayesiandemography.github.io/agetime/reference/age_fill.md)
-does not appear in the results,
+drop unused levels by default. Without `.drop = FALSE`, the new levels
+don’t appear:
 
 ``` r
 
 df |>
-  mutate(age = age_fill_five(age)) |>
+  mutate(age = age_set_levels(age, to = all_ages)) |>
   count(age, wt = respondents)
 #> # A tibble: 2 × 2
 #>   age       n
@@ -977,22 +1060,24 @@ df |>
 #> 2 10-14    20
 ```
 
+By default,
+[`complete()`](https://tidyr.tidyverse.org/reference/complete.html) puts
+`NA` in the new rows. Supply zeros through `fill` only when a missing
+row really means zero.
+
+`to` can also be a column from another dataset, such as a population
+table where each age group appears once for each sex. Repeated labels in
+`to` are ignored.
+
 #### See Also
 
-- The full set of `fill` functions:
-
-|  |  |  |
-|----|----|----|
-| [`age_fill()`](https://bayesiandemography.github.io/agetime/reference/age_fill.md) | [`period_fill()`](https://bayesiandemography.github.io/agetime/reference/period_fill.md) | [`cohort_fill()`](https://bayesiandemography.github.io/agetime/reference/cohort_fill.md) |
-| [`age_fill_one()`](https://bayesiandemography.github.io/agetime/reference/age_fill.md) | [`period_fill_one()`](https://bayesiandemography.github.io/agetime/reference/period_fill.md) | [`cohort_fill_one()`](https://bayesiandemography.github.io/agetime/reference/cohort_fill.md) |
-| [`age_fill_five()`](https://bayesiandemography.github.io/agetime/reference/age_fill.md) | [`period_fill_five()`](https://bayesiandemography.github.io/agetime/reference/period_fill.md) | [`cohort_fill_five()`](https://bayesiandemography.github.io/agetime/reference/cohort_fill.md) |
-| [`age_fill_ten()`](https://bayesiandemography.github.io/agetime/reference/age_fill.md) | [`period_fill_ten()`](https://bayesiandemography.github.io/agetime/reference/period_fill.md) | [`cohort_fill_ten()`](https://bayesiandemography.github.io/agetime/reference/cohort_fill.md) |
-| [`age_fill_life()`](https://bayesiandemography.github.io/agetime/reference/age_fill.md) |  |  |
-
-- [`age_set_order()`](https://bayesiandemography.github.io/agetime/reference/age_set_order.md),
-  [`period_set_order()`](https://bayesiandemography.github.io/agetime/reference/period_set_order.md),
-  [`cohort_set_order()`](https://bayesiandemography.github.io/agetime/reference/cohort_set_order.md)
-  put levels in the right order.
+- [`period_set_levels()`](https://bayesiandemography.github.io/agetime/reference/period_set_levels.md)
+  and
+  [`cohort_set_levels()`](https://bayesiandemography.github.io/agetime/reference/cohort_set_levels.md)
+  do the same for periods and cohorts.
+- [Create labels from scratch](#create-labels)
+- [Adopt coarser age groups from another age
+  variable](#recode-into-classification)
 
 ### Aggregate to broader age groups
 
@@ -1061,17 +1146,17 @@ To aggregate to (abridged) life-table ages, use
 
 You want to join deaths and population by country, year, sex, and age.
 The population age groups are coarser than, or identical to, the death
-age groups. The classifications vary between countries. Before
-aggregating deaths, you want to check that every population age group
-will have a complete death count.
+age groups, with classifications that vary between countries. The key
+columns also have different names in the two data frames.
 
 #### Solution
 
 Use
-[`age_diagnose_coarsen()`](https://bayesiandemography.github.io/agetime/reference/age_diagnose_coarsen.md)
-within each country/year/sex combination. Correct any problems, then use
-[`age_coarsen_to()`](https://bayesiandemography.github.io/agetime/reference/age_coarsen_to.md)
-to recode the ages, sum the deaths, and join to the population.
+[`age_df_coarsen_to()`](https://bayesiandemography.github.io/agetime/reference/age_df_coarsen_to.md)
+to recode the death age groups using each country/year/sex combination’s
+population classification. It checks compatibility and complete
+coverage, and returns the original death rows with their age labels
+recoded. Then aggregate and join explicitly.
 
 These example datasets cover ages 0-19. Country A has detailed death age
 groups; country B already uses the population classification.
@@ -1087,52 +1172,41 @@ deaths <- tribble(
   "B",      2023,  "Female", "10-19", 5
 )
 population <- tribble(
-  ~country, ~year, ~sex,     ~age,    ~population,
-  "A",      2023,  "Female", "0-9",   2000,
-  "A",      2023,  "Female", "10-19", 1800,
-  "B",      2023,  "Female", "0-9",   2200,
-  "B",      2023,  "Female", "10-19", 2100
+  ~code, ~reference_year, ~gender,  ~age_group, ~population,
+  "A",   2023,            "Female", "0-9",     2000,
+  "A",   2023,            "Female", "10-19",   1800,
+  "B",   2023,            "Female", "0-9",     2200,
+  "B",   2023,            "Female", "10-19",   2100
 )
-keys <- c("country", "year", "sex")
 ```
 
-First create a lookup containing the target age labels for each group.
-Joining this lookup to deaths attaches the classification to use,
-without attaching population counts yet.
+Specify the source-to-target column mappings. Names on the left refer to
+deaths; names on the right refer to population.
 
 ``` r
 
-target_ages <- population |>
-  summarise(target_age = list(age), .by = all_of(keys))
-
-deaths_targets <- deaths |>
-  left_join(target_ages, by = keys, relationship = "many-to-one")
-
-checks <- deaths_targets |>
-  reframe(
-    age_diagnose_coarsen(age, to = target_age[[1L]])$details,
-    .by = all_of(keys)
+deaths |>
+  age_df_coarsen_to(
+    to = population,
+    age = c(age = "age_group"),
+    by = c(country = "code", year = "reference_year", sex = "gender")
   )
-checks |>
-  filter(!passed) |>
-  print(width = Inf)
-#> # A tibble: 1 × 6
-#>   country  year sex    condition passed
-#>   <chr>   <dbl> <chr>  <chr>     <lgl> 
-#> 1 A        2023 Female complete  FALSE 
-#>   comment                                                                       
-#>   <chr>                                                                         
-#> 1 Target '10-19' in 'target_age[[1L]]' is not fully covered; source ages '15-19…
+#> Error in `age_df_coarsen_to()`:
+#> ! Can't coarsen `deaths$age` to `population$age_group`.
+#> • In group: country = A, year = 2023, sex = Female.
+#> Caused by error in `age_df_coarsen_to()`:
+#> ! Target "10-19" in `population$age_group` is not fully covered.
+#> ✖ Source ages "15-19" are missing from `deaths$age`.
 ```
 
-The diagnostic identifies incomplete coverage of country A’s target
+The error identifies country A and incomplete coverage of target
 `"10-19"`: source ages `"15-19"` are missing. Neither classification has
 an internal gap, so separate `no_gap` checks would not detect this
-problem. Recoding alone would label the deaths for ages 10-14 as
-`"10-19"`, giving an incomplete count for the population denominator.
+problem. Recoding without a coverage check would give an incomplete
+count for the population denominator.
 
 Suppose checking the original source reveals an omitted row for ages
-15-19, with four deaths. Restore that row and repeat the diagnosis.
+15-19, with four deaths. Restore that row and repeat the coarsening.
 
 ``` r
 
@@ -1140,40 +1214,38 @@ deaths <- deaths |>
   add_row(country = "A", year = 2023, sex = "Female",
           age = "15-19", deaths = 4)
 
-deaths_targets <- deaths |>
-  left_join(target_ages, by = keys, relationship = "many-to-one")
-
-checks <- deaths_targets |>
-  reframe(
-    age_diagnose_coarsen(age, to = target_age[[1L]])$details,
-    .by = all_of(keys)
+deaths_recoded <- deaths |>
+  age_df_coarsen_to(
+    to = population,
+    age = c(age = "age_group"),
+    by = c(country = "code", year = "reference_year", sex = "gender")
   )
-checks |>
-  filter(!passed)
-#> # A tibble: 0 × 6
-#> # ℹ 6 variables: country <chr>, year <dbl>, sex <chr>, condition <chr>,
-#> #   passed <lgl>, comment <chr>
-stopifnot(all(checks$passed))
+deaths_recoded
+#> # A tibble: 6 × 5
+#>   country  year sex    age   deaths
+#>   <chr>   <dbl> <chr>  <fct>  <dbl>
+#> 1 A        2023 Female 0-9        1
+#> 2 A        2023 Female 0-9        2
+#> 3 A        2023 Female 10-19      3
+#> 4 B        2023 Female 0-9        4
+#> 5 B        2023 Female 10-19      5
+#> 6 A        2023 Female 10-19      4
 ```
 
-There are now no failed checks. Recode and aggregate within each group,
-then join on the complete set of keys. The final join requires one row
-on each side for every key combination and errors if either dataset has
-unmatched rows.
+The result keeps the source column names, row order, and death counts.
+Only age labels change; country A now has two death rows per target age
+category. Aggregate these rows, then choose the join explicitly.
 
 ``` r
 
-deaths_coarse <- deaths_targets |>
-  mutate(
-    age = age_coarsen_to(age, to = target_age[[1L]]),
-    .by = all_of(keys)
-  ) |>
-  summarise(deaths = sum(deaths), .by = c(all_of(keys), age))
+deaths_coarse <- deaths_recoded |>
+  summarise(deaths = sum(deaths), .by = c(country, year, sex, age))
 
 deaths_population <- deaths_coarse |>
   inner_join(
     population,
-    by = c(keys, "age"),
+    by = c(country = "code", year = "reference_year",
+           sex = "gender", age = "age_group"),
     relationship = "one-to-one",
     unmatched = "error"
   )
@@ -1189,27 +1261,28 @@ deaths_population
 
 #### Discussion
 
-The default `include_equals = TRUE` allows country B’s classification to
-pass without any merging. Set `include_equals = FALSE` if every
-country/year/sex combination must involve a genuine coarsening.
+`by` determines which variables identify the target classification. It
+does not prescribe an aggregation or final join. Here the final join
+requires one row on each side for each matching key combination, and
+errors if either dataset has unmatched rows.
 
-Use each group’s own target labels. Pooling labels across countries,
-years, or sexes can hide coverage problems or introduce overlaps that do
-not occur within any individual group.
+Identical classifications pass, as for country B. Every source group
+must have a matching target group. Target-only groups are ignored during
+recoding; handling them in a subsequent join is the user’s choice.
 
-The example uses character age labels. With factors, the diagnostic
-checks observed values, whereas
-[`age_coarsen_to()`](https://bayesiandemography.github.io/agetime/reference/age_coarsen_to.md)
-also uses unused levels. Convert age columns to character before this
-workflow, or drop unused levels within each group before recoding.
+The helper checks distinct observed categories within each group.
+Repeated observations are preserved, and unused factor levels are
+ignored. The coverage checks do not establish whether observations are
+complete within any additional dimensions omitted from `by`.
 
 #### See Also
 
 - [Adopt coarser age groups from another age
   variable](#recode-into-classification)
 - [Aggregate to broader age groups](#aggregate-to-broader-age-groups)
-- [`age_assert_coarsen()`](https://bayesiandemography.github.io/agetime/reference/age_diagnose_coarsen.md)
-  stops at a failed check, as an alternative to inspecting diagnostics
+- [`period_df_coarsen_to()`](https://bayesiandemography.github.io/agetime/reference/period_df_coarsen_to.md),
+  [`cohort_df_coarsen_to()`](https://bayesiandemography.github.io/agetime/reference/cohort_df_coarsen_to.md)
+  perform the equivalent operations on period and cohort columns
 
 ### Build a mapping between age groups
 
@@ -1386,6 +1459,95 @@ The width of an open interval is `Inf`.
 - [Use age, period, or cohort on the x-axis of a plot](#plot-nicer)
 - [`age_width()`](https://bayesiandemography.github.io/agetime/reference/age_lower.md),
   [`cohort_width()`](https://bayesiandemography.github.io/agetime/reference/cohort_lower.md)
+
+## Write functions that use agetime
+
+### Check labels inside your own function
+
+#### Problem
+
+You are writing a function, perhaps for a package, that takes a data
+frame and an age column. You want the function to check the age labels,
+and you want any error messages to refer to your function and its
+arguments.
+
+#### Solution
+
+Pass the column on with `{{ }}`, and supply `data_arg` and `call`.
+
+``` r
+
+check_deaths <- function(data, age, by) {
+  data_arg <- rlang::caller_arg(data)
+  call <- rlang::current_env()
+  if (missing(by)) {
+    age_df_assert_values(
+      data,
+      age = {{ age }},
+      no_overlap = TRUE,
+      data_arg = data_arg,
+      call = call
+    )
+  } else {
+    age_df_assert_values(
+      data,
+      age = {{ age }},
+      by = {{ by }},
+      no_overlap = TRUE,
+      data_arg = data_arg,
+      call = call
+    )
+  }
+  invisible(data)
+}
+
+deaths <- tibble(
+  age = c("0-4", "5-9", "0-4", "5-9"),
+  sex = c("F", "F", "M", "M"),
+  count = c(3, 1, 4, 2)
+)
+```
+
+Errors refer to `check_deaths()` and to `deaths`:
+
+``` r
+
+check_deaths(deaths, age)
+#> Error in `check_deaths()`:
+#> ! Age group labels in `deaths$age` fail check `no_overlap`.
+#> ✖ `no_overlap`: Example of overlap among values: "0-4" appears 2 times.
+```
+
+Grouping works through `by` or through
+[`group_by()`](https://dplyr.tidyverse.org/reference/group_by.html):
+
+``` r
+
+check_deaths(deaths, age, by = sex)
+
+deaths |>
+  group_by(sex) |>
+  check_deaths(age)
+```
+
+#### Discussion
+
+Supplying `call` makes errors name your function, and leaves out hints
+about `agetime` functions that your users did not call. Supplying
+`data_arg` makes messages name your user’s data frame, rather than
+`data`.
+
+Pass `by` on only when your user supplies it. Writing `by = {{ by }}`
+when `by` is missing counts as supplying `by`, so groups created with
+[`group_by()`](https://dplyr.tidyverse.org/reference/group_by.html) are
+ignored.
+
+#### See Also
+
+- [Check labels within groups of a data frame](#validate-labels-groups)
+- [`age_df_assert_values()`](https://bayesiandemography.github.io/agetime/reference/age_df_diagnose_values.md),
+  [`period_df_assert_values()`](https://bayesiandemography.github.io/agetime/reference/period_df_diagnose_values.md),
+  [`cohort_df_assert_values()`](https://bayesiandemography.github.io/agetime/reference/cohort_df_diagnose_values.md)
 
 ## More information
 

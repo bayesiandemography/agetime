@@ -157,11 +157,13 @@ last cohort. Non-negative number.</p></dd>
 <p><strong>Single-year cohorts</strong></p><table class="table table"><tr><td><code>format_single</code></td><td><em>Rule</em></td><td><em>Example</em></td></tr><tr><td><code>"lower"</code></td><td><code>[a,a+1) -&gt; "a"</code></td><td><code>[2020,2021) -&gt; "2020"</code></td></tr><tr><td><code>"upper"</code></td><td><code>[a,a+1) -&gt; "&lt;a+1&gt;"</code></td><td><code>[2020,2021) -&gt; "2021"</code></td></tr></table><p><strong>Multi-year cohorts</strong></p><table class="table table"><tr><td><code>format_multi</code></td><td><em>Rule</em></td><td><em>Example</em></td></tr><tr><td><code>"at_upper"</code></td><td><code>[a,b) -&gt; "a-b"</code></td><td><code>[2020,2025) -&gt; "2020-2025"</code></td></tr><tr><td><code>"below_upper"</code></td><td><code>[a,b) -&gt; "a-&lt;b-1&gt;"</code></td><td><code>[2020,2025) -&gt; "2020-2024"</code></td></tr></table><p><strong>Open cohorts</strong></p><table class="table table"><tr><td><em>Interval type</em></td><td><em>Rule</em></td><td><em>Example</em></td></tr><tr><td>open on left</td><td><code>(-Inf,a) -&gt; "&lt;a"</code></td><td><code>(-Inf,2020) -&gt; "&lt;2020"</code></td></tr><tr><td>open on right</td><td><code>[a,Inf) -&gt; "a+"</code></td><td><code>[2020,Inf) -&gt; "2020+"</code></td></tr></table></div>
     <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>
-    <div class="dont-index">
-<ul><li><p><code><a href="cohort_standard.html">cohort_standard()</a></code> Clean existing labels</p></li>
-<li><p><code><a href="cohort_coarsen_to.html">cohort_coarsen_to()</a></code> Map labels onto an existing set of labels</p></li>
-<li><p><code><a href="age_labels.html">age_labels()</a></code> Age equivalent of <code>cohort_labels()</code></p></li>
-<li><p><code><a href="period_labels.html">period_labels()</a></code> Period equivalent of <code>cohort_labels()</code></p></li>
+    <div class="dont-index"><p>Related cohort functions</p><ul><li><p><code><a href="cohort_labels_tree.html">cohort_labels_tree()</a></code>: Create labels for a reporting tree.</p></li>
+<li><p><code><a href="cohort_extend.html">cohort_extend()</a></code>: Add cohorts to the end of a set.</p></li>
+<li><p><code><a href="cohort_standard.html">cohort_standard()</a></code>: Convert labels to the standard format.</p></li>
+</ul><p>Age and period versions</p><ul><li><p><code><a href="age_labels.html">age_labels()</a></code>, <code><a href="age_labels.html">age_labels_one()</a></code>, <code><a href="age_labels.html">age_labels_five()</a></code>,
+<code><a href="age_labels.html">age_labels_ten()</a></code>, <code><a href="age_labels.html">age_labels_life()</a></code></p></li>
+<li><p><code><a href="period_labels.html">period_labels()</a></code>, <code><a href="period_labels.html">period_labels_one()</a></code>, <code><a href="period_labels.html">period_labels_five()</a></code>,
+<code><a href="period_labels.html">period_labels_ten()</a></code></p></li>
 </ul></div>
     </div>
 

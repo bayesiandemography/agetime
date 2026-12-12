@@ -28,25 +28,24 @@ age_coarsen_to(
 - interpret_fail:
 
   Action if an element of `labels` or `to` cannot be interpreted.
-  Choices are `"error"` (the default), `"warn"`, and `"silent"`.
+  Choices are `"error"` (the default), `"warn"`, and `"silent"`. Labels
+  that can't be interpreted become `NA`, which other agetime functions
+  read as missing.
 
 - x_arg:
 
-  Name of `labels` to use in error and warning messages. Defaults to the
-  expression supplied for `labels`. A function that calls this function
-  can supply its own name, such as `"data$age"`.
+  For developers. Name of `labels` to use in error and warning messages.
+  Defaults to the expression supplied for `labels`.
 
 - to_arg:
 
-  Name of `to` to use in error and warning messages. Defaults to the
-  expression supplied for `to`.
+  For developers. Name of `to` to use in error and warning messages.
+  Defaults to the expression supplied for `to`.
 
 - call:
 
-  Execution environment of the function to name in error and warning
-  messages. The default is this function itself. A function that calls
-  this function can supply `call = rlang::current_env()`, so that
-  messages name it instead.
+  For developers. Environment of the function to name in error and
+  warning messages.
 
 ## Value
 
@@ -68,28 +67,29 @@ do not appear in `to`. Otherwise, the levels are the unique values of
 
 ## See also
 
-- [`age_coarsen()`](https://bayesiandemography.github.io/agetime/reference/age_coarsen.md)
-  Coarsen using break points
+Related age functions
 
-- [`age_mapping()`](https://bayesiandemography.github.io/agetime/reference/age_mapping.md)
-  Inspect the relationship between two sets of labels
+- [`age_coarsen()`](https://bayesiandemography.github.io/agetime/reference/age_coarsen.md):
+  Coarsen to age groups defined by break points.
 
-- [`age_assert_coarsen()`](https://bayesiandemography.github.io/agetime/reference/age_diagnose_coarsen.md),
-  [`age_diagnose_coarsen()`](https://bayesiandemography.github.io/agetime/reference/age_diagnose_coarsen.md)
-  Check that source observations can be aggregated to the complete
-  target classification
+- [`age_df_coarsen_to()`](https://bayesiandemography.github.io/agetime/reference/age_df_coarsen_to.md):
+  Coarsen an age column in a data frame, using target labels that can
+  differ between groups.
 
-- [`age_labels()`](https://bayesiandemography.github.io/agetime/reference/age_labels.md)
-  Create age group labels
+- [`age_mapping()`](https://bayesiandemography.github.io/agetime/reference/age_mapping.md):
+  Show how two sets of labels relate.
 
-- [`age_standard()`](https://bayesiandemography.github.io/agetime/reference/age_standard.md)
-  Clean existing labels
+- [`age_set_levels()`](https://bayesiandemography.github.io/agetime/reference/age_set_levels.md):
+  Use an existing set of labels as levels, without changing age groups.
+
+- [`age_standard()`](https://bayesiandemography.github.io/agetime/reference/age_standard.md):
+  Convert labels to the standard format.
+
+Period and cohort versions
 
 - [`period_coarsen_to()`](https://bayesiandemography.github.io/agetime/reference/period_coarsen_to.md)
-  Period equivalent of `age_coarsen_to()`
 
 - [`cohort_coarsen_to()`](https://bayesiandemography.github.io/agetime/reference/cohort_coarsen_to.md)
-  Cohort equivalent of `age_coarsen_to()`
 
 ## Examples
 

@@ -2,6 +2,13 @@
 
 Functions for working with labels for age groups, periods, and cohorts.
 
+## Details
+
+For an introduction to reporting trees, see
+[reporting_trees](https://bayesiandemography.github.io/agetime/reference/reporting_trees.md).
+For age groups in life tables, see
+[life_table_ages](https://bayesiandemography.github.io/agetime/reference/life_table_ages.md).
+
 ## Functions
 
 **Extract lower limits, upper limits, widths, midpoints, intervals**
@@ -44,23 +51,19 @@ Functions for working with labels for age groups, periods, and cohorts.
 | [`age_coarsen_ten()`](https://bayesiandemography.github.io/agetime/reference/age_coarsen_five.md) | [`period_coarsen_ten()`](https://bayesiandemography.github.io/agetime/reference/period_coarsen_five.md) | [`cohort_coarsen_ten()`](https://bayesiandemography.github.io/agetime/reference/cohort_coarsen_five.md) |
 | [`age_coarsen_life()`](https://bayesiandemography.github.io/agetime/reference/age_coarsen_five.md) |  |  |
 
+**Coarsen a column in a data frame**
+
+|  |  |  |
+|----|----|----|
+|  |  |  |
+| [`age_df_coarsen_to()`](https://bayesiandemography.github.io/agetime/reference/age_df_coarsen_to.md) | [`period_df_coarsen_to()`](https://bayesiandemography.github.io/agetime/reference/period_df_coarsen_to.md) | [`cohort_df_coarsen_to()`](https://bayesiandemography.github.io/agetime/reference/cohort_df_coarsen_to.md) |
+
 **Continue series**
 
 |  |  |  |
 |----|----|----|
 |  |  |  |
 | [`age_extend()`](https://bayesiandemography.github.io/agetime/reference/age_extend.md) | [`period_extend()`](https://bayesiandemography.github.io/agetime/reference/period_extend.md) | [`cohort_extend()`](https://bayesiandemography.github.io/agetime/reference/cohort_extend.md) |
-
-**Fill in gaps in levels**
-
-|  |  |  |
-|----|----|----|
-|  |  |  |
-| [`age_fill()`](https://bayesiandemography.github.io/agetime/reference/age_fill.md) | [`period_fill()`](https://bayesiandemography.github.io/agetime/reference/period_fill.md) | [`cohort_fill()`](https://bayesiandemography.github.io/agetime/reference/cohort_fill.md) |
-| [`age_fill_one()`](https://bayesiandemography.github.io/agetime/reference/age_fill.md) | [`period_fill_one()`](https://bayesiandemography.github.io/agetime/reference/period_fill.md) | [`cohort_fill_one()`](https://bayesiandemography.github.io/agetime/reference/cohort_fill.md) |
-| [`age_fill_five()`](https://bayesiandemography.github.io/agetime/reference/age_fill.md) | [`period_fill_five()`](https://bayesiandemography.github.io/agetime/reference/period_fill.md) | [`cohort_fill_five()`](https://bayesiandemography.github.io/agetime/reference/cohort_fill.md) |
-| [`age_fill_ten()`](https://bayesiandemography.github.io/agetime/reference/age_fill.md) | [`period_fill_ten()`](https://bayesiandemography.github.io/agetime/reference/period_fill.md) | [`cohort_fill_ten()`](https://bayesiandemography.github.io/agetime/reference/cohort_fill.md) |
-| [`age_fill_life()`](https://bayesiandemography.github.io/agetime/reference/age_fill.md) |  |  |
 
 **Define open intervals**
 
@@ -69,6 +72,13 @@ Functions for working with labels for age groups, periods, and cohorts.
 |  |  |  |
 |  | [`period_set_open_left()`](https://bayesiandemography.github.io/agetime/reference/period_set_open_left.md) | [`cohort_set_open_left()`](https://bayesiandemography.github.io/agetime/reference/cohort_set_open_left.md) |
 | [`age_set_open_right()`](https://bayesiandemography.github.io/agetime/reference/age_set_open_right.md) | [`period_set_open_right()`](https://bayesiandemography.github.io/agetime/reference/period_set_open_left.md) | [`cohort_set_open_right()`](https://bayesiandemography.github.io/agetime/reference/cohort_set_open_left.md) |
+
+**Use an existing set of labels as levels**
+
+|  |  |  |
+|----|----|----|
+|  |  |  |
+| [`age_set_levels()`](https://bayesiandemography.github.io/agetime/reference/age_set_levels.md) | [`period_set_levels()`](https://bayesiandemography.github.io/agetime/reference/period_set_levels.md) | [`cohort_set_levels()`](https://bayesiandemography.github.io/agetime/reference/cohort_set_levels.md) |
 
 **Put levels in order**
 
@@ -90,17 +100,21 @@ Functions for working with labels for age groups, periods, and cohorts.
 | [`age_labels_life()`](https://bayesiandemography.github.io/agetime/reference/age_labels.md) |  |  |
 | [`age_labels_tree()`](https://bayesiandemography.github.io/agetime/reference/age_labels_tree.md) | [`period_labels_tree()`](https://bayesiandemography.github.io/agetime/reference/period_labels_tree.md) | [`cohort_labels_tree()`](https://bayesiandemography.github.io/agetime/reference/cohort_labels_tree.md) |
 
-**Characterise labels or make assertions**
+**Check factor levels**
 
 |  |  |  |
 |----|----|----|
 |  |  |  |
 | [`age_diagnose_levels()`](https://bayesiandemography.github.io/agetime/reference/age_diagnose_levels.md) | [`period_diagnose_levels()`](https://bayesiandemography.github.io/agetime/reference/period_diagnose_levels.md) | [`cohort_diagnose_levels()`](https://bayesiandemography.github.io/agetime/reference/cohort_diagnose_levels.md) |
-| [`age_diagnose_values()`](https://bayesiandemography.github.io/agetime/reference/age_diagnose_levels.md) | [`period_diagnose_values()`](https://bayesiandemography.github.io/agetime/reference/period_diagnose_levels.md) | [`cohort_diagnose_values()`](https://bayesiandemography.github.io/agetime/reference/cohort_diagnose_levels.md) |
 | [`age_assert_levels()`](https://bayesiandemography.github.io/agetime/reference/age_diagnose_levels.md) | [`period_assert_levels()`](https://bayesiandemography.github.io/agetime/reference/period_diagnose_levels.md) | [`cohort_assert_levels()`](https://bayesiandemography.github.io/agetime/reference/cohort_diagnose_levels.md) |
-| [`age_assert_values()`](https://bayesiandemography.github.io/agetime/reference/age_diagnose_levels.md) | [`period_assert_values()`](https://bayesiandemography.github.io/agetime/reference/period_diagnose_levels.md) | [`cohort_assert_values()`](https://bayesiandemography.github.io/agetime/reference/cohort_diagnose_levels.md) |
-| [`age_diagnose_coarsen()`](https://bayesiandemography.github.io/agetime/reference/age_diagnose_coarsen.md) | [`period_diagnose_coarsen()`](https://bayesiandemography.github.io/agetime/reference/period_diagnose_coarsen.md) | [`cohort_diagnose_coarsen()`](https://bayesiandemography.github.io/agetime/reference/cohort_diagnose_coarsen.md) |
-| [`age_assert_coarsen()`](https://bayesiandemography.github.io/agetime/reference/age_diagnose_coarsen.md) | [`period_assert_coarsen()`](https://bayesiandemography.github.io/agetime/reference/period_diagnose_coarsen.md) | [`cohort_assert_coarsen()`](https://bayesiandemography.github.io/agetime/reference/cohort_diagnose_coarsen.md) |
+
+**Check observed values in a data frame**
+
+|  |  |  |
+|----|----|----|
+|  |  |  |
+| [`age_df_diagnose_values()`](https://bayesiandemography.github.io/agetime/reference/age_df_diagnose_values.md) | [`period_df_diagnose_values()`](https://bayesiandemography.github.io/agetime/reference/period_df_diagnose_values.md) | [`cohort_df_diagnose_values()`](https://bayesiandemography.github.io/agetime/reference/cohort_df_diagnose_values.md) |
+| [`age_df_assert_values()`](https://bayesiandemography.github.io/agetime/reference/age_df_diagnose_values.md) | [`period_df_assert_values()`](https://bayesiandemography.github.io/agetime/reference/period_df_diagnose_values.md) | [`cohort_df_assert_values()`](https://bayesiandemography.github.io/agetime/reference/cohort_df_diagnose_values.md) |
 
 **Create mappings between labels**
 

@@ -10,23 +10,16 @@
   : Coarsen to Specialised Age Groups
 - [`age_coarsen_to()`](https://bayesiandemography.github.io/agetime/reference/age_coarsen_to.md)
   : Coarsen Age Groups to a Target Classification
-- [`age_diagnose_coarsen()`](https://bayesiandemography.github.io/agetime/reference/age_diagnose_coarsen.md)
-  [`age_assert_coarsen()`](https://bayesiandemography.github.io/agetime/reference/age_diagnose_coarsen.md)
-  : Check Whether Age Groups Can Be Aggregated to a Target
-  Classification
+- [`age_df_coarsen_to()`](https://bayesiandemography.github.io/agetime/reference/age_df_coarsen_to.md)
+  : Coarsen an Age Column Using Classifications in Another Data Frame
+- [`age_df_diagnose_values()`](https://bayesiandemography.github.io/agetime/reference/age_df_diagnose_values.md)
+  [`age_df_assert_values()`](https://bayesiandemography.github.io/agetime/reference/age_df_diagnose_values.md)
+  : Check Observed Age Labels in a Data Frame
 - [`age_diagnose_levels()`](https://bayesiandemography.github.io/agetime/reference/age_diagnose_levels.md)
   [`age_assert_levels()`](https://bayesiandemography.github.io/agetime/reference/age_diagnose_levels.md)
-  [`age_diagnose_values()`](https://bayesiandemography.github.io/agetime/reference/age_diagnose_levels.md)
-  [`age_assert_values()`](https://bayesiandemography.github.io/agetime/reference/age_diagnose_levels.md)
   : Diagnostics and Assertions for Age Groups
 - [`age_extend()`](https://bayesiandemography.github.io/agetime/reference/age_extend.md)
   : Extend a Set of Age Group Labels
-- [`age_fill()`](https://bayesiandemography.github.io/agetime/reference/age_fill.md)
-  [`age_fill_one()`](https://bayesiandemography.github.io/agetime/reference/age_fill.md)
-  [`age_fill_five()`](https://bayesiandemography.github.io/agetime/reference/age_fill.md)
-  [`age_fill_ten()`](https://bayesiandemography.github.io/agetime/reference/age_fill.md)
-  [`age_fill_life()`](https://bayesiandemography.github.io/agetime/reference/age_fill.md)
-  : Fill in Gaps in Age Group Levels
 - [`age_is_missing()`](https://bayesiandemography.github.io/agetime/reference/age_is_missing.md)
   : Identify Missing Age Group Labels
 - [`age_is_open_right()`](https://bayesiandemography.github.io/agetime/reference/age_is_open_right.md)
@@ -51,6 +44,8 @@
   : Limits, Widths, Midpoints, and Intervals from Age Group Labels
 - [`age_mapping()`](https://bayesiandemography.github.io/agetime/reference/age_mapping.md)
   : Mapping Between Age Group Labels
+- [`age_set_levels()`](https://bayesiandemography.github.io/agetime/reference/age_set_levels.md)
+  : Use an Existing Set of Labels as Age Group Levels
 - [`age_set_open_right()`](https://bayesiandemography.github.io/agetime/reference/age_set_open_right.md)
   : Specify Open Age Group
 - [`age_set_order()`](https://bayesiandemography.github.io/agetime/reference/age_set_order.md)
@@ -69,21 +64,16 @@
   : Coarsen to Cohorts with Equal Widths
 - [`cohort_coarsen_to()`](https://bayesiandemography.github.io/agetime/reference/cohort_coarsen_to.md)
   : Coarsen Cohorts to a Target Classification
-- [`cohort_diagnose_coarsen()`](https://bayesiandemography.github.io/agetime/reference/cohort_diagnose_coarsen.md)
-  [`cohort_assert_coarsen()`](https://bayesiandemography.github.io/agetime/reference/cohort_diagnose_coarsen.md)
-  : Check Whether Cohorts Can Be Aggregated to a Target Classification
+- [`cohort_df_coarsen_to()`](https://bayesiandemography.github.io/agetime/reference/cohort_df_coarsen_to.md)
+  : Coarsen a Cohort Column Using Classifications in Another Data Frame
+- [`cohort_df_diagnose_values()`](https://bayesiandemography.github.io/agetime/reference/cohort_df_diagnose_values.md)
+  [`cohort_df_assert_values()`](https://bayesiandemography.github.io/agetime/reference/cohort_df_diagnose_values.md)
+  : Check Observed Cohort Labels in a Data Frame
 - [`cohort_diagnose_levels()`](https://bayesiandemography.github.io/agetime/reference/cohort_diagnose_levels.md)
   [`cohort_assert_levels()`](https://bayesiandemography.github.io/agetime/reference/cohort_diagnose_levels.md)
-  [`cohort_diagnose_values()`](https://bayesiandemography.github.io/agetime/reference/cohort_diagnose_levels.md)
-  [`cohort_assert_values()`](https://bayesiandemography.github.io/agetime/reference/cohort_diagnose_levels.md)
   : Diagnostics and Assertions for Cohorts
 - [`cohort_extend()`](https://bayesiandemography.github.io/agetime/reference/cohort_extend.md)
   : Extend a Set of Cohort Labels
-- [`cohort_fill()`](https://bayesiandemography.github.io/agetime/reference/cohort_fill.md)
-  [`cohort_fill_one()`](https://bayesiandemography.github.io/agetime/reference/cohort_fill.md)
-  [`cohort_fill_five()`](https://bayesiandemography.github.io/agetime/reference/cohort_fill.md)
-  [`cohort_fill_ten()`](https://bayesiandemography.github.io/agetime/reference/cohort_fill.md)
-  : Fill in Gaps in Cohort Levels
 - [`cohort_is_missing()`](https://bayesiandemography.github.io/agetime/reference/cohort_is_missing.md)
   : Identify Missing Cohort Labels
 - [`cohort_is_open_left()`](https://bayesiandemography.github.io/agetime/reference/cohort_is_open_left.md)
@@ -108,6 +98,8 @@
   : Limits, Widths, Midpoints, and Intervals from Cohort Labels
 - [`cohort_mapping()`](https://bayesiandemography.github.io/agetime/reference/cohort_mapping.md)
   : Mapping Between Cohort Labels
+- [`cohort_set_levels()`](https://bayesiandemography.github.io/agetime/reference/cohort_set_levels.md)
+  : Use an Existing Set of Labels as Cohort Levels
 - [`cohort_set_open_left()`](https://bayesiandemography.github.io/agetime/reference/cohort_set_open_left.md)
   [`cohort_set_open_right()`](https://bayesiandemography.github.io/agetime/reference/cohort_set_open_left.md)
   : Specify Open Cohort
@@ -117,6 +109,8 @@
   : Set Order of Cohort Levels for a Reporting Tree
 - [`cohort_standard()`](https://bayesiandemography.github.io/agetime/reference/cohort_standard.md)
   : Standardize Cohort Labels
+- [`life_table_ages`](https://bayesiandemography.github.io/agetime/reference/life_table_ages.md)
+  : Age Groups for Life Tables
 - [`period_coarsen()`](https://bayesiandemography.github.io/agetime/reference/period_coarsen.md)
   : Coarsen Periods
 - [`period_coarsen_five()`](https://bayesiandemography.github.io/agetime/reference/period_coarsen_five.md)
@@ -124,21 +118,16 @@
   : Coarsen to Periods with Equal Widths
 - [`period_coarsen_to()`](https://bayesiandemography.github.io/agetime/reference/period_coarsen_to.md)
   : Coarsen Periods to a Target Classification
-- [`period_diagnose_coarsen()`](https://bayesiandemography.github.io/agetime/reference/period_diagnose_coarsen.md)
-  [`period_assert_coarsen()`](https://bayesiandemography.github.io/agetime/reference/period_diagnose_coarsen.md)
-  : Check Whether Periods Can Be Aggregated to a Target Classification
+- [`period_df_coarsen_to()`](https://bayesiandemography.github.io/agetime/reference/period_df_coarsen_to.md)
+  : Coarsen a Period Column Using Classifications in Another Data Frame
+- [`period_df_diagnose_values()`](https://bayesiandemography.github.io/agetime/reference/period_df_diagnose_values.md)
+  [`period_df_assert_values()`](https://bayesiandemography.github.io/agetime/reference/period_df_diagnose_values.md)
+  : Check Observed Period Labels in a Data Frame
 - [`period_diagnose_levels()`](https://bayesiandemography.github.io/agetime/reference/period_diagnose_levels.md)
   [`period_assert_levels()`](https://bayesiandemography.github.io/agetime/reference/period_diagnose_levels.md)
-  [`period_diagnose_values()`](https://bayesiandemography.github.io/agetime/reference/period_diagnose_levels.md)
-  [`period_assert_values()`](https://bayesiandemography.github.io/agetime/reference/period_diagnose_levels.md)
   : Diagnostics and Assertions for Periods
 - [`period_extend()`](https://bayesiandemography.github.io/agetime/reference/period_extend.md)
   : Extend a Set of Period Labels
-- [`period_fill()`](https://bayesiandemography.github.io/agetime/reference/period_fill.md)
-  [`period_fill_one()`](https://bayesiandemography.github.io/agetime/reference/period_fill.md)
-  [`period_fill_five()`](https://bayesiandemography.github.io/agetime/reference/period_fill.md)
-  [`period_fill_ten()`](https://bayesiandemography.github.io/agetime/reference/period_fill.md)
-  : Fill in Gaps in Period Levels
 - [`period_is_missing()`](https://bayesiandemography.github.io/agetime/reference/period_is_missing.md)
   : Identify Missing Period Labels
 - [`period_is_open_left()`](https://bayesiandemography.github.io/agetime/reference/period_is_open_left.md)
@@ -163,6 +152,8 @@
   : Limits, Widths, Midpoints, and Intervals from Period Labels
 - [`period_mapping()`](https://bayesiandemography.github.io/agetime/reference/period_mapping.md)
   : Mapping Between Period Labels
+- [`period_set_levels()`](https://bayesiandemography.github.io/agetime/reference/period_set_levels.md)
+  : Use an Existing Set of Labels as Period Levels
 - [`period_set_open_left()`](https://bayesiandemography.github.io/agetime/reference/period_set_open_left.md)
   [`period_set_open_right()`](https://bayesiandemography.github.io/agetime/reference/period_set_open_left.md)
   : Specify Open Period
@@ -172,3 +163,5 @@
   : Set Order of Period Levels for a Reporting Tree
 - [`period_standard()`](https://bayesiandemography.github.io/agetime/reference/period_standard.md)
   : Standardize Period Labels
+- [`reporting_trees`](https://bayesiandemography.github.io/agetime/reference/reporting_trees.md)
+  : Reporting Trees

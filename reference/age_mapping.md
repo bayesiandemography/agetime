@@ -57,25 +57,24 @@ age_mapping(
 - interpret_fail:
 
   Action if element of `labels` cannot be interpreted. Choices are
-  `"error"` (the default), `"warn"`, and `"silent"`.
+  `"error"` (the default), `"warn"`, and `"silent"`. Labels that can't
+  be interpreted become `NA`, which other agetime functions read as
+  missing.
 
 - x_arg:
 
-  Name of `labels_x` to use in error and warning messages. Defaults to
-  the expression supplied for `labels_x`. A function that calls this
-  function can supply its own name, such as `"data$age"`.
+  For developers. Name of `labels_x` to use in error and warning
+  messages. Defaults to the expression supplied for `labels_x`.
 
 - y_arg:
 
-  Name of `labels_y` to use in error and warning messages. Defaults to
-  the expression supplied for `labels_y`.
+  For developers. Name of `labels_y` to use in error and warning
+  messages. Defaults to the expression supplied for `labels_y`.
 
 - call:
 
-  Execution environment of the function to name in error and warning
-  messages. The default is this function itself. A function that calls
-  this function can supply `call = rlang::current_env()`, so that
-  messages name it instead.
+  For developers. Environment of the function to name in error and
+  warning messages.
 
 ## Value
 
@@ -103,14 +102,16 @@ include matches and non-matches. See the example below.
 
 ## See also
 
-- [`age_coarsen_to()`](https://bayesiandemography.github.io/agetime/reference/age_coarsen_to.md)
-  Recode labels into another classification
+Related age functions
+
+- [`age_coarsen_to()`](https://bayesiandemography.github.io/agetime/reference/age_coarsen_to.md):
+  Coarsen to an existing set of labels.
+
+Period and cohort versions
 
 - [`period_mapping()`](https://bayesiandemography.github.io/agetime/reference/period_mapping.md)
-  Period equivalent of `age_mapping()`
 
 - [`cohort_mapping()`](https://bayesiandemography.github.io/agetime/reference/cohort_mapping.md)
-  Cohort equivalent of `age_mapping()`
 
 ## Examples
 

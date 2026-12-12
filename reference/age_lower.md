@@ -1,7 +1,7 @@
 # Limits, Widths, Midpoints, and Intervals from Age Group Labels
 
-Calculate lower limits, upper limits, widths, midpoints, and intervals
-from age group labels.
+Derive lower limits, upper limits, widths, midpoints, and intervals from
+age group labels.
 
 ## Usage
 
@@ -51,20 +51,19 @@ age_interval(
 - interpret_fail:
 
   Action if element of `labels` cannot be interpreted. Choices are
-  `"error"` (the default), `"warn"`, and `"silent"`.
+  `"error"` (the default), `"warn"`, and `"silent"`. Labels that can't
+  be interpreted become `NA`, which other agetime functions read as
+  missing.
 
 - x_arg:
 
-  Name of `labels` to use in error and warning messages. Defaults to the
-  expression supplied for `labels`. A function that calls this function
-  can supply its own name, such as `"data$age"`.
+  For developers. Name of `labels` to use in error and warning messages.
+  Defaults to the expression supplied for `labels`.
 
 - call:
 
-  Execution environment of the function to name in error and warning
-  messages. The default is this function itself. A function that calls
-  this function can supply `call = rlang::current_env()`, so that
-  messages name it instead.
+  For developers. Environment of the function to name in error and
+  warning messages.
 
 ## Value
 
@@ -77,12 +76,12 @@ return a numeric vector. The result has the same length as `labels`. If
 Lower and upper limits can be used to filter on age. See below for
 examples.
 
-`age_mid()` assigns open age groups (e.g., `"100+"`) honorary midpoints,
-which are useful for plotting. An open age group gets a midpoint half
-the width of the closed age group with the highest lower limit, so that,
-for instance, the midpoint of `"100+"` is `102.5` when the other age
-groups are five-year groups. If `labels` has no closed age groups,
-`age_mid()` throws an error.
+`age_mid()` assigns open age groups (e.g., `"100+"`) honorary midpoints.
+An open age group is treated as having the same width as the closed age
+group with the highest lower limit, so that, for instance, the midpoint
+of `"100+"` is `102.5` when the other age groups are five-year groups.
+If `labels` has no closed age groups, `age_mid()` throws an error.
+Honorary midpoints are useful for plotting.
 
 `age_interval()` describes each age group using interval notation. For
 instance, `"[5, 10)"` includes age 5 but not age 10, and `"[100, Inf)"`
@@ -91,11 +90,24 @@ are being interpreted.
 
 ## See also
 
-- [`period_lower()`](https://bayesiandemography.github.io/agetime/reference/period_lower.md)
-  Period equivalent of `age_lower()`
+Related age functions
 
-- [`cohort_lower()`](https://bayesiandemography.github.io/agetime/reference/cohort_lower.md)
-  Cohort equivalent of `age_lower()`
+- [`age_set_order()`](https://bayesiandemography.github.io/agetime/reference/age_set_order.md):
+  Order age groups by lower limit.
+
+Period and cohort versions
+
+- [`period_lower()`](https://bayesiandemography.github.io/agetime/reference/period_lower.md),
+  [`period_mid()`](https://bayesiandemography.github.io/agetime/reference/period_lower.md),
+  [`period_upper()`](https://bayesiandemography.github.io/agetime/reference/period_lower.md),
+  [`period_width()`](https://bayesiandemography.github.io/agetime/reference/period_lower.md),
+  [`period_interval()`](https://bayesiandemography.github.io/agetime/reference/period_lower.md)
+
+- [`cohort_lower()`](https://bayesiandemography.github.io/agetime/reference/cohort_lower.md),
+  [`cohort_mid()`](https://bayesiandemography.github.io/agetime/reference/cohort_lower.md),
+  [`cohort_upper()`](https://bayesiandemography.github.io/agetime/reference/cohort_lower.md),
+  [`cohort_width()`](https://bayesiandemography.github.io/agetime/reference/cohort_lower.md),
+  [`cohort_interval()`](https://bayesiandemography.github.io/agetime/reference/cohort_lower.md)
 
 ## Examples
 

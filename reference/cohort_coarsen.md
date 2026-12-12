@@ -52,20 +52,19 @@ cohort_coarsen(
 - interpret_fail:
 
   Action if element of `labels` cannot be interpreted. Choices are
-  `"error"` (the default), `"warn"`, and `"silent"`.
+  `"error"` (the default), `"warn"`, and `"silent"`. Labels that can't
+  be interpreted become `NA`, which other agetime functions read as
+  missing.
 
 - x_arg:
 
-  Name of `labels` to use in error and warning messages. Defaults to the
-  expression supplied for `labels`. A function that calls this function
-  can supply its own name, such as `"data$age"`.
+  For developers. Name of `labels` to use in error and warning messages.
+  Defaults to the expression supplied for `labels`.
 
 - call:
 
-  Execution environment of the function to name in error and warning
-  messages. The default is this function itself. A function that calls
-  this function can supply `call = rlang::current_env()`, so that
-  messages name it instead.
+  For developers. Environment of the function to name in error and
+  warning messages.
 
 ## Value
 
@@ -175,20 +174,28 @@ Labels starting with `"-"`, such as `"-2000"`, are not accepted.
 
 ## See also
 
-- [`cohort_coarsen_to()`](https://bayesiandemography.github.io/agetime/reference/cohort_coarsen_to.md)
-  Coarsen to an existing set of labels
+Related cohort functions
 
-- [`cohort_coarsen_five()`](https://bayesiandemography.github.io/agetime/reference/cohort_coarsen_five.md)
-  Coarsen to 5-year cohorts
+- [`cohort_coarsen_five()`](https://bayesiandemography.github.io/agetime/reference/cohort_coarsen_five.md),
+  [`cohort_coarsen_ten()`](https://bayesiandemography.github.io/agetime/reference/cohort_coarsen_five.md):
+  Coarsen to five- or ten-year cohorts.
 
-- [`cohort_coarsen_ten()`](https://bayesiandemography.github.io/agetime/reference/cohort_coarsen_five.md)
-  Coarsen to 10-year cohorts
+- [`cohort_coarsen_to()`](https://bayesiandemography.github.io/agetime/reference/cohort_coarsen_to.md):
+  Coarsen to an existing set of labels.
+
+- [`cohort_df_coarsen_to()`](https://bayesiandemography.github.io/agetime/reference/cohort_df_coarsen_to.md):
+  Coarsen a cohort column in a data frame, using target labels that can
+  differ between groups.
+
+- [`cohort_set_open_left()`](https://bayesiandemography.github.io/agetime/reference/cohort_set_open_left.md),
+  [`cohort_set_open_right()`](https://bayesiandemography.github.io/agetime/reference/cohort_set_open_left.md):
+  Create an open cohort, merging cohorts where needed.
+
+Age and period versions
 
 - [`age_coarsen()`](https://bayesiandemography.github.io/agetime/reference/age_coarsen.md)
-  Age group equivalent of `cohort_coarsen()`
 
 - [`period_coarsen()`](https://bayesiandemography.github.io/agetime/reference/period_coarsen.md)
-  Period equivalent of `cohort_coarsen()`
 
 ## Examples
 

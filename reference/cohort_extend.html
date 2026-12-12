@@ -97,22 +97,19 @@ and <code>"below_upper"</code>. See below for details.</p></dd>
 <dt id="arg-interpret-fail">interpret_fail<a class="anchor" aria-label="anchor" href="#arg-interpret-fail"></a></dt>
 <dd><p>Action if element of <code>labels</code>
 cannot be interpreted. Choices are <code>"error"</code> (the default),
-<code>"warn"</code>, and <code>"silent"</code>.</p></dd>
+<code>"warn"</code>, and <code>"silent"</code>.
+Labels that can't be interpreted become <code>NA</code>, which other
+<span class="pkg">agetime</span> functions read as missing.</p></dd>
 
 
 <dt id="arg-x-arg">x_arg<a class="anchor" aria-label="anchor" href="#arg-x-arg"></a></dt>
-<dd><p>Name of <code>labels</code> to use in error and warning
-messages. Defaults to the expression supplied for <code>labels</code>.
-A function that calls this function can supply its own name,
-such as <code>"data$age"</code>.</p></dd>
+<dd><p>For developers. Name of <code>labels</code> to use in error and warning
+messages. Defaults to the expression supplied for <code>labels</code>.</p></dd>
 
 
 <dt id="arg-call">call<a class="anchor" aria-label="anchor" href="#arg-call"></a></dt>
-<dd><p>Execution environment of the function to name
-in error and warning messages. The default is this function
-itself. A function that calls this function can supply
-<code>call = rlang::current_env()</code>, so that messages name it
-instead.</p></dd>
+<dd><p>For developers. Environment of the function to name
+in error and warning messages.</p></dd>
 
 </dl></div>
     <div class="section level2">
@@ -173,9 +170,12 @@ or <code>interpret_multi</code>.</p>
     </div>
     <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>
-    <div class="dont-index">
-<ul><li><p><code><a href="age_extend.html">age_extend()</a></code> Age equivalent of <code>cohort_extend()</code></p></li>
-<li><p><code><a href="period_extend.html">period_extend()</a></code> Period equivalent of <code>cohort_extend()</code></p></li>
+    <div class="dont-index"><p>Related cohort functions</p><ul><li><p><code><a href="cohort_set_levels.html">cohort_set_levels()</a></code>: Use an existing set of labels as levels, without
+changing cohorts.</p></li>
+<li><p><code><a href="cohort_labels.html">cohort_labels()</a></code>, <code><a href="cohort_labels.html">cohort_labels_one()</a></code>, <code><a href="cohort_labels.html">cohort_labels_five()</a></code>,
+<code><a href="cohort_labels.html">cohort_labels_ten()</a></code>: Create cohort labels.</p></li>
+</ul><p>Age and period versions</p><ul><li><p><code><a href="age_extend.html">age_extend()</a></code></p></li>
+<li><p><code><a href="period_extend.html">period_extend()</a></code></p></li>
 </ul></div>
     </div>
 

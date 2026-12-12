@@ -69,20 +69,19 @@ period_coarsen_ten(
 - interpret_fail:
 
   Action if element of `labels` cannot be interpreted. Choices are
-  `"error"` (the default), `"warn"`, and `"silent"`.
+  `"error"` (the default), `"warn"`, and `"silent"`. Labels that can't
+  be interpreted become `NA`, which other agetime functions read as
+  missing.
 
 - x_arg:
 
-  Name of `labels` to use in error and warning messages. Defaults to the
-  expression supplied for `labels`. A function that calls this function
-  can supply its own name, such as `"data$age"`.
+  For developers. Name of `labels` to use in error and warning messages.
+  Defaults to the expression supplied for `labels`.
 
 - call:
 
-  Execution environment of the function to name in error and warning
-  messages. The default is this function itself. A function that calls
-  this function can supply `call = rlang::current_env()`, so that
-  messages name it instead.
+  For developers. Environment of the function to name in error and
+  warning messages.
 
 ## Value
 
@@ -192,26 +191,22 @@ and only if `labels` does. The full range of options is:
 
 ## See also
 
-- [`period_coarsen()`](https://bayesiandemography.github.io/agetime/reference/period_coarsen.md)
-  Coarsen to general periods
+Related period functions
 
-- [`period_coarsen_to()`](https://bayesiandemography.github.io/agetime/reference/period_coarsen_to.md)
-  Coarsen to an existing set of labels
+- [`period_coarsen()`](https://bayesiandemography.github.io/agetime/reference/period_coarsen.md):
+  Coarsen to periods defined by break points.
 
-- [`age_coarsen_five()`](https://bayesiandemography.github.io/agetime/reference/age_coarsen_five.md)
-  Age equivalent of `period_coarsen_five()`
+- [`period_coarsen_to()`](https://bayesiandemography.github.io/agetime/reference/period_coarsen_to.md):
+  Coarsen to an existing set of labels.
 
-- [`age_coarsen_ten()`](https://bayesiandemography.github.io/agetime/reference/age_coarsen_five.md)
-  Age equivalent of `period_coarsen_ten()`
+Age and cohort versions
 
-- [`cohort_coarsen_five()`](https://bayesiandemography.github.io/agetime/reference/cohort_coarsen_five.md)
-  Cohort equivalent of `period_coarsen_five()`
+- [`age_coarsen_five()`](https://bayesiandemography.github.io/agetime/reference/age_coarsen_five.md),
+  [`age_coarsen_ten()`](https://bayesiandemography.github.io/agetime/reference/age_coarsen_five.md),
+  [`age_coarsen_life()`](https://bayesiandemography.github.io/agetime/reference/age_coarsen_five.md)
 
-- [`cohort_coarsen_ten()`](https://bayesiandemography.github.io/agetime/reference/cohort_coarsen_five.md)
-  Cohort equivalent of `period_coarsen_ten()`
-
-- [`period_fill()`](https://bayesiandemography.github.io/agetime/reference/period_fill.md)
-  Add levels for intermediate periods
+- [`cohort_coarsen_five()`](https://bayesiandemography.github.io/agetime/reference/cohort_coarsen_five.md),
+  [`cohort_coarsen_ten()`](https://bayesiandemography.github.io/agetime/reference/cohort_coarsen_five.md)
 
 ## Examples
 

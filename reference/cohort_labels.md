@@ -125,17 +125,29 @@ Character vector.
 
 ## See also
 
-- [`cohort_standard()`](https://bayesiandemography.github.io/agetime/reference/cohort_standard.md)
-  Clean existing labels
+Related cohort functions
 
-- [`cohort_coarsen_to()`](https://bayesiandemography.github.io/agetime/reference/cohort_coarsen_to.md)
-  Map labels onto an existing set of labels
+- [`cohort_labels_tree()`](https://bayesiandemography.github.io/agetime/reference/cohort_labels_tree.md):
+  Create labels for a reporting tree.
 
-- [`age_labels()`](https://bayesiandemography.github.io/agetime/reference/age_labels.md)
-  Age equivalent of `cohort_labels()`
+- [`cohort_extend()`](https://bayesiandemography.github.io/agetime/reference/cohort_extend.md):
+  Add cohorts to the end of a set.
 
-- [`period_labels()`](https://bayesiandemography.github.io/agetime/reference/period_labels.md)
-  Period equivalent of `cohort_labels()`
+- [`cohort_standard()`](https://bayesiandemography.github.io/agetime/reference/cohort_standard.md):
+  Convert labels to the standard format.
+
+Age and period versions
+
+- [`age_labels()`](https://bayesiandemography.github.io/agetime/reference/age_labels.md),
+  [`age_labels_one()`](https://bayesiandemography.github.io/agetime/reference/age_labels.md),
+  [`age_labels_five()`](https://bayesiandemography.github.io/agetime/reference/age_labels.md),
+  [`age_labels_ten()`](https://bayesiandemography.github.io/agetime/reference/age_labels.md),
+  [`age_labels_life()`](https://bayesiandemography.github.io/agetime/reference/age_labels.md)
+
+- [`period_labels()`](https://bayesiandemography.github.io/agetime/reference/period_labels.md),
+  [`period_labels_one()`](https://bayesiandemography.github.io/agetime/reference/period_labels.md),
+  [`period_labels_five()`](https://bayesiandemography.github.io/agetime/reference/period_labels.md),
+  [`period_labels_ten()`](https://bayesiandemography.github.io/agetime/reference/period_labels.md)
 
 ## Examples
 

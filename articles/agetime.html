@@ -4,12 +4,12 @@
 <meta charset="UTF-8">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-<title>Quick start • agetime</title>
+<title>Get started • agetime</title>
 <script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <link href="../deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet">
 <script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
 <link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
-<script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="Quick start">
+<script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="Get started">
 </head>
 <body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
@@ -57,7 +57,7 @@
 <div class="row">
   <main id="main" class="col-md-9"><div class="page-header">
 
-      <h1>Quick start</h1>
+      <h1>Get started</h1>
             
       
       <small class="dont-index">Source: <a href="https://github.com/bayesiandemography/agetime/blob/main/vignettes/agetime.Rmd" class="external-link"><code>vignettes/agetime.Rmd</code></a></small>
@@ -66,8 +66,9 @@
 
     
     
-<p>Working with age group, period, and cohort labels can be awkward and
-error-prone. The <code>agetime</code> package makes it easier.</p>
+<p><code>agetime</code> makes it easier to work with age, period, and
+cohort labels. It helps with tasks such as sorting, manipulating, and
+checking.</p>
 <div class="section level2">
 <h2 id="infer-intervals-from-labels">Infer intervals from labels<a class="anchor" aria-label="anchor" href="#infer-intervals-from-labels"></a>
 </h2>
@@ -105,35 +106,41 @@ limits, midpoints, and widths:</p>
 <div class="section level2">
 <h2 id="find-special-labels">Find special labels<a class="anchor" aria-label="anchor" href="#find-special-labels"></a>
 </h2>
-<p><code>agetime</code> knows about totals and open intervals.</p>
+<p><code>agetime</code> knows about totals, subtotals, missing values,
+and open intervals.</p>
 <div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">df</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://tibble.tidyverse.org/reference/tibble.html" class="external-link">tibble</a></span><span class="op">(</span></span>
-<span>  period <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"&lt;2000"</span>, <span class="st">"2000-2010"</span>, <span class="st">"2010-2015"</span>, <span class="st">"Total"</span><span class="op">)</span>,</span>
-<span>  count  <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">5</span>, <span class="fl">2</span>, <span class="fl">6</span>, <span class="fl">13</span><span class="op">)</span></span>
+<span>  period <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"&lt;2000"</span>, <span class="st">"2000-2010"</span>, <span class="st">"2010-2015"</span>, <span class="st">"2015+"</span>, <span class="st">"Missing"</span>, <span class="st">"Total"</span><span class="op">)</span>,</span>
+<span>  count  <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">5</span>, <span class="fl">2</span>, <span class="fl">6</span>, <span class="fl">4</span>, <span class="fl">1</span>, <span class="fl">18</span><span class="op">)</span></span>
 <span><span class="op">)</span></span>
 <span></span>
 <span><span class="va">df</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html" class="external-link">filter</a></span><span class="op">(</span><span class="op">!</span><span class="fu"><a href="../reference/period_is_total.html">period_is_total</a></span><span class="op">(</span><span class="va">period</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 3 × 2</span></span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html" class="external-link">filter</a></span><span class="op">(</span><span class="op">!</span><span class="fu"><a href="../reference/period_is_total.html">period_is_total</a></span><span class="op">(</span><span class="va">period</span><span class="op">)</span>, <span class="op">!</span><span class="fu"><a href="../reference/period_is_missing.html">period_is_missing</a></span><span class="op">(</span><span class="va">period</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 4 × 2</span></span></span>
 <span><span class="co">#&gt;   period    count</span></span>
 <span><span class="co">#&gt;   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span></span></span>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span> &lt;2000         5</span></span>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;">2</span> 2000-2010     2</span></span>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;">3</span> 2010-2015     6</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">4</span> 2015+         4</span></span>
 <span></span>
 <span><span class="va">df</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html" class="external-link">filter</a></span><span class="op">(</span><span class="fu"><a href="../reference/period_is_open_left.html">period_is_open_right</a></span><span class="op">(</span><span class="va">period</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 0 × 2</span></span></span>
-<span><span class="co">#&gt; <span style="color: #949494;"># ℹ 2 variables: period &lt;chr&gt;, count &lt;dbl&gt;</span></span></span></code></pre></div>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html" class="external-link">filter</a></span><span class="op">(</span><span class="fu"><a href="../reference/period_is_open_left.html">period_is_open_left</a></span><span class="op">(</span><span class="va">period</span><span class="op">)</span> <span class="op">|</span> <span class="fu"><a href="../reference/period_is_open_left.html">period_is_open_right</a></span><span class="op">(</span><span class="va">period</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 2 × 2</span></span></span>
+<span><span class="co">#&gt;   period count</span></span>
+<span><span class="co">#&gt;   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>  <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span></span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span> &lt;2000      5</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">2</span> 2015+      4</span></span></code></pre></div>
 </div>
 <div class="section level2">
 <h2 id="standardize-messy-labels">Standardize messy labels<a class="anchor" aria-label="anchor" href="#standardize-messy-labels"></a>
 </h2>
-<p><code><a href="../reference/age_standard.html">age_standard()</a></code> converts labels to a standard format:</p>
+<p><code><a href="../reference/age_standard.html">age_standard()</a></code> converts labels to a standard format,
+including labels for totals and missing values:</p>
 <div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">x</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"5to9"</span>, <span class="st">"10--14"</span>, <span class="st">"100plus"</span><span class="op">)</span></span>
+<code class="sourceCode R"><span><span class="va">x</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"5to9"</span>, <span class="st">"10--14"</span>, <span class="st">"Infants"</span>, <span class="st">"100plus"</span>, <span class="st">"Not stated"</span>, <span class="st">"ALL AGES"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="../reference/age_standard.html">age_standard</a></span><span class="op">(</span><span class="va">x</span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1] "5-9"   "10-14" "100+"</span></span></code></pre></div>
+<span><span class="co">#&gt; [1] "5-9"     "10-14"   "0"       "100+"    "Missing" "Total"</span></span></code></pre></div>
 </div>
 <div class="section level2">
 <h2 id="create-a-regular-series-of-labels">Create a regular series of labels<a class="anchor" aria-label="anchor" href="#create-a-regular-series-of-labels"></a>
@@ -154,54 +161,104 @@ groups.</p>
 <span><span class="fu"><a href="../reference/age_coarsen.html">age_coarsen</a></span><span class="op">(</span><span class="va">x</span>, breaks <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">15</span>, <span class="fl">55</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="co">#&gt; [1] 0-14  0-14  0-14  15-54</span></span>
 <span><span class="co">#&gt; Levels: 0-14 15-54</span></span>
-<span><span class="fu"><a href="../reference/age_coarsen_five.html">age_coarsen_five</a></span><span class="op">(</span><span class="va">x</span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1] 0-4   5-9   10-14 50-54</span></span>
-<span><span class="co">#&gt; Levels: 0-4 5-9 10-14 50-54</span></span></code></pre></div>
-<p>Use the <code>age_fill</code> functions to add intermediate
-levels:</p>
+<span><span class="fu"><a href="../reference/age_coarsen_five.html">age_coarsen_ten</a></span><span class="op">(</span><span class="va">x</span><span class="op">)</span></span>
+<span><span class="co">#&gt; [1] 0-9   0-9   10-19 50-59</span></span>
+<span><span class="co">#&gt; Levels: 0-9 10-19 50-59</span></span></code></pre></div>
+<p><code><a href="../reference/age_coarsen_to.html">age_coarsen_to()</a></code> coarsens to an existing set of
+labels:</p>
 <div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">x</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu"><a href="../reference/age_coarsen_five.html">age_coarsen_five</a></span><span class="op">(</span><span class="op">)</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu"><a href="../reference/age_fill.html">age_fill_five</a></span><span class="op">(</span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1] 0-4   5-9   10-14 50-54</span></span>
-<span><span class="co">#&gt; Levels: 0-4 5-9 10-14 15-19 20-24 25-29 30-34 35-39 40-44 45-49 50-54</span></span></code></pre></div>
+<code class="sourceCode R"><span><span class="fu"><a href="../reference/age_coarsen_to.html">age_coarsen_to</a></span><span class="op">(</span><span class="va">x</span>, to <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"0-14"</span>, <span class="st">"15-64"</span>, <span class="st">"65+"</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="co">#&gt; [1] 0-14  0-14  0-14  15-64</span></span>
+<span><span class="co">#&gt; Levels: 0-14 15-64 65+</span></span></code></pre></div>
+<p><code><a href="../reference/age_set_levels.html">age_set_levels()</a></code> makes an existing set of labels the
+levels, so that tables show age groups with no observations:</p>
+<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">all_ages</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/age_labels.html">age_labels_ten</a></span><span class="op">(</span>lower_last <span class="op">=</span> <span class="fl">50</span>, open_right <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span>
+<span><span class="va">x</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="../reference/age_coarsen_five.html">age_coarsen_ten</a></span><span class="op">(</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="../reference/age_set_levels.html">age_set_levels</a></span><span class="op">(</span>to <span class="op">=</span> <span class="va">all_ages</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/table.html" class="external-link">table</a></span><span class="op">(</span><span class="op">)</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt;   0-9 10-19 20-29 30-39 40-49 50-59 </span></span>
+<span><span class="co">#&gt;     2     1     0     0     0     1</span></span></code></pre></div>
+<p>Use functions such as <code><a href="../reference/age_coarsen_five.html">age_coarsen_life()</a></code> to work with
+age groups used in abridged life tables (<code>"0"</code>,
+<code>"1-4"</code>, <code>"5-9"</code>, …).</p>
 </div>
 <div class="section level2">
 <h2 id="check-and-assert">Check and assert<a class="anchor" aria-label="anchor" href="#check-and-assert"></a>
 </h2>
-<p>Check whether period labels conform to expectations:</p>
-<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
+<p>Check observed period labels in a data frame, optionally within
+groups:</p>
+<div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">lab</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/period_labels.html">period_labels_five</a></span><span class="op">(</span></span>
 <span>  lower_first <span class="op">=</span> <span class="fl">2000</span>,</span>
 <span>  lower_last <span class="op">=</span> <span class="fl">2020</span></span>
 <span><span class="op">)</span></span>
-<span><span class="fu"><a href="../reference/period_diagnose_levels.html">period_diagnose_values</a></span><span class="op">(</span></span>
-<span>  <span class="va">lab</span>,</span>
+<span><span class="fu"><a href="../reference/period_df_diagnose_values.html">period_df_diagnose_values</a></span><span class="op">(</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span>period <span class="op">=</span> <span class="va">lab</span><span class="op">)</span>,</span>
+<span>  period <span class="op">=</span> <span class="va">period</span>,</span>
 <span>  no_overlap <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  no_gap <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  no_open_right <span class="op">=</span> <span class="cn">TRUE</span></span>
 <span><span class="op">)</span></span>
-<span><span class="co">#&gt; $ok</span></span>
-<span><span class="co">#&gt; [1] TRUE</span></span>
-<span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; $details</span></span>
 <span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 3 × 3</span></span></span>
 <span><span class="co">#&gt;   condition     passed comment</span></span>
 <span><span class="co">#&gt;   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>         <span style="color: #949494; font-style: italic;">&lt;lgl&gt;</span>  <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>  </span></span>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span> no_overlap    TRUE   <span style="color: #BB0000;">NA</span>     </span></span>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;">2</span> no_gap        TRUE   <span style="color: #BB0000;">NA</span>     </span></span>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;">3</span> no_open_right TRUE   <span style="color: #BB0000;">NA</span></span></span></code></pre></div>
-<p><code><a href="../reference/period_diagnose_levels.html">period_assert_values()</a></code> throws an error if a check fails.
-<code><a href="../reference/period_diagnose_levels.html">period_diagnose_levels()</a></code> and
-<code><a href="../reference/period_diagnose_levels.html">period_assert_levels()</a></code> check the levels of a factor,
-including unused levels.</p>
+</div>
+<div class="section level2">
+<h2 id="reporting-trees">Reporting trees<a class="anchor" aria-label="anchor" href="#reporting-trees"></a>
+</h2>
+<p>Datasets often mix together data with varying levels of detail.</p>
+<div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">df</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://tibble.tidyverse.org/reference/tribble.html" class="external-link">tribble</a></span><span class="op">(</span></span>
+<span>  <span class="op">~</span><span class="va">age</span>,      <span class="op">~</span><span class="va">count</span>,</span>
+<span>  <span class="st">"Total"</span>,      <span class="fl">925</span>,</span>
+<span>  <span class="st">"15+"</span>,        <span class="fl">750</span>,</span>
+<span>  <span class="st">"0-4"</span>,         <span class="fl">50</span>,</span>
+<span>  <span class="st">"Missing"</span>,     <span class="fl">10</span>,</span>
+<span>  <span class="st">"0-14"</span>,       <span class="fl">165</span>,</span>
+<span>  <span class="st">"10-14"</span>,       <span class="fl">60</span>,</span>
+<span>  <span class="st">"15-64"</span>,      <span class="fl">600</span>,</span>
+<span>  <span class="st">"5-9"</span>,         <span class="fl">55</span>,</span>
+<span>  <span class="st">"65+"</span>,        <span class="fl">150</span></span>
+<span><span class="op">)</span></span></code></pre></div>
+<p><code>agetime</code> calls mixed labels a ‘reporting tree’ and
+contains functions for working with them. For instance,</p>
+<div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">df</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html" class="external-link">mutate</a></span><span class="op">(</span>age <span class="op">=</span> <span class="fu"><a href="../reference/age_set_order_tree.html">age_set_order_tree</a></span><span class="op">(</span><span class="va">age</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/arrange.html" class="external-link">arrange</a></span><span class="op">(</span><span class="va">age</span><span class="op">)</span></span>
+<span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 9 × 2</span></span></span>
+<span><span class="co">#&gt;   age     count</span></span>
+<span><span class="co">#&gt;   <span style="color: #949494; font-style: italic;">&lt;fct&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span></span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span> 0-4        50</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">2</span> 5-9        55</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">3</span> 10-14      60</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">4</span> 15-64     600</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">5</span> 65+       150</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">6</span> 0-14      165</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">7</span> 15+       750</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">8</span> Missing    10</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">9</span> Total     925</span></span>
+<span></span>
+<span><span class="va">df</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html" class="external-link">filter</a></span><span class="op">(</span><span class="fu"><a href="../reference/age_is_subtotal.html">age_is_subtotal</a></span><span class="op">(</span><span class="va">age</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 2 × 2</span></span></span>
+<span><span class="co">#&gt;   age   count</span></span>
+<span><span class="co">#&gt;   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span></span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span> 15+     750</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">2</span> 0-14    165</span></span></code></pre></div>
 </div>
 <div class="section level2">
 <h2 id="create-mappings">Create mappings<a class="anchor" aria-label="anchor" href="#create-mappings"></a>
 </h2>
 <p><code><a href="../reference/age_mapping.html">age_mapping()</a></code> builds a mapping between sets of
 labels.</p>
-<div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">labels_x</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"10--14"</span>, <span class="st">"0--9"</span><span class="op">)</span></span>
 <span><span class="va">labels_y</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"0-4"</span>, <span class="st">"5-9"</span>, <span class="st">"10-14"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="../reference/age_mapping.html">age_mapping</a></span><span class="op">(</span></span>
@@ -216,16 +273,11 @@ labels.</p>
 <span><span class="co">#&gt;   0--9     1   1     0</span></span></code></pre></div>
 </div>
 <div class="section level2">
-<h2 id="age-period-and-cohort">Age, period, and cohort<a class="anchor" aria-label="anchor" href="#age-period-and-cohort"></a>
+<h2 id="complete-list-of-functions-in-agetime">Complete list of functions in agetime<a class="anchor" aria-label="anchor" href="#complete-list-of-functions-in-agetime"></a>
 </h2>
-<p>Most functions have age, period, and cohort equivalents. For
-instance:</p>
+<p><strong>Extract lower limits, upper limits, widths, midpoints,
+intervals</strong></p>
 <table class="table">
-<colgroup>
-<col width="30%">
-<col width="34%">
-<col width="34%">
-</colgroup>
 <thead><tr class="header">
 <th>Age</th>
 <th>Period</th>
@@ -238,9 +290,237 @@ instance:</p>
 <td><code><a href="../reference/cohort_lower.html">cohort_lower()</a></code></td>
 </tr>
 <tr class="even">
+<td><code><a href="../reference/age_lower.html">age_upper()</a></code></td>
+<td><code><a href="../reference/period_lower.html">period_upper()</a></code></td>
+<td><code><a href="../reference/cohort_lower.html">cohort_upper()</a></code></td>
+</tr>
+<tr class="odd">
+<td><code><a href="../reference/age_lower.html">age_width()</a></code></td>
+<td><code><a href="../reference/period_lower.html">period_width()</a></code></td>
+<td><code><a href="../reference/cohort_lower.html">cohort_width()</a></code></td>
+</tr>
+<tr class="even">
+<td><code><a href="../reference/age_lower.html">age_mid()</a></code></td>
+<td><code><a href="../reference/period_lower.html">period_mid()</a></code></td>
+<td><code><a href="../reference/cohort_lower.html">cohort_mid()</a></code></td>
+</tr>
+<tr class="odd">
+<td><code><a href="../reference/age_lower.html">age_interval()</a></code></td>
+<td><code><a href="../reference/period_lower.html">period_interval()</a></code></td>
+<td><code><a href="../reference/cohort_lower.html">cohort_interval()</a></code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Identify open intervals, totals, and missing
+values</strong></p>
+<table class="table">
+<colgroup>
+<col width="23%">
+<col width="38%">
+<col width="38%">
+</colgroup>
+<thead><tr class="header">
+<th>Age</th>
+<th>Period</th>
+<th>Cohort</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td></td>
+<td><code><a href="../reference/period_is_open_left.html">period_is_open_left()</a></code></td>
+<td><code><a href="../reference/cohort_is_open_left.html">cohort_is_open_left()</a></code></td>
+</tr>
+<tr class="even">
+<td><code><a href="../reference/age_is_open_right.html">age_is_open_right()</a></code></td>
+<td><code><a href="../reference/period_is_open_left.html">period_is_open_right()</a></code></td>
+<td><code><a href="../reference/cohort_is_open_left.html">cohort_is_open_right()</a></code></td>
+</tr>
+<tr class="odd">
+<td><code><a href="../reference/age_is_total.html">age_is_total()</a></code></td>
+<td><code><a href="../reference/period_is_total.html">period_is_total()</a></code></td>
+<td><code><a href="../reference/cohort_is_total.html">cohort_is_total()</a></code></td>
+</tr>
+<tr class="even">
+<td><code><a href="../reference/age_is_missing.html">age_is_missing()</a></code></td>
+<td><code><a href="../reference/period_is_missing.html">period_is_missing()</a></code></td>
+<td><code><a href="../reference/cohort_is_missing.html">cohort_is_missing()</a></code></td>
+</tr>
+<tr class="odd">
+<td><code><a href="../reference/age_is_subtotal.html">age_is_subtotal()</a></code></td>
+<td><code><a href="../reference/period_is_subtotal.html">period_is_subtotal()</a></code></td>
+<td><code><a href="../reference/cohort_is_subtotal.html">cohort_is_subtotal()</a></code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Use <code>agetime</code> default format</strong></p>
+<table class="table">
+<thead><tr class="header">
+<th>Age</th>
+<th>Period</th>
+<th>Cohort</th>
+</tr></thead>
+<tbody><tr class="odd">
 <td><code><a href="../reference/age_standard.html">age_standard()</a></code></td>
 <td><code><a href="../reference/period_standard.html">period_standard()</a></code></td>
 <td><code><a href="../reference/cohort_standard.html">cohort_standard()</a></code></td>
+</tr></tbody>
+</table>
+<p><strong>Coarsen intervals</strong></p>
+<table class="table">
+<colgroup>
+<col width="23%">
+<col width="38%">
+<col width="38%">
+</colgroup>
+<thead><tr class="header">
+<th>Age</th>
+<th>Period</th>
+<th>Cohort</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td><code><a href="../reference/age_coarsen.html">age_coarsen()</a></code></td>
+<td><code><a href="../reference/period_coarsen.html">period_coarsen()</a></code></td>
+<td><code><a href="../reference/cohort_coarsen.html">cohort_coarsen()</a></code></td>
+</tr>
+<tr class="even">
+<td><code><a href="../reference/age_coarsen_to.html">age_coarsen_to()</a></code></td>
+<td><code><a href="../reference/period_coarsen_to.html">period_coarsen_to()</a></code></td>
+<td><code><a href="../reference/cohort_coarsen_to.html">cohort_coarsen_to()</a></code></td>
+</tr>
+<tr class="odd">
+<td><code><a href="../reference/age_coarsen_five.html">age_coarsen_five()</a></code></td>
+<td><code><a href="../reference/period_coarsen_five.html">period_coarsen_five()</a></code></td>
+<td><code><a href="../reference/cohort_coarsen_five.html">cohort_coarsen_five()</a></code></td>
+</tr>
+<tr class="even">
+<td><code><a href="../reference/age_coarsen_five.html">age_coarsen_ten()</a></code></td>
+<td><code><a href="../reference/period_coarsen_five.html">period_coarsen_ten()</a></code></td>
+<td><code><a href="../reference/cohort_coarsen_five.html">cohort_coarsen_ten()</a></code></td>
+</tr>
+<tr class="odd">
+<td><code><a href="../reference/age_coarsen_five.html">age_coarsen_life()</a></code></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Coarsen a column in a data frame</strong></p>
+<table class="table">
+<colgroup>
+<col width="23%">
+<col width="38%">
+<col width="38%">
+</colgroup>
+<thead><tr class="header">
+<th>Age</th>
+<th>Period</th>
+<th>Cohort</th>
+</tr></thead>
+<tbody><tr class="odd">
+<td><code><a href="../reference/age_df_coarsen_to.html">age_df_coarsen_to()</a></code></td>
+<td><code><a href="../reference/period_df_coarsen_to.html">period_df_coarsen_to()</a></code></td>
+<td><code><a href="../reference/cohort_df_coarsen_to.html">cohort_df_coarsen_to()</a></code></td>
+</tr></tbody>
+</table>
+<p><strong>Continue series</strong></p>
+<table class="table">
+<thead><tr class="header">
+<th>Age</th>
+<th>Period</th>
+<th>Cohort</th>
+</tr></thead>
+<tbody><tr class="odd">
+<td><code><a href="../reference/age_extend.html">age_extend()</a></code></td>
+<td><code><a href="../reference/period_extend.html">period_extend()</a></code></td>
+<td><code><a href="../reference/cohort_extend.html">cohort_extend()</a></code></td>
+</tr></tbody>
+</table>
+<p><strong>Define open intervals</strong></p>
+<table class="table">
+<colgroup>
+<col width="23%">
+<col width="38%">
+<col width="38%">
+</colgroup>
+<thead><tr class="header">
+<th>Age</th>
+<th>Period</th>
+<th>Cohort</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td></td>
+<td><code><a href="../reference/period_set_open_left.html">period_set_open_left()</a></code></td>
+<td><code><a href="../reference/cohort_set_open_left.html">cohort_set_open_left()</a></code></td>
+</tr>
+<tr class="even">
+<td><code><a href="../reference/age_set_open_right.html">age_set_open_right()</a></code></td>
+<td><code><a href="../reference/period_set_open_left.html">period_set_open_right()</a></code></td>
+<td><code><a href="../reference/cohort_set_open_left.html">cohort_set_open_right()</a></code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Use an existing set of labels as levels</strong></p>
+<table class="table">
+<thead><tr class="header">
+<th>Age</th>
+<th>Period</th>
+<th>Cohort</th>
+</tr></thead>
+<tbody><tr class="odd">
+<td><code><a href="../reference/age_set_levels.html">age_set_levels()</a></code></td>
+<td><code><a href="../reference/period_set_levels.html">period_set_levels()</a></code></td>
+<td><code><a href="../reference/cohort_set_levels.html">cohort_set_levels()</a></code></td>
+</tr></tbody>
+</table>
+<p><strong>Put levels in order</strong></p>
+<table class="table">
+<colgroup>
+<col width="23%">
+<col width="38%">
+<col width="38%">
+</colgroup>
+<thead><tr class="header">
+<th>Age</th>
+<th>Period</th>
+<th>Cohort</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td><code><a href="../reference/age_set_order.html">age_set_order()</a></code></td>
+<td><code><a href="../reference/period_set_order.html">period_set_order()</a></code></td>
+<td><code><a href="../reference/cohort_set_order.html">cohort_set_order()</a></code></td>
+</tr>
+<tr class="even">
+<td><code><a href="../reference/age_set_order_tree.html">age_set_order_tree()</a></code></td>
+<td><code><a href="../reference/period_set_order_tree.html">period_set_order_tree()</a></code></td>
+<td><code><a href="../reference/cohort_set_order_tree.html">cohort_set_order_tree()</a></code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Create new labels</strong></p>
+<table class="table">
+<colgroup>
+<col width="23%">
+<col width="38%">
+<col width="38%">
+</colgroup>
+<thead><tr class="header">
+<th>Age</th>
+<th>Period</th>
+<th>Cohort</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td><code><a href="../reference/age_labels.html">age_labels()</a></code></td>
+<td><code><a href="../reference/period_labels.html">period_labels()</a></code></td>
+<td><code><a href="../reference/cohort_labels.html">cohort_labels()</a></code></td>
+</tr>
+<tr class="even">
+<td><code><a href="../reference/age_labels.html">age_labels_one()</a></code></td>
+<td><code><a href="../reference/period_labels.html">period_labels_one()</a></code></td>
+<td><code><a href="../reference/cohort_labels.html">cohort_labels_one()</a></code></td>
 </tr>
 <tr class="odd">
 <td><code><a href="../reference/age_labels.html">age_labels_five()</a></code></td>
@@ -248,69 +528,84 @@ instance:</p>
 <td><code><a href="../reference/cohort_labels.html">cohort_labels_five()</a></code></td>
 </tr>
 <tr class="even">
-<td><code><a href="../reference/age_coarsen.html">age_coarsen()</a></code></td>
-<td><code><a href="../reference/period_coarsen.html">period_coarsen()</a></code></td>
-<td><code><a href="../reference/cohort_coarsen.html">cohort_coarsen()</a></code></td>
+<td><code><a href="../reference/age_labels.html">age_labels_ten()</a></code></td>
+<td><code><a href="../reference/period_labels.html">period_labels_ten()</a></code></td>
+<td><code><a href="../reference/cohort_labels.html">cohort_labels_ten()</a></code></td>
+</tr>
+<tr class="odd">
+<td><code><a href="../reference/age_labels.html">age_labels_life()</a></code></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code><a href="../reference/age_labels_tree.html">age_labels_tree()</a></code></td>
+<td><code><a href="../reference/period_labels_tree.html">period_labels_tree()</a></code></td>
+<td><code><a href="../reference/cohort_labels_tree.html">cohort_labels_tree()</a></code></td>
 </tr>
 </tbody>
 </table>
-</div>
-<div class="section level2">
-<h2 id="function-tasks">Function tasks<a class="anchor" aria-label="anchor" href="#function-tasks"></a>
-</h2>
-<p><code>agetime</code> functions fall into five groups:</p>
+<p><strong>Check factor levels</strong></p>
 <table class="table">
 <colgroup>
-<col width="30%">
-<col width="45%">
-<col width="24%">
+<col width="23%">
+<col width="38%">
+<col width="38%">
 </colgroup>
 <thead><tr class="header">
-<th>Task</th>
-<th>Examples (<code>age</code>/<code>period</code>/<code>cohort</code>
-omitted)</th>
-<th>Return value</th>
+<th>Age</th>
+<th>Period</th>
+<th>Cohort</th>
 </tr></thead>
 <tbody>
 <tr class="odd">
-<td>Extract limits or identify special labels</td>
-<td>
-<code>_lower()</code>, <code>_upper()</code>, <code>_mid()</code>,
-<code>_width()</code>, <code>_is_total()</code>
-</td>
-<td>Numeric or logical</td>
+<td><code><a href="../reference/age_diagnose_levels.html">age_diagnose_levels()</a></code></td>
+<td><code><a href="../reference/period_diagnose_levels.html">period_diagnose_levels()</a></code></td>
+<td><code><a href="../reference/cohort_diagnose_levels.html">cohort_diagnose_levels()</a></code></td>
 </tr>
 <tr class="even">
-<td>Create a new series, or reformat existing labels</td>
-<td>
-<code>_interval()</code>, <code>_labels_five()</code>,
-<code>_standard()</code>, <code>_extend()</code>
-</td>
-<td>Character, or same type as <code>labels</code>
-</td>
-</tr>
-<tr class="odd">
-<td>Recode values and set factor levels</td>
-<td>
-<code>_coarsen()</code>, <code>_fill()</code>,
-<code>_set_open_right()</code>, <code>_set_order()</code>
-</td>
-<td>Factor</td>
-</tr>
-<tr class="even">
-<td>Validate labels</td>
-<td>
-<code>_diagnose_values()</code>, <code>_assert_values()</code>
-</td>
-<td>Diagnostics, or <code>labels</code>
-</td>
-</tr>
-<tr class="odd">
-<td>Relate two sets of labels</td>
-<td><code>_mapping()</code></td>
-<td>Tibble or matrix</td>
+<td><code><a href="../reference/age_diagnose_levels.html">age_assert_levels()</a></code></td>
+<td><code><a href="../reference/period_diagnose_levels.html">period_assert_levels()</a></code></td>
+<td><code><a href="../reference/cohort_diagnose_levels.html">cohort_assert_levels()</a></code></td>
 </tr>
 </tbody>
+</table>
+<p><strong>Check observed values in a data frame</strong></p>
+<table class="table">
+<colgroup>
+<col width="23%">
+<col width="38%">
+<col width="38%">
+</colgroup>
+<thead><tr class="header">
+<th>Age</th>
+<th>Period</th>
+<th>Cohort</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td><code><a href="../reference/age_df_diagnose_values.html">age_df_diagnose_values()</a></code></td>
+<td><code><a href="../reference/period_df_diagnose_values.html">period_df_diagnose_values()</a></code></td>
+<td><code><a href="../reference/cohort_df_diagnose_values.html">cohort_df_diagnose_values()</a></code></td>
+</tr>
+<tr class="even">
+<td><code><a href="../reference/age_df_diagnose_values.html">age_df_assert_values()</a></code></td>
+<td><code><a href="../reference/period_df_diagnose_values.html">period_df_assert_values()</a></code></td>
+<td><code><a href="../reference/cohort_df_diagnose_values.html">cohort_df_assert_values()</a></code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Create mappings between labels</strong></p>
+<table class="table">
+<thead><tr class="header">
+<th>Age</th>
+<th>Period</th>
+<th>Cohort</th>
+</tr></thead>
+<tbody><tr class="odd">
+<td><code><a href="../reference/age_mapping.html">age_mapping()</a></code></td>
+<td><code><a href="../reference/period_mapping.html">period_mapping()</a></code></td>
+<td><code><a href="../reference/cohort_mapping.html">cohort_mapping()</a></code></td>
+</tr></tbody>
 </table>
 </div>
 <div class="section level2">
@@ -318,12 +613,18 @@ omitted)</th>
 </h2>
 <ul>
 <li>
-<code><a href="../reference/agetime-package.html">?agetime</a></code> for a full list of functions</li>
+<code><a href="../reference/agetime-package.html">?agetime</a></code>: List of functions, with links to help</li>
 <li>
-<a href="cookbook.html">Cookbook</a> for suggestions for performing
-common label-related tasks</li>
+<code><a href="../reference/reporting_trees.html">?reporting_trees</a></code>: Mixing labels with different levels
+of detail</li>
 <li>
-<a href="troubleshooting.html">Troubleshooting</a> for solutions to
+<code><a href="../reference/life_table_ages.html">?life_table_ages</a></code>: Age groups for abridged life
+tables</li>
+<li>
+<a href="cookbook.html">Cookbook</a>: Suggestions for common
+label-related tasks</li>
+<li>
+<a href="troubleshooting.html">Troubleshooting</a>: Solutions to
 common problems</li>
 <li>Package website: <a href="https://bayesiandemography.github.io/agetime/" class="uri">https://bayesiandemography.github.io/agetime/</a>
 </li>

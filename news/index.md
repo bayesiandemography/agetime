@@ -5,6 +5,32 @@
 - Initial CRAN release.
 
 - New functions
+  [`age_set_levels()`](https://bayesiandemography.github.io/agetime/reference/age_set_levels.md),
+  [`period_set_levels()`](https://bayesiandemography.github.io/agetime/reference/period_set_levels.md),
+  and
+  [`cohort_set_levels()`](https://bayesiandemography.github.io/agetime/reference/cohort_set_levels.md)
+  make an existing set of labels the levels of a factor, without
+  changing the age groups, periods, or cohorts, so that tables show
+  categories with no observations.
+
+- The `fill` functions (`age_fill()`, `age_fill_one()`,
+  `age_fill_five()`, `age_fill_ten()`, `age_fill_life()`, and their
+  period and cohort versions) have been removed. They took the range of
+  levels from the data, so they could not add categories beyond the
+  highest or lowest observed one. Use the `set_levels` functions with a
+  `labels` function, as in
+  `age_set_levels(age, age_labels_five(0, 85))`.
+
+- [`age_coarsen_to()`](https://bayesiandemography.github.io/agetime/reference/age_coarsen_to.md),
+  [`period_coarsen_to()`](https://bayesiandemography.github.io/agetime/reference/period_coarsen_to.md),
+  and
+  [`cohort_coarsen_to()`](https://bayesiandemography.github.io/agetime/reference/cohort_coarsen_to.md)
+  read `NA` in `to` as a missing value, and give it the level
+  `"Missing"` (previously the level was `NA`). `to` can no longer
+  contain two labels for totals (such as `"Total"` and `"All ages"`) or
+  two for missing values (such as `"Missing"` and `"Not stated"`).
+
+- New functions
   [`age_set_order_tree()`](https://bayesiandemography.github.io/agetime/reference/age_set_order_tree.md),
   [`period_set_order_tree()`](https://bayesiandemography.github.io/agetime/reference/period_set_order_tree.md),
   and
@@ -12,23 +38,19 @@
   order the levels of labels that form a reporting tree, such as census
   tables with detailed ages, broad ages, and age not stated. Levels are
   ordered as leaves (by lower limit), then broader groups (each after
-  the groups inside it), then missing values. Leaves can lie at
-  different depths. Overlapping labels that do not nest, and totals, are
+  the groups inside it), then missing values, then totals. Leaves can
+  lie at different depths. Overlapping labels that do not nest are
   errors.
 
 - The diagnose and assert functions for ages, periods, and cohorts (for
-  instance
-  [`age_diagnose_values()`](https://bayesiandemography.github.io/agetime/reference/age_diagnose_levels.md)
-  and
+  instance `age_diagnose_values()` and
   [`age_assert_levels()`](https://bayesiandemography.github.io/agetime/reference/age_diagnose_levels.md))
   have a new condition, `valid_tree`, which checks that labels form a
   reporting tree: labels nest, and the most detailed labels cover the
   full span with no gaps, so that every broader label is divided exactly
   into narrower ones.
 
-- The assert functions (for instance
-  [`age_assert_values()`](https://bayesiandemography.github.io/agetime/reference/age_diagnose_levels.md)
-  and
+- The assert functions (for instance `age_assert_values()` and
   [`cohort_assert_levels()`](https://bayesiandemography.github.io/agetime/reference/cohort_diagnose_levels.md))
   have new arguments `x_arg` and `call`, for use inside other functions.
   Error messages now name the labels being checked, as in “Age group
@@ -41,7 +63,7 @@
 - All functions that take labels (for instance
   [`age_lower()`](https://bayesiandemography.github.io/agetime/reference/age_lower.md),
   [`age_coarsen_to()`](https://bayesiandemography.github.io/agetime/reference/age_coarsen_to.md),
-  [`age_fill()`](https://bayesiandemography.github.io/agetime/reference/age_fill.md),
+  [`age_set_order()`](https://bayesiandemography.github.io/agetime/reference/age_set_order.md),
   and
   [`period_set_open_left()`](https://bayesiandemography.github.io/agetime/reference/period_set_open_left.md))
   now have arguments `x_arg` and `call`, like the assert functions, so

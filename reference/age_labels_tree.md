@@ -1,8 +1,9 @@
 # Create Age Group Labels for a Reporting Tree
 
-Create labels for a reporting tree, in which records are tabulated at
-different levels of detail: detailed age groups, broader age groups,
-and, optionally, age not stated.
+Create labels for a [reporting
+tree](https://bayesiandemography.github.io/agetime/reference/reporting_trees.md):
+detailed age groups, broader age groups, and, optionally, age not
+stated.
 
 ## Usage
 
@@ -50,8 +51,7 @@ labels such as `"0-14"` or `"65+"`. Broader age groups can be given in
 any order, and can nest to any depth: for instance,
 `nodes = c("0-14", "15+", "15-64", "65+")` describes a tree where
 `"15+"` is divided into `"15-64"` and `"65+"`, each of which is divided
-into detailed age groups. Leaves do not need to be the same distance
-from the root.
+into detailed age groups.
 
 Each broad age group must start and end at values in `breaks` (or be
 open, if `open_right` is `TRUE`), so that it is a union of detailed age
@@ -75,20 +75,23 @@ inside it), then `"Missing"`.
 
 ## See also
 
-- [`age_labels()`](https://bayesiandemography.github.io/agetime/reference/age_labels.md)
-  Create labels without broad age groups
+Related age functions
 
-- [`age_set_order_tree()`](https://bayesiandemography.github.io/agetime/reference/age_set_order_tree.md)
-  Order existing labels as a tree
+- [`age_labels()`](https://bayesiandemography.github.io/agetime/reference/age_labels.md),
+  [`age_labels_one()`](https://bayesiandemography.github.io/agetime/reference/age_labels.md),
+  [`age_labels_five()`](https://bayesiandemography.github.io/agetime/reference/age_labels.md),
+  [`age_labels_ten()`](https://bayesiandemography.github.io/agetime/reference/age_labels.md),
+  [`age_labels_life()`](https://bayesiandemography.github.io/agetime/reference/age_labels.md):
+  Create age group labels.
 
-- [`age_diagnose_values()`](https://bayesiandemography.github.io/agetime/reference/age_diagnose_levels.md)
-  Check labels, including with `valid_tree = TRUE`
+- [`age_set_order_tree()`](https://bayesiandemography.github.io/agetime/reference/age_set_order_tree.md):
+  Order labels as a reporting tree.
+
+Period and cohort versions
 
 - [`period_labels_tree()`](https://bayesiandemography.github.io/agetime/reference/period_labels_tree.md)
-  Period equivalent of `age_labels_tree()`
 
 - [`cohort_labels_tree()`](https://bayesiandemography.github.io/agetime/reference/cohort_labels_tree.md)
-  Cohort equivalent of `age_labels_tree()`
 
 ## Examples
 

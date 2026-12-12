@@ -7,7 +7,8 @@ regular pattern:
 
 - `age_coarsen_ten()` Ten-year age groups
 
-- `age_coarsen_life()` Age groups used in abridged life tables
+- `age_coarsen_life()` Age groups used in [abridged life
+  tables](https://bayesiandemography.github.io/agetime/reference/life_table_ages.md)
 
 ## Usage
 
@@ -51,20 +52,19 @@ age_coarsen_life(
 - interpret_fail:
 
   Action if element of `labels` cannot be interpreted. Choices are
-  `"error"` (the default), `"warn"`, and `"silent"`.
+  `"error"` (the default), `"warn"`, and `"silent"`. Labels that can't
+  be interpreted become `NA`, which other agetime functions read as
+  missing.
 
 - x_arg:
 
-  Name of `labels` to use in error and warning messages. Defaults to the
-  expression supplied for `labels`. A function that calls this function
-  can supply its own name, such as `"data$age"`.
+  For developers. Name of `labels` to use in error and warning messages.
+  Defaults to the expression supplied for `labels`.
 
 - call:
 
-  Execution environment of the function to name in error and warning
-  messages. The default is this function itself. A function that calls
-  this function can supply `call = rlang::current_env()`, so that
-  messages name it instead.
+  For developers. Environment of the function to name in error and
+  warning messages.
 
 ## Value
 
@@ -76,17 +76,6 @@ The new age groups cannot split existing age groups.
 
 If `labels` is a factor, its levels are modified along with its
 elements.
-
-## Abridged and complete life tables
-
-- An abridged life table uses age groups `"0"` and `"1-4"`, followed by
-  5-year age groups such as `"5-9"` and `"10-14"`.
-
-- A complete life table uses single-year age groups such as `"0"`,
-  `"1"`, and `"2"`.
-
-- Both types of life table usually have an open age group such as
-  `"85+"` or `"100+"`.
 
 ## The `open_right` argument
 
@@ -108,26 +97,21 @@ By default, the return value has an open age group if and only if
 
 ## See also
 
-- [`age_coarsen()`](https://bayesiandemography.github.io/agetime/reference/age_coarsen.md)
-  Coarsen to general age groups
+Related age functions
 
-- [`age_coarsen_to()`](https://bayesiandemography.github.io/agetime/reference/age_coarsen_to.md)
-  Coarsen to an existing set of labels
+- [`age_coarsen()`](https://bayesiandemography.github.io/agetime/reference/age_coarsen.md):
+  Coarsen to age groups defined by break points.
 
-- [`period_coarsen_five()`](https://bayesiandemography.github.io/agetime/reference/period_coarsen_five.md)
-  Period equivalent of `age_coarsen_five()`
+- [`age_coarsen_to()`](https://bayesiandemography.github.io/agetime/reference/age_coarsen_to.md):
+  Coarsen to an existing set of labels.
 
-- [`period_coarsen_ten()`](https://bayesiandemography.github.io/agetime/reference/period_coarsen_five.md)
-  Period equivalent of `age_coarsen_ten()`
+Period and cohort versions
 
-- [`cohort_coarsen_five()`](https://bayesiandemography.github.io/agetime/reference/cohort_coarsen_five.md)
-  Cohort equivalent of `age_coarsen_five()`
+- [`period_coarsen_five()`](https://bayesiandemography.github.io/agetime/reference/period_coarsen_five.md),
+  [`period_coarsen_ten()`](https://bayesiandemography.github.io/agetime/reference/period_coarsen_five.md)
 
-- [`cohort_coarsen_ten()`](https://bayesiandemography.github.io/agetime/reference/cohort_coarsen_five.md)
-  Cohort equivalent of `age_coarsen_ten()`
-
-- [`age_fill()`](https://bayesiandemography.github.io/agetime/reference/age_fill.md)
-  Add levels for intermediate age groups
+- [`cohort_coarsen_five()`](https://bayesiandemography.github.io/agetime/reference/cohort_coarsen_five.md),
+  [`cohort_coarsen_ten()`](https://bayesiandemography.github.io/agetime/reference/cohort_coarsen_five.md)
 
 ## Examples
 

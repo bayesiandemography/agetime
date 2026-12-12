@@ -70,27 +70,24 @@
 <dt id="arg-interpret-fail">interpret_fail<a class="anchor" aria-label="anchor" href="#arg-interpret-fail"></a></dt>
 <dd><p>Action if an element of <code>labels</code> or <code>to</code>
 cannot be interpreted. Choices are <code>"error"</code> (the default),
-<code>"warn"</code>, and <code>"silent"</code>.</p></dd>
+<code>"warn"</code>, and <code>"silent"</code>.
+Labels that can't be interpreted become <code>NA</code>, which other
+<span class="pkg">agetime</span> functions read as missing.</p></dd>
 
 
 <dt id="arg-x-arg">x_arg<a class="anchor" aria-label="anchor" href="#arg-x-arg"></a></dt>
-<dd><p>Name of <code>labels</code> to use in error and warning
-messages. Defaults to the expression supplied for <code>labels</code>.
-A function that calls this function can supply its own name,
-such as <code>"data$age"</code>.</p></dd>
+<dd><p>For developers. Name of <code>labels</code> to use in error and warning
+messages. Defaults to the expression supplied for <code>labels</code>.</p></dd>
 
 
 <dt id="arg-to-arg">to_arg<a class="anchor" aria-label="anchor" href="#arg-to-arg"></a></dt>
-<dd><p>Name of <code>to</code> to use in error and warning
+<dd><p>For developers. Name of <code>to</code> to use in error and warning
 messages. Defaults to the expression supplied for <code>to</code>.</p></dd>
 
 
 <dt id="arg-call">call<a class="anchor" aria-label="anchor" href="#arg-call"></a></dt>
-<dd><p>Execution environment of the function to name
-in error and warning messages. The default is this function
-itself. A function that calls this function can supply
-<code>call = rlang::current_env()</code>, so that messages name it
-instead.</p></dd>
+<dd><p>For developers. Environment of the function to name
+in error and warning messages.</p></dd>
 
 </dl></div>
     <div class="section level2">
@@ -111,15 +108,15 @@ unique values of <code>to</code>, in the order in which they first appear.</p>
     </div>
     <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>
-    <div class="dont-index">
-<ul><li><p><code><a href="age_coarsen.html">age_coarsen()</a></code> Coarsen using break points</p></li>
-<li><p><code><a href="age_mapping.html">age_mapping()</a></code> Inspect the relationship between two sets of labels</p></li>
-<li><p><code><a href="age_diagnose_coarsen.html">age_assert_coarsen()</a></code>, <code><a href="age_diagnose_coarsen.html">age_diagnose_coarsen()</a></code> Check that source
-observations can be aggregated to the complete target classification</p></li>
-<li><p><code><a href="age_labels.html">age_labels()</a></code> Create age group labels</p></li>
-<li><p><code><a href="age_standard.html">age_standard()</a></code> Clean existing labels</p></li>
-<li><p><code><a href="period_coarsen_to.html">period_coarsen_to()</a></code> Period equivalent of <code>age_coarsen_to()</code></p></li>
-<li><p><code><a href="cohort_coarsen_to.html">cohort_coarsen_to()</a></code> Cohort equivalent of <code>age_coarsen_to()</code></p></li>
+    <div class="dont-index"><p>Related age functions</p><ul><li><p><code><a href="age_coarsen.html">age_coarsen()</a></code>: Coarsen to age groups defined by break points.</p></li>
+<li><p><code><a href="age_df_coarsen_to.html">age_df_coarsen_to()</a></code>: Coarsen an age column in a data frame, using
+target labels that can differ between groups.</p></li>
+<li><p><code><a href="age_mapping.html">age_mapping()</a></code>: Show how two sets of labels relate.</p></li>
+<li><p><code><a href="age_set_levels.html">age_set_levels()</a></code>: Use an existing set of labels as levels, without
+changing age groups.</p></li>
+<li><p><code><a href="age_standard.html">age_standard()</a></code>: Convert labels to the standard format.</p></li>
+</ul><p>Period and cohort versions</p><ul><li><p><code><a href="period_coarsen_to.html">period_coarsen_to()</a></code></p></li>
+<li><p><code><a href="cohort_coarsen_to.html">cohort_coarsen_to()</a></code></p></li>
 </ul></div>
     </div>
 

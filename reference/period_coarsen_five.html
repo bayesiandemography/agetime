@@ -127,22 +127,19 @@ and <code>"below_upper"</code>. See below for details.</p></dd>
 <dt id="arg-interpret-fail">interpret_fail<a class="anchor" aria-label="anchor" href="#arg-interpret-fail"></a></dt>
 <dd><p>Action if element of <code>labels</code>
 cannot be interpreted. Choices are <code>"error"</code> (the default),
-<code>"warn"</code>, and <code>"silent"</code>.</p></dd>
+<code>"warn"</code>, and <code>"silent"</code>.
+Labels that can't be interpreted become <code>NA</code>, which other
+<span class="pkg">agetime</span> functions read as missing.</p></dd>
 
 
 <dt id="arg-x-arg">x_arg<a class="anchor" aria-label="anchor" href="#arg-x-arg"></a></dt>
-<dd><p>Name of <code>labels</code> to use in error and warning
-messages. Defaults to the expression supplied for <code>labels</code>.
-A function that calls this function can supply its own name,
-such as <code>"data$age"</code>.</p></dd>
+<dd><p>For developers. Name of <code>labels</code> to use in error and warning
+messages. Defaults to the expression supplied for <code>labels</code>.</p></dd>
 
 
 <dt id="arg-call">call<a class="anchor" aria-label="anchor" href="#arg-call"></a></dt>
-<dd><p>Execution environment of the function to name
-in error and warning messages. The default is this function
-itself. A function that calls this function can supply
-<code>call = rlang::current_env()</code>, so that messages name it
-instead.</p></dd>
+<dd><p>For developers. Environment of the function to name
+in error and warning messages.</p></dd>
 
 </dl></div>
     <div class="section level2">
@@ -216,14 +213,10 @@ that is open on the right if and only if <code>labels</code> does.
 The full range of options is:</p><table class="table table"><tr><td><code>open_right</code></td><td><code>labels</code> has open on right</td><td>Return value has open on right</td></tr><tr><td><code>NULL</code> (default)</td><td>Yes</td><td>Yes</td></tr><tr><td><code>NULL</code> (default)</td><td>No</td><td>No</td></tr><tr><td><code>TRUE</code></td><td>Yes</td><td>Yes</td></tr><tr><td><code>TRUE</code></td><td>No</td><td>Yes</td></tr><tr><td><code>FALSE</code></td><td>Yes</td><td><em>Error</em></td></tr><tr><td><code>FALSE</code></td><td>No</td><td>No</td></tr></table></div>
     <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>
-    <div class="dont-index">
-<ul><li><p><code><a href="period_coarsen.html">period_coarsen()</a></code> Coarsen to general periods</p></li>
-<li><p><code><a href="period_coarsen_to.html">period_coarsen_to()</a></code> Coarsen to an existing set of labels</p></li>
-<li><p><code><a href="age_coarsen_five.html">age_coarsen_five()</a></code> Age equivalent of <code>period_coarsen_five()</code></p></li>
-<li><p><code><a href="age_coarsen_five.html">age_coarsen_ten()</a></code> Age equivalent of <code>period_coarsen_ten()</code></p></li>
-<li><p><code><a href="cohort_coarsen_five.html">cohort_coarsen_five()</a></code> Cohort equivalent of <code>period_coarsen_five()</code></p></li>
-<li><p><code><a href="cohort_coarsen_five.html">cohort_coarsen_ten()</a></code> Cohort equivalent of <code>period_coarsen_ten()</code></p></li>
-<li><p><code><a href="period_fill.html">period_fill()</a></code> Add levels for intermediate periods</p></li>
+    <div class="dont-index"><p>Related period functions</p><ul><li><p><code><a href="period_coarsen.html">period_coarsen()</a></code>: Coarsen to periods defined by break points.</p></li>
+<li><p><code><a href="period_coarsen_to.html">period_coarsen_to()</a></code>: Coarsen to an existing set of labels.</p></li>
+</ul><p>Age and cohort versions</p><ul><li><p><code><a href="age_coarsen_five.html">age_coarsen_five()</a></code>, <code><a href="age_coarsen_five.html">age_coarsen_ten()</a></code>, <code><a href="age_coarsen_five.html">age_coarsen_life()</a></code></p></li>
+<li><p><code><a href="cohort_coarsen_five.html">cohort_coarsen_five()</a></code>, <code><a href="cohort_coarsen_five.html">cohort_coarsen_ten()</a></code></p></li>
 </ul></div>
     </div>
 

@@ -70,22 +70,19 @@ first, then broader age groups, then age not stated.</p>
 <dt id="arg-interpret-fail">interpret_fail<a class="anchor" aria-label="anchor" href="#arg-interpret-fail"></a></dt>
 <dd><p>Action if element of <code>labels</code>
 cannot be interpreted. Choices are <code>"error"</code> (the default),
-<code>"warn"</code>, and <code>"silent"</code>.</p></dd>
+<code>"warn"</code>, and <code>"silent"</code>.
+Labels that can't be interpreted become <code>NA</code>, which other
+<span class="pkg">agetime</span> functions read as missing.</p></dd>
 
 
 <dt id="arg-x-arg">x_arg<a class="anchor" aria-label="anchor" href="#arg-x-arg"></a></dt>
-<dd><p>Name of <code>labels</code> to use in error and warning
-messages. Defaults to the expression supplied for <code>labels</code>.
-A function that calls this function can supply its own name,
-such as <code>"data$age"</code>.</p></dd>
+<dd><p>For developers. Name of <code>labels</code> to use in error and warning
+messages. Defaults to the expression supplied for <code>labels</code>.</p></dd>
 
 
 <dt id="arg-call">call<a class="anchor" aria-label="anchor" href="#arg-call"></a></dt>
-<dd><p>Execution environment of the function to name
-in error and warning messages. The default is this function
-itself. A function that calls this function can supply
-<code>call = rlang::current_env()</code>, so that messages name it
-instead.</p></dd>
+<dd><p>For developers. Environment of the function to name
+in error and warning messages.</p></dd>
 
 </dl></div>
     <div class="section level2">
@@ -94,12 +91,7 @@ instead.</p></dd>
     </div>
     <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
-    <p>In a reporting tree, age groups nest: any two age groups
-either do not overlap, or one contains the other.
-Reporting trees arise, for instance, in census tables where
-most records have detailed ages (<code>"0-4"</code>, <code>"5-9"</code>, ...),
-some have only broad ages (<code>"0-14"</code>, <code>"15+"</code>), and
-some have no age at all (<code>"Missing"</code>).</p>
+    <p>See <a href="reporting_trees.html">reporting_trees</a> for an introduction to reporting trees.</p>
 <p>Levels are ordered as follows:</p><ol><li><p>Leaves, that is, age groups that contain no other age group,
 ordered by lower limit.</p></li>
 <li><p>Broader age groups, ordered so that each age group comes
@@ -109,21 +101,12 @@ entirely above it. For instance, <code>"15-64"</code>, <code>"65+"</code>, and
 <li><p>Labels that could not be interpreted, if <code>interpret_fail</code>
 is <code>"warn"</code> or <code>"silent"</code>.</p></li>
 <li><p>Labels for missing values, as defined by <code><a href="age_is_missing.html">age_is_missing()</a></code>.</p></li>
+<li><p>Labels for totals, as defined by <code><a href="age_is_total.html">age_is_total()</a></code>.</p></li>
 </ol><p>Different labels that describe the same age group, such as
 <code>"0-4"</code> and <code>"Under 5"</code>, are placed next to each other,
 in the order in which they first appear.</p>
-<p>Leaves do not need to lie at the same depth in the tree.
-For instance, a tree can have a broad group <code>"65+"</code> and no
-broad groups at younger ages, so that <code>"0-4"</code> sits directly
-below the root while <code>"70-74"</code> sits below <code>"65+"</code>.</p>
 <p><code>age_set_order_tree()</code> checks only that the age groups nest.
-It does not check, for instance, that the leaves cover all ages.
-Labels for totals, as defined by <code><a href="age_is_total.html">age_is_total()</a></code>, are
-not part of a reporting tree, and cause an error.
-Some tables use <code>"Total"</code> to mean age not stated. In such
-cases, recode the total to <code>"Missing"</code> before calling
-<code>age_set_order_tree()</code>, for instance using
-<code>age[age_is_total(age)] &lt;- "Missing"</code>.</p>
+It does not check, for instance, that the leaves cover all ages.</p>
 <p>If <code>labels</code> is not a factor, and so
 does not have levels, it is converted to a factor
 before the ordering is performed.
@@ -132,11 +115,10 @@ values of <code>labels</code>. Only the levels are changed.</p>
     </div>
     <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>
-    <div class="dont-index">
-<ul><li><p><code><a href="age_set_order.html">age_set_order()</a></code> Order age groups by lower limit</p></li>
-<li><p><code><a href="age_is_missing.html">age_is_missing()</a></code> Identify labels for missing values</p></li>
-<li><p><code><a href="period_set_order_tree.html">period_set_order_tree()</a></code> Period equivalent of <code>age_set_order_tree()</code></p></li>
-<li><p><code><a href="cohort_set_order_tree.html">cohort_set_order_tree()</a></code> Cohort equivalent of <code>age_set_order_tree()</code></p></li>
+    <div class="dont-index"><p>Related age functions</p><ul><li><p><code><a href="age_set_order.html">age_set_order()</a></code>: Order age groups by lower limit.</p></li>
+<li><p><code><a href="age_labels_tree.html">age_labels_tree()</a></code>: Create labels for a reporting tree.</p></li>
+</ul><p>Period and cohort versions</p><ul><li><p><code><a href="period_set_order_tree.html">period_set_order_tree()</a></code></p></li>
+<li><p><code><a href="cohort_set_order_tree.html">cohort_set_order_tree()</a></code></p></li>
 </ul></div>
     </div>
 

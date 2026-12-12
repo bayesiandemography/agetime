@@ -36,20 +36,19 @@ period_is_missing(
 - interpret_fail:
 
   Action if element of `labels` cannot be interpreted. Choices are
-  `"error"` (the default), `"warn"`, and `"silent"`.
+  `"error"` (the default), `"warn"`, and `"silent"`. Labels that can't
+  be interpreted become `NA`, which other agetime functions read as
+  missing.
 
 - x_arg:
 
-  Name of `labels` to use in error and warning messages. Defaults to the
-  expression supplied for `labels`. A function that calls this function
-  can supply its own name, such as `"data$age"`.
+  For developers. Name of `labels` to use in error and warning messages.
+  Defaults to the expression supplied for `labels`.
 
 - call:
 
-  Execution environment of the function to name in error and warning
-  messages. The default is this function itself. A function that calls
-  this function can supply `call = rlang::current_env()`, so that
-  messages name it instead.
+  For developers. Environment of the function to name in error and
+  warning messages.
 
 ## Value
 
@@ -118,20 +117,31 @@ Labels starting with `"-"`, such as `"-2000"`, are not accepted.
 
 ## See also
 
+Related period functions
+
+- [`period_is_total()`](https://bayesiandemography.github.io/agetime/reference/period_is_total.md):
+  Find labels for totals.
+
+- [`period_is_subtotal()`](https://bayesiandemography.github.io/agetime/reference/period_is_subtotal.md):
+  Find labels for subtotals.
+
+- [`period_is_open_left()`](https://bayesiandemography.github.io/agetime/reference/period_is_open_left.md),
+  [`period_is_open_right()`](https://bayesiandemography.github.io/agetime/reference/period_is_open_left.md):
+  Find periods that are open on the left or right.
+
+- [`period_diagnose_levels()`](https://bayesiandemography.github.io/agetime/reference/period_diagnose_levels.md),
+  [`period_assert_levels()`](https://bayesiandemography.github.io/agetime/reference/period_diagnose_levels.md):
+  Check the levels of a factor, including unused levels.
+
+- [`period_df_diagnose_values()`](https://bayesiandemography.github.io/agetime/reference/period_df_diagnose_values.md),
+  [`period_df_assert_values()`](https://bayesiandemography.github.io/agetime/reference/period_df_diagnose_values.md):
+  Check period labels in a data frame column, optionally within groups.
+
+Age and cohort versions
+
 - [`age_is_missing()`](https://bayesiandemography.github.io/agetime/reference/age_is_missing.md)
-  Age equivalent of `period_is_missing()`
 
 - [`cohort_is_missing()`](https://bayesiandemography.github.io/agetime/reference/cohort_is_missing.md)
-  Cohort equivalent of `period_is_missing()`
-
-- [`period_is_total()`](https://bayesiandemography.github.io/agetime/reference/period_is_total.md)
-  Identify period totals
-
-- [`period_is_open_left()`](https://bayesiandemography.github.io/agetime/reference/period_is_open_left.md)
-  Identify periods open on left
-
-- [`period_is_open_right()`](https://bayesiandemography.github.io/agetime/reference/period_is_open_left.md)
-  Identify periods open on right
 
 ## Examples
 

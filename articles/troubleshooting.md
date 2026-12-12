@@ -11,7 +11,7 @@ using `agetime`, and suggests solutions.
 
 ## Reading labels
 
-### “Don’t know how to interpret label”
+### “Can’t interpret labels”
 
 #### Problem
 
@@ -23,7 +23,7 @@ x <- c("0-4", "5-9", "Everything", "85+ (a)")
 age_standard(x)
 #> Error in `age_standard()`:
 #> ! Can't interpret labels in `x`.
-#> ✖ Don't know how to interpret 2 labels: "Everything" and "85+ (a)".
+#> ✖ Can't interpret 2 labels: "Everything" and "85+ (a)".
 ```
 
 #### Solution
@@ -57,6 +57,77 @@ age_standard(x_clean)
 
 Case, spaces, and leading zeros are ignored.
 
+### Labels that can’t be interpreted end up as “Missing”
+
+#### Problem
+
+You set `interpret_fail` to `"silent"` to get past labels that `agetime`
+can’t interpret. Later, counts for those labels turn up in the
+`"Missing"` category.
+
+``` r
+
+df <- tibble(
+  age = c("0-4", "5-9", "10+ (a)", "Not stated"),
+  count = c(10, 20, 15, 5)
+)
+
+df_std <- df |>
+  mutate(age = age_standard(age, interpret_fail = "silent"))
+df_std
+#> # A tibble: 4 × 2
+#>   age     count
+#>   <chr>   <dbl>
+#> 1 0-4        10
+#> 2 5-9        20
+#> 3 NA         15
+#> 4 Missing     5
+
+## the 15 people aged "10+ (a)" are counted as missing
+df_std |>
+  mutate(age = age_coarsen(age, breaks = c(0, 10))) |>
+  count(age, wt = count)
+#> # A tibble: 2 × 2
+#>   age         n
+#>   <fct>   <dbl>
+#> 1 0-9        30
+#> 2 Missing    20
+```
+
+#### Solution
+
+Keep the default, `interpret_fail = "error"`, and clean the labels
+before passing them to `agetime`, as described in [“Can’t interpret
+labels”](#cant-interpret-labels).
+
+``` r
+
+df_clean <- df
+df_clean$age[df_clean$age == "10+ (a)"] <- "10+"
+
+df_clean |>
+  mutate(age = age_coarsen(age, breaks = c(0, 10))) |>
+  count(age, wt = count)
+#> # A tibble: 3 × 2
+#>   age         n
+#>   <fct>   <dbl>
+#> 1 0-9        30
+#> 2 10+        15
+#> 3 Missing     5
+```
+
+#### Discussion
+
+When `interpret_fail` is `"warn"` or `"silent"`, labels that can’t be
+interpreted become `NA`. But `agetime` functions also read `NA` in their
+inputs as a missing value, since that is how empty cells arrive from
+files. Once an `NA` from a label that couldn’t be interpreted is passed
+to another function, it can’t be told apart from a genuine missing
+value.
+
+With `"warn"`, you at least get a warning at the point where the `NA` is
+created. With `"silent"`, nothing tells you.
+
 ### One-year periods written as ranges
 
 #### Problem
@@ -69,9 +140,9 @@ period_standard("2020-2021")
 #> Error in `period_standard()`:
 #> ! Can't interpret labels in `"2020-2021"`.
 #> ✖ Label "2020-2021" describes a one-year period.
-#> ℹ With `interpret_multi` = "at_upper", "2020-2021" is the interval [2020,
+#> • With `interpret_multi` = "at_upper", "2020-2021" is the interval [2020,
 #>   2021).
-#> ℹ Write one-year periods as a single year, e.g. "2020"?
+#> • Write one-year periods as a single year, e.g. "2020"?
 #> ℹ Or set `interpret_multi` to "below_upper" if "2020-2021" is meant to be two
 #>   years?
 ```
@@ -110,9 +181,9 @@ that starts in the year 2019 and ends in the year 20.
 period_standard("2019/20")
 #> Error in `period_standard()`:
 #> ! Can't interpret labels in `"2019/20"`.
-#> ✖ Label "2019/20" invalid.
-#> ℹ Lower limit greater than upper limit.
-#> ℹ With `interpret_multi` = "at_upper", "2019/20" is the interval [2019, 20).
+#> ✖ Label "2019/20" is invalid.
+#> ✖ Lower limit greater than upper limit.
+#> • With `interpret_multi` = "at_upper", "2019/20" is the interval [2019, 20).
 ```
 
 #### Solution
@@ -191,19 +262,20 @@ periods or cohorts are rare.
 
 #### Problem
 
-[`age_assert_values()`](https://bayesiandemography.github.io/agetime/reference/age_diagnose_levels.md)
+[`age_df_assert_values()`](https://bayesiandemography.github.io/agetime/reference/age_df_diagnose_values.md)
 or
-[`age_diagnose_values()`](https://bayesiandemography.github.io/agetime/reference/age_diagnose_levels.md)
+[`age_df_diagnose_values()`](https://bayesiandemography.github.io/agetime/reference/age_df_diagnose_values.md)
 reports an overlap, even though the age groups look distinct.
 
 ``` r
 
 x <- c("0", "infant", "1-4", "5+")
-age_assert_values(x, no_overlap = TRUE)
-#> Error in `age_assert_values()`:
-#> ! Age group labels in `x` fail check `no_overlap`.
-#> ✖ `no_overlap`: Example of overlap among values: '0' and 'infant' describe the
+age_df_assert_values(tibble(age = x), age = age, no_overlap = TRUE)
+#> Error in `age_df_assert_values()`:
+#> ! Age group labels in `tibble(age = x)$age` fail check `no_overlap`.
+#> ✖ `no_overlap`: Example of overlap among values: "0" and "infant" describe the
 #>   same interval.
+#> ℹ Use `age_df_diagnose_values()` to report checks for every group?
 ```
 
 #### Solution
@@ -225,7 +297,7 @@ possible approach.
 
 #### Problem
 
-[`age_assert_values()`](https://bayesiandemography.github.io/agetime/reference/age_diagnose_levels.md)
+[`age_df_assert_values()`](https://bayesiandemography.github.io/agetime/reference/age_df_diagnose_values.md)
 reports an overlap in a column of a data frame where each age group
 appears once for each sex, region, or year.
 
@@ -236,14 +308,11 @@ df <- tibble(
   sex = c("F", "F", "M", "M")
 )
 df |>
-  mutate(age = age_assert_values(age, no_overlap = TRUE))
-#> Error in `mutate()`:
-#> ℹ In argument: `age = age_assert_values(age, no_overlap = TRUE)`.
-#> Caused by error in `age_assert_values()`:
-#> ! Age group labels in `age` fail check `no_overlap`.
-#> ✖ `no_overlap`: Example of overlap among values: '0-4' appears 2 times. To
-#>   allow repeats, such as one per sex, check within groups, for instance using
-#>   dplyr::group_by().
+  age_df_assert_values(age = age, no_overlap = TRUE)
+#> Error in `age_df_assert_values()`:
+#> ! Age group labels in `df$age` fail check `no_overlap`.
+#> ✖ `no_overlap`: Example of overlap among values: "0-4" appears 2 times.
+#> ℹ Use `age_df_diagnose_values()` to report checks for every group?
 ```
 
 #### Solution
@@ -254,21 +323,50 @@ Check within groups.
 
 df |>
   group_by(sex) |>
-  mutate(age = age_assert_values(age, no_overlap = TRUE))
-#> # A tibble: 4 × 2
-#> # Groups:   sex [2]
-#>   age   sex  
-#>   <chr> <chr>
-#> 1 0-4   F    
-#> 2 5-9   F    
-#> 3 0-4   M    
-#> 4 5-9   M
+  age_df_assert_values(age = age, no_overlap = TRUE)
 ```
 
 #### See Also
 
+- [Overlaps in data that mix levels of detail](#overlap-tree)
 - Cookbook: [Check labels within groups of a data
   frame](https://bayesiandemography.github.io/agetime/articles/cookbook.html#validate-labels-groups)
+
+### Overlaps in data that mix levels of detail
+
+#### Problem
+
+[`age_df_assert_values()`](https://bayesiandemography.github.io/agetime/reference/age_df_diagnose_values.md)
+reports an overlap in data where some records use narrow age groups and
+others use broad ones.
+
+``` r
+
+df <- tibble(age = c("0-4", "5-9", "10-14", "0-14", "15+"))
+df |>
+  age_df_assert_values(age = age, no_overlap = TRUE)
+#> Error in `age_df_assert_values()`:
+#> ! Age group labels in `df$age` fail check `no_overlap`.
+#> ✖ `no_overlap`: Example of overlap among values: "0-4" and "0-14".
+#> ℹ Use `age_df_diagnose_values()` to report checks for every group?
+```
+
+#### Solution
+
+Check that the labels form a reporting tree, instead of checking for
+overlaps.
+
+``` r
+
+df |>
+  age_df_assert_values(age = age, valid_tree = TRUE)
+```
+
+#### See Also
+
+- [Overlaps in a data frame with repeated age groups](#overlap-df)
+- Cookbook: [Check labels that mix levels of
+  detail](https://bayesiandemography.github.io/agetime/articles/cookbook.html#validate-labels-tree)
 
 ### Totals and missing values
 
@@ -283,10 +381,11 @@ gives an error, because the labels include a total or a missing value.
 ``` r
 
 x <- c("0-4", "5-9", "Total")
-age_assert_values(x, no_total = TRUE)
-#> Error in `age_assert_values()`:
-#> ! Age group labels in `x` fail check `no_total`.
-#> ✖ `no_total`: Example among values: 'Total'.
+age_df_assert_values(tibble(age = x), age = age, no_total = TRUE)
+#> Error in `age_df_assert_values()`:
+#> ! Age group labels in `tibble(age = x)$age` fail check `no_total`.
+#> ✖ `no_total`: Example among values: "Total".
+#> ℹ Use `age_df_diagnose_values()` to report checks for every group?
 ```
 
 #### Solution
@@ -345,9 +444,9 @@ age_coarsen(x, breaks = c(0, 7, 10))
 #> Error in `age_coarsen()`:
 #> ! Can't coarsen age groups in `x`.
 #> ✖ Age group "5-9" would be split by the new age groups.
-#> ℹ "5-9" overlaps "0-6" and "7-9".
+#> ✖ "5-9" overlaps "0-6" and "7-9".
 #> ✖ Age group "12" is not fully covered by the new age groups.
-#> ℹ New age groups cover [0, 10).
+#> • New age groups cover [0, 10).
 #> ℹ Set `open_right = TRUE` to include age groups above 10?
 ```
 
@@ -381,8 +480,12 @@ every label must lie inside one of the labels in `to`. Add labels to
 
 #### Problem
 
-You used a `fill` function to add age, period, or cohort levels, but
-tidyverse functions
+You used
+[`age_set_levels()`](https://bayesiandemography.github.io/agetime/reference/age_set_levels.md),
+[`period_set_levels()`](https://bayesiandemography.github.io/agetime/reference/period_set_levels.md),
+or
+[`cohort_set_levels()`](https://bayesiandemography.github.io/agetime/reference/cohort_set_levels.md)
+to add levels, but tidyverse functions
 [`count()`](https://dplyr.tidyverse.org/reference/count.html) or
 [`summarise()`](https://dplyr.tidyverse.org/reference/summarise.html)
 drop these levels if they have no observations.
@@ -393,7 +496,7 @@ df <- tibble(
   age = c("0-4", "10-14", "0-4"),
   respondents = c(10, 20, 5)
 ) |>
-  mutate(age = age_fill(age))
+  mutate(age = age_set_levels(age, to = c("0-4", "5-9", "10-14")))
 
 levels(df$age)
 #> [1] "0-4"   "5-9"   "10-14"
@@ -436,15 +539,15 @@ df |>
 
 #### See Also
 
-- Cookbook: [Include levels that don’t appear in the
-  data](https://bayesiandemography.github.io/agetime/articles/cookbook.html#fill-levels)
+- Cookbook: [Ensure that all age groups appear in a
+  table](https://bayesiandemography.github.io/agetime/articles/cookbook.html#all-levels)
 
 ### Results are factors, not character vectors
 
 #### Problem
 
 [`age_coarsen()`](https://bayesiandemography.github.io/agetime/reference/age_coarsen.md),
-[`age_fill()`](https://bayesiandemography.github.io/agetime/reference/age_fill.md),
+[`age_set_levels()`](https://bayesiandemography.github.io/agetime/reference/age_set_levels.md),
 [`age_set_open_right()`](https://bayesiandemography.github.io/agetime/reference/age_set_open_right.md),
 and
 [`age_set_order()`](https://bayesiandemography.github.io/agetime/reference/age_set_order.md)
@@ -496,7 +599,7 @@ df |>
 #> ℹ In group 2: `sex = "M"`.
 #> Caused by error in `age_mid()`:
 #> ! Can't calculate midpoint of open age group "85+".
-#> ℹ No closed age groups to take a width from.
+#> • No closed age groups to take a width from.
 ```
 
 #### Solution

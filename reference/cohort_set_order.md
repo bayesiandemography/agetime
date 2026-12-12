@@ -41,20 +41,19 @@ cohort_set_order(
 - interpret_fail:
 
   Action if element of `labels` cannot be interpreted. Choices are
-  `"error"` (the default), `"warn"`, and `"silent"`.
+  `"error"` (the default), `"warn"`, and `"silent"`. Labels that can't
+  be interpreted become `NA`, which other agetime functions read as
+  missing.
 
 - x_arg:
 
-  Name of `labels` to use in error and warning messages. Defaults to the
-  expression supplied for `labels`. A function that calls this function
-  can supply its own name, such as `"data$age"`.
+  For developers. Name of `labels` to use in error and warning messages.
+  Defaults to the expression supplied for `labels`.
 
 - call:
 
-  Execution environment of the function to name in error and warning
-  messages. The default is this function itself. A function that calls
-  this function can supply `call = rlang::current_env()`, so that
-  messages name it instead.
+  For developers. Environment of the function to name in error and
+  warning messages.
 
 ## Value
 
@@ -134,11 +133,26 @@ Labels starting with `"-"`, such as `"-2000"`, are not accepted.
 
 ## See also
 
+Related cohort functions
+
+- [`cohort_set_levels()`](https://bayesiandemography.github.io/agetime/reference/cohort_set_levels.md):
+  Use an existing set of labels as levels, without changing cohorts.
+
+- [`cohort_set_order_tree()`](https://bayesiandemography.github.io/agetime/reference/cohort_set_order_tree.md):
+  Order labels as a reporting tree.
+
+- [`cohort_lower()`](https://bayesiandemography.github.io/agetime/reference/cohort_lower.md),
+  [`cohort_mid()`](https://bayesiandemography.github.io/agetime/reference/cohort_lower.md),
+  [`cohort_upper()`](https://bayesiandemography.github.io/agetime/reference/cohort_lower.md),
+  [`cohort_width()`](https://bayesiandemography.github.io/agetime/reference/cohort_lower.md),
+  [`cohort_interval()`](https://bayesiandemography.github.io/agetime/reference/cohort_lower.md):
+  Extract limits, midpoints, widths, and intervals.
+
+Age and period versions
+
 - [`age_set_order()`](https://bayesiandemography.github.io/agetime/reference/age_set_order.md)
-  Age equivalent of `cohort_set_order()`
 
 - [`period_set_order()`](https://bayesiandemography.github.io/agetime/reference/period_set_order.md)
-  Period equivalent of `cohort_set_order()`
 
 ## Examples
 

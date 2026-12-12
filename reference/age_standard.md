@@ -22,20 +22,19 @@ age_standard(
 - interpret_fail:
 
   Action if element of `labels` cannot be interpreted. Choices are
-  `"error"` (the default), `"warn"`, and `"silent"`.
+  `"error"` (the default), `"warn"`, and `"silent"`. Labels that can't
+  be interpreted become `NA`, which other agetime functions read as
+  missing.
 
 - x_arg:
 
-  Name of `labels` to use in error and warning messages. Defaults to the
-  expression supplied for `labels`. A function that calls this function
-  can supply its own name, such as `"data$age"`.
+  For developers. Name of `labels` to use in error and warning messages.
+  Defaults to the expression supplied for `labels`.
 
 - call:
 
-  Execution environment of the function to name in error and warning
-  messages. The default is this function itself. A function that calls
-  this function can supply `call = rlang::current_env()`, so that
-  messages name it instead.
+  For developers. Environment of the function to name in error and
+  warning messages.
 
 ## Value
 
@@ -52,17 +51,23 @@ Character vector or factor with the same length as `labels`.
 
 ## See also
 
+Related age functions
+
+- [`age_labels()`](https://bayesiandemography.github.io/agetime/reference/age_labels.md),
+  [`age_labels_one()`](https://bayesiandemography.github.io/agetime/reference/age_labels.md),
+  [`age_labels_five()`](https://bayesiandemography.github.io/agetime/reference/age_labels.md),
+  [`age_labels_ten()`](https://bayesiandemography.github.io/agetime/reference/age_labels.md),
+  [`age_labels_life()`](https://bayesiandemography.github.io/agetime/reference/age_labels.md):
+  Create age group labels.
+
+- [`age_coarsen_to()`](https://bayesiandemography.github.io/agetime/reference/age_coarsen_to.md):
+  Coarsen to an existing set of labels.
+
+Period and cohort versions
+
 - [`period_standard()`](https://bayesiandemography.github.io/agetime/reference/period_standard.md)
-  Period equivalent of `age_standard()`
 
 - [`cohort_standard()`](https://bayesiandemography.github.io/agetime/reference/cohort_standard.md)
-  Cohort equivalent of `age_standard()`
-
-- [`age_labels()`](https://bayesiandemography.github.io/agetime/reference/age_labels.md)
-  Create age group labels
-
-- [`age_coarsen_to()`](https://bayesiandemography.github.io/agetime/reference/age_coarsen_to.md)
-  Map labels onto an existing set of labels
 
 ## Examples
 

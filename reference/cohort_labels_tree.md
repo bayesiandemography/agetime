@@ -1,8 +1,8 @@
 # Create Cohort Labels for a Reporting Tree
 
-Create labels for a reporting tree, in which records are tabulated at
-different levels of detail: detailed cohorts, broader cohorts, and,
-optionally, cohort not stated.
+Create labels for a [reporting
+tree](https://bayesiandemography.github.io/agetime/reference/reporting_trees.md):
+detailed cohorts, broader cohorts, and, optionally, cohort not stated.
 
 ## Usage
 
@@ -67,7 +67,6 @@ The most detailed cohorts (the leaves of the tree) are created from
 [`cohort_labels()`](https://bayesiandemography.github.io/agetime/reference/cohort_labels.md).
 Broader cohorts are supplied through `nodes`, as ordinary cohort labels.
 Broader cohorts can be given in any order, and can nest to any depth.
-Leaves do not need to be the same distance from the root.
 
 Labels in `nodes` are interpreted using the same rules as are used to
 format the leaves, as set by `format_single` and `format_multi`. With
@@ -120,20 +119,22 @@ then `"Missing"`.
 
 ## See also
 
-- [`cohort_labels()`](https://bayesiandemography.github.io/agetime/reference/cohort_labels.md)
-  Create labels without broad cohorts
+Related cohort functions
 
-- [`cohort_set_order_tree()`](https://bayesiandemography.github.io/agetime/reference/cohort_set_order_tree.md)
-  Order existing labels as a tree
+- [`cohort_labels()`](https://bayesiandemography.github.io/agetime/reference/cohort_labels.md),
+  [`cohort_labels_one()`](https://bayesiandemography.github.io/agetime/reference/cohort_labels.md),
+  [`cohort_labels_five()`](https://bayesiandemography.github.io/agetime/reference/cohort_labels.md),
+  [`cohort_labels_ten()`](https://bayesiandemography.github.io/agetime/reference/cohort_labels.md):
+  Create cohort labels.
 
-- [`cohort_diagnose_values()`](https://bayesiandemography.github.io/agetime/reference/cohort_diagnose_levels.md)
-  Check labels, including with `valid_tree = TRUE`
+- [`cohort_set_order_tree()`](https://bayesiandemography.github.io/agetime/reference/cohort_set_order_tree.md):
+  Order labels as a reporting tree.
+
+Age and period versions
 
 - [`age_labels_tree()`](https://bayesiandemography.github.io/agetime/reference/age_labels_tree.md)
-  Age equivalent of `cohort_labels_tree()`
 
 - [`period_labels_tree()`](https://bayesiandemography.github.io/agetime/reference/period_labels_tree.md)
-  Period equivalent of `cohort_labels_tree()`
 
 ## Examples
 

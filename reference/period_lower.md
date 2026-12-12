@@ -1,7 +1,7 @@
 # Limits, Widths, Midpoints, and Intervals from Period Labels
 
-Calculate lower limits, upper limits, widths, midpoints, and intervals
-from period labels.
+Derive lower limits, upper limits, widths, midpoints, and intervals from
+period labels.
 
 ## Usage
 
@@ -72,20 +72,19 @@ period_interval(
 - interpret_fail:
 
   Action if element of `labels` cannot be interpreted. Choices are
-  `"error"` (the default), `"warn"`, and `"silent"`.
+  `"error"` (the default), `"warn"`, and `"silent"`. Labels that can't
+  be interpreted become `NA`, which other agetime functions read as
+  missing.
 
 - x_arg:
 
-  Name of `labels` to use in error and warning messages. Defaults to the
-  expression supplied for `labels`. A function that calls this function
-  can supply its own name, such as `"data$age"`.
+  For developers. Name of `labels` to use in error and warning messages.
+  Defaults to the expression supplied for `labels`.
 
 - call:
 
-  Execution environment of the function to name in error and warning
-  messages. The default is this function itself. A function that calls
-  this function can supply `call = rlang::current_env()`, so that
-  messages name it instead.
+  For developers. Environment of the function to name in error and
+  warning messages.
 
 ## Value
 
@@ -99,11 +98,11 @@ Lower and upper limits can be used to filter on periods. See below for
 examples.
 
 `period_mid()` assigns open periods (e.g., `"2025+"`) honorary
-midpoints, which are useful for plotting. An interval that is open on
-the right gets a midpoint half the width of the closed period with the
-highest lower limit, and an interval that is open on the left gets a
-midpoint half the width of the closed period with the lowest upper
-limit.
+midpoints. An interval that is open on the right is treated as having
+the same width as the closed period with the highest lower limit, and an
+interval that is open on the left is treated as having the same width as
+the closed period with the lowest upper limit. Honorary midpoints are
+useful for plotting.
 
 `period_interval()` describes each period using interval notation. For
 instance, `"[2020, 2025)"` includes 2020 but not 2025, and
@@ -172,35 +171,24 @@ Labels starting with `"-"`, such as `"-2000"`, are not accepted.
 
 ## See also
 
-- [`age_lower()`](https://bayesiandemography.github.io/agetime/reference/age_lower.md)
-  Age equivalent of `period_lower()`
+Related period functions
 
-- [`age_upper()`](https://bayesiandemography.github.io/agetime/reference/age_lower.md)
-  Age equivalent of `period_upper()`
+- [`period_set_order()`](https://bayesiandemography.github.io/agetime/reference/period_set_order.md):
+  Order periods by lower limit.
 
-- [`age_mid()`](https://bayesiandemography.github.io/agetime/reference/age_lower.md)
-  Age equivalent of `period_mid()`
+Age and cohort versions
 
-- [`age_width()`](https://bayesiandemography.github.io/agetime/reference/age_lower.md)
-  Age equivalent of `period_width()`
+- [`age_lower()`](https://bayesiandemography.github.io/agetime/reference/age_lower.md),
+  [`age_mid()`](https://bayesiandemography.github.io/agetime/reference/age_lower.md),
+  [`age_upper()`](https://bayesiandemography.github.io/agetime/reference/age_lower.md),
+  [`age_width()`](https://bayesiandemography.github.io/agetime/reference/age_lower.md),
+  [`age_interval()`](https://bayesiandemography.github.io/agetime/reference/age_lower.md)
 
-- [`age_interval()`](https://bayesiandemography.github.io/agetime/reference/age_lower.md)
-  Age equivalent of `period_interval()`
-
-- [`cohort_lower()`](https://bayesiandemography.github.io/agetime/reference/cohort_lower.md)
-  Cohort equivalent of `period_lower()`
-
-- [`cohort_upper()`](https://bayesiandemography.github.io/agetime/reference/cohort_lower.md)
-  Cohort equivalent of `period_upper()`
-
-- [`cohort_mid()`](https://bayesiandemography.github.io/agetime/reference/cohort_lower.md)
-  Cohort equivalent of `period_mid()`
-
-- [`cohort_width()`](https://bayesiandemography.github.io/agetime/reference/cohort_lower.md)
-  Cohort equivalent of `period_width()`
-
-- [`cohort_interval()`](https://bayesiandemography.github.io/agetime/reference/cohort_lower.md)
-  Cohort equivalent of `period_interval()`
+- [`cohort_lower()`](https://bayesiandemography.github.io/agetime/reference/cohort_lower.md),
+  [`cohort_mid()`](https://bayesiandemography.github.io/agetime/reference/cohort_lower.md),
+  [`cohort_upper()`](https://bayesiandemography.github.io/agetime/reference/cohort_lower.md),
+  [`cohort_width()`](https://bayesiandemography.github.io/agetime/reference/cohort_lower.md),
+  [`cohort_interval()`](https://bayesiandemography.github.io/agetime/reference/cohort_lower.md)
 
 ## Examples
 
