@@ -37,6 +37,8 @@
 #' To use one classification for all of `data`, set `by` to `NULL`.
 #' @param interpret_fail Action if a label cannot be interpreted:
 #' `"error"` (the default), `"warn"`, or `"silent"`.
+#' Labels that can't be interpreted become `NA`, which other
+#' \pkg{agetime} functions read as missing.
 #' @param data_arg,to_arg For developers. Names of `data` and `to` used in error and
 #' warning messages.
 #' @inheritParams age_lower

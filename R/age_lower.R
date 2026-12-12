@@ -27,6 +27,8 @@
 #' @param interpret_fail Action if element of `labels`
 #' cannot be interpreted. Choices are `"error"` (the default),
 #' `"warn"`, and `"silent"`.
+#' Labels that can't be interpreted become `NA`, which other
+#' \pkg{agetime} functions read as missing.
 #' @return `age_interval()` returns a character vector,
 #' and the other functions return a numeric vector.
 #' The result has the same length as `labels`.

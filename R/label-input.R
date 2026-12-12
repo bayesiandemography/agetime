@@ -115,6 +115,33 @@ to_character_or_factor <- function(labels, nm_labels, length_zero_ok) {
   labels_char
 }
 
+#' Read NA in a Target Set of Labels as "Missing"
+#'
+#' `NA` in input labels means a missing value. In a target set of
+#' labels, such as `to` in `age_coarsen_to()`, the label also becomes
+#' a level of the result, and `NA` makes a poor level, so it is
+#' spelt `"Missing"`. In a factor, `NA` values and an `NA` level
+#' both become level `"Missing"`, merged with any existing
+#' `"Missing"` level.
+#'
+#' @param labels Character vector or factor.
+#' @returns `labels`, with `NA` replaced by `"Missing"`.
+#'
+#' @noRd
+na_to_missing <- function(labels) {
+  if (is.factor(labels)) {
+    if (anyNA(labels) || anyNA(levels(labels))) {
+      labels <- addNA(labels, ifany = TRUE)
+      levels_new <- levels(labels)
+      levels_new[is.na(levels_new)] <- "Missing"
+      levels(labels) <- levels_new
+    }
+  } else {
+    labels[is.na(labels)] <- "Missing"
+  }
+  labels
+}
+
 #' Copy Names of Input Labels to Result
 #'
 #' Results of element-wise functions, such as `age_lower()`,

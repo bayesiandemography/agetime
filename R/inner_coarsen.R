@@ -329,6 +329,7 @@ inner_coarsen_to <- function(labels,
     nm_labels = "to",
     length_zero_ok = TRUE
   )
+  to <- na_to_missing(to)
   if (mapping_has_no_labels(to)) {
     if (mapping_has_no_labels(labels)) {
       return(factor(levels = character(), ordered = is_ordered))

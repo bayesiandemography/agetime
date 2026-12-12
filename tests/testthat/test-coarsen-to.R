@@ -50,8 +50,8 @@ test_that("age_coarsen_to() maps totals and missing onto themselves", {
   to <- c("0-4", "5-9", "Total", NA)
   ans <- age_coarsen_to(c("0", "Total", NA, "6"), to)
 
-  expect_values(ans, c("0-4", "Total", NA, "5-9"))
-  expect_identical(levels(ans), to)
+  expect_values(ans, c("0-4", "Total", "Missing", "5-9"))
+  expect_identical(levels(ans), c("0-4", "5-9", "Total", "Missing"))
 })
 
 test_that("age_coarsen_to() returns a factor for factor input", {
@@ -162,5 +162,42 @@ test_that("period_coarsen_to() respects interpret_single", {
   expect_values(
     period_coarsen_to("2025", to, interpret_single = "upper"),
     "2020-2025"
+  )
+})
+
+test_that("age_coarsen_to() reads NA in 'to' as missing, with level 'Missing'", {
+  ans <- age_coarsen_to(c("0-4", NA), c("0-4", NA))
+  expect_identical(levels(ans), c("0-4", "Missing"))
+  expect_identical(as.character(ans), c("0-4", "Missing"))
+  ans <- age_coarsen_to(c("0-4", "Missing"), c("0-4", NA))
+  expect_identical(as.character(ans), c("0-4", "Missing"))
+  expect_identical(
+    levels(period_coarsen_to("2020", c("2020", NA))),
+    c("2020", "Missing")
+  )
+})
+
+test_that("age_coarsen_to() treats NA and 'Missing' in 'to' as duplicates", {
+  ans <- age_coarsen_to(c("0-4", NA), c("0-4", NA, "Missing"))
+  expect_identical(levels(ans), c("0-4", "Missing"))
+})
+
+test_that("age_coarsen_to() reads NA values and NA levels of factor 'to' as missing", {
+  to <- factor(c("0-4", NA))
+  expect_identical(levels(age_coarsen_to("0-4", to)), c("0-4", "Missing"))
+  to <- factor(c("0-4", NA), exclude = NULL)
+  expect_identical(levels(age_coarsen_to("0-4", to)), c("0-4", "Missing"))
+  to <- factor(c(NA, "0-4", "Missing"), levels = c("Missing", "0-4"))
+  expect_identical(levels(age_coarsen_to("0-4", to)), c("Missing", "0-4"))
+})
+
+test_that("age_coarsen_to() errors when 'to' spells totals or missing two ways", {
+  expect_error(
+    age_coarsen_to("0-4", c("0-4", "Total", "All ages")),
+    regexp = "two labels for totals"
+  )
+  expect_error(
+    age_coarsen_to("0-4", c("0-4", NA, "Not stated")),
+    regexp = "two labels for missing values"
   )
 })

@@ -2,6 +2,11 @@
 
 - Initial CRAN release.
 
+- `age_coarsen_to()`, `period_coarsen_to()`, and `cohort_coarsen_to()`
+  read `NA` in `to` as a missing value, and give it the level
+  `"Missing"` (previously the level was `NA`). `to` can no longer
+  contain two labels for totals (such as `"Total"` and `"All ages"`)
+  or two for missing values (such as `"Missing"` and `"Not stated"`).
 - New functions `age_set_order_tree()`, `period_set_order_tree()`,
   and `cohort_set_order_tree()` order the levels of labels that form
   a reporting tree, such as census tables with

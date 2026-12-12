@@ -30,7 +30,9 @@ See section \emph{Source-to-target mappings}.
 To use one classification for all of \code{data}, set \code{by} to \code{NULL}.}
 
 \item{interpret_fail}{Action if a label cannot be interpreted:
-\code{"error"} (the default), \code{"warn"}, or \code{"silent"}.}
+\code{"error"} (the default), \code{"warn"}, or \code{"silent"}.
+Labels that can't be interpreted become \code{NA}, which other
+\pkg{agetime} functions read as missing.}
 
 \item{data_arg, to_arg}{For developers. Names of \code{data} and \code{to} used in error and
 warning messages.}

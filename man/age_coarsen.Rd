@@ -24,7 +24,9 @@ open on the right. Optional. See below for details.}
 
 \item{interpret_fail}{Action if element of \code{labels}
 cannot be interpreted. Choices are \code{"error"} (the default),
-\code{"warn"}, and \code{"silent"}.}
+\code{"warn"}, and \code{"silent"}.
+Labels that can't be interpreted become \code{NA}, which other
+\pkg{agetime} functions read as missing.}
 
 \item{x_arg}{For developers. Name of \code{labels} to use in error and warning
 messages. Defaults to the expression supplied for \code{labels}.}

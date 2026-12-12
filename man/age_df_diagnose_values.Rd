@@ -121,7 +121,9 @@ Default is \code{FALSE} (don't check).}
 
 \item{interpret_fail}{Action if element of \code{labels}
 cannot be interpreted. Choices are \code{"error"} (the default),
-\code{"warn"}, and \code{"silent"}.}
+\code{"warn"}, and \code{"silent"}.
+Labels that can't be interpreted become \code{NA}, which other
+\pkg{agetime} functions read as missing.}
 
 \item{data_arg}{For developers. Name of \code{data} used in messages. Defaults to the supplied
 expression. Selected-column messages append the column name.}

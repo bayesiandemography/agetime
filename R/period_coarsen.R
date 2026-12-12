@@ -145,6 +145,8 @@ period_coarsen <- function(labels,
 #' @param interpret_fail Action if an element of `labels` or `to`
 #' cannot be interpreted. Choices are `"error"` (the default),
 #' `"warn"`, and `"silent"`.
+#' Labels that can't be interpreted become `NA`, which other
+#' \pkg{agetime} functions read as missing.
 #' @return Factor with the same length as `labels`.
 #'
 #' @examples

@@ -125,3 +125,31 @@ test_that("to_character_or_factor() errors when labels cannot be coerced", {
     "class <agetime_test_no_as_character>"
   )
 })
+
+test_that("na_to_missing() replaces NA in character vectors", {
+  expect_identical(na_to_missing(c("0-4", NA)), c("0-4", "Missing"))
+  expect_identical(na_to_missing(c("0-4", "5-9")), c("0-4", "5-9"))
+  expect_identical(na_to_missing(character()), character())
+})
+
+test_that("na_to_missing() replaces NA values and NA levels in factors", {
+  expect_identical(
+    na_to_missing(factor(c("0-4", NA))),
+    factor(c("0-4", "Missing"), levels = c("0-4", "Missing"))
+  )
+  expect_identical(
+    na_to_missing(factor(c("0-4", NA), exclude = NULL)),
+    factor(c("0-4", "Missing"), levels = c("0-4", "Missing"))
+  )
+  expect_identical(
+    na_to_missing(factor(c(NA, "Missing"), levels = "Missing")),
+    factor(c("Missing", "Missing"))
+  )
+  x <- factor(c("0-4", "5-9"))
+  expect_identical(na_to_missing(x), x)
+  x <- factor(c("b", NA), levels = c("b", "a"), ordered = TRUE)
+  expect_identical(
+    na_to_missing(x),
+    factor(c("b", "Missing"), levels = c("b", "a", "Missing"), ordered = TRUE)
+  )
+})

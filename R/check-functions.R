@@ -385,14 +385,26 @@ check_coarsen_to_no_overlap <- function(intervals_to, label_type) {
   m <- get_m(intervals_to)
   i_xun_to_xunu <- get_i_xun_to_xunu(intervals_to)
   m_xu <- m[i_xun_to_xunu, , drop = FALSE]
-  is_skip <- get_is_total(intervals_to)[i_xun_to_xunu] |
-    get_is_missing(intervals_to)[i_xun_to_xunu]
+  is_total <- get_is_total(intervals_to)[i_xun_to_xunu]
+  is_missing <- get_is_missing(intervals_to)[i_xun_to_xunu]
+  labels_unique <- get_labels_unique(intervals_to)
+  categories <- list(totals = is_total, "missing values" = is_missing)
+  for (nm in names(categories)) {
+    is_category <- categories[[nm]]
+    if (sum(is_category) > 1L) {
+      labs <- labels_unique[is_category][1:2]
+      abort_msg(c(
+        "{.arg {arg_nm('to')}} has two labels for {nm}, {.val {labs[[1L]]}} and {.val {labs[[2L]]}}.",
+        "*" = "Use one label for {nm} in {.arg {arg_nm('to')}}?"
+      ), call = user_frame())
+    }
+  }
+  is_skip <- is_total | is_missing
   m_overlap <- does_m1_overlap_m2(m1 = m_xu, m2 = m_xu)
   m_overlap[is_skip, ] <- FALSE
   m_overlap[, is_skip] <- FALSE
   m_overlap[row(m_overlap) >= col(m_overlap)] <- FALSE
   if (any(m_overlap, na.rm = TRUE)) {
-    labels_unique <- get_labels_unique(intervals_to)
     i_overlap <- match(TRUE, m_overlap)
     i1 <- row(m_overlap)[[i_overlap]]
     i2 <- col(m_overlap)[[i_overlap]]
