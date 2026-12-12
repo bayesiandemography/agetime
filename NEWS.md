@@ -2,6 +2,13 @@
 
 - Initial CRAN release.
 
+- All functions that read labels now accept interval notation, such
+  as `"[0, 5)"`, `"[85, Inf)"`, or `"(-Inf, 2000)"`, including the
+  output of `age_interval()`, `period_interval()`, and
+  `cohort_interval()`. Brackets are ignored, so `"(0,5]"` is read as
+  `[0, 5)`; when brackets differ from `[a, b)`, a message points out
+  that labels for whole numbers, such as those from `cut()`, may mean
+  something different.
 - New functions `age_set_levels()`, `period_set_levels()`, and
   `cohort_set_levels()` make an existing set of labels the levels of a
   factor, without changing the age groups, periods, or cohorts, so

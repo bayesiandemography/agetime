@@ -112,3 +112,70 @@ label_parser_openright <- function(label) {
   u <- Inf
   c(l, u)
 }
+#' Label Parser Interval
+#'
+#' Reads labels written in interval notation, such as `"[0,5)"`,
+#' `"[85,inf)"`, or `"(-inf,2000)"` (after normalization, which
+#' removes spaces and lowercases `Inf`). Brackets are ignored: all
+#' four bracket forms are read as `[a, b)`. See
+#' `inform_interval_brackets()` for the message given when
+#' brackets differ from `[a, b)`.
+#'
+#' @param label Single label string.
+#' @param allow_openleft Whether the lower limit can be `-inf`.
+#' @returns Length-2 numeric vector, or `NULL`.
+#'
+#' @noRd
+label_parser_interval <- function(label, allow_openleft) {
+  parts <- interval_label_parts(label)
+  if (is.null(parts)) {
+    return(NULL)
+  }
+  l <- parts[["lower"]]
+  u <- parts[["upper"]]
+  if (is.infinite(l) && !allow_openleft) {
+    return(NULL)
+  }
+  if (is.infinite(l) && is.infinite(u)) {
+    return(NULL)
+  }
+  c(l, u)
+}
+
+
+#' Parts of a Label Written in Interval Notation
+#'
+#' @param label Single normalized label string.
+#' @returns `NULL` if `label` is not in interval notation, otherwise
+#' a list with `lower` and `upper` (numeric, possibly infinite) and
+#' `open_lower` and `closed_upper` (logical: does the label use a
+#' round bracket on the left, or a square bracket on the right?).
+#'
+#' @noRd
+interval_label_parts <- function(label) {
+  m <- regexec("^([[(])(-inf|\\d+),(\\d+|inf)([])])$", label, perl = TRUE)
+  mm <- regmatches(label, m)[[1L]]
+  if (length(mm) == 0L) {
+    return(NULL)
+  }
+  lower <- if (mm[[3L]] == "-inf") -Inf else as.double(mm[[3L]])
+  upper <- if (mm[[4L]] == "inf") Inf else as.double(mm[[4L]])
+  list(
+    lower = lower,
+    upper = upper,
+    open_lower = mm[[2L]] == "(",
+    closed_upper = mm[[5L]] == "]"
+  )
+}
+
+
+#' Is a Label Written in Interval Notation?
+#'
+#' @param label Character vector of normalized labels.
+#' @returns Logical vector.
+#'
+#' @noRd
+is_interval_label <- function(label) {
+  !is.na(label) &
+    grepl("^[[(](-inf|\\d+),(\\d+|inf)[])]$", label, perl = TRUE)
+}

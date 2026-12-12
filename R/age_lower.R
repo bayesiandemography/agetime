@@ -23,6 +23,15 @@
 #' no upper limit. `age_interval()` is useful for checking
 #' how labels are being interpreted.
 #'
+#' Age group labels can also be written in interval
+#' notation, as in `"[5, 10)"` or `"[100, Inf)"`. Brackets are
+#' ignored. For instance, `"(5, 10)"` is read as `[5, 10)`, and so
+#' are versions closed on the right, since, in continuous time, the
+#' intervals differ only at their limits. When brackets differ from
+#' `[a, b)`, \pkg{agetime} emits a message, since labels for whole
+#' numbers, such as those created by `cut()`, can mean something
+#' different.
+#'
 #' @param labels Vector of age group labels.
 #' @param interpret_fail Action if element of `labels`
 #' cannot be interpreted. Choices are `"error"` (the default),

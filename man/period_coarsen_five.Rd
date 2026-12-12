@@ -146,6 +146,20 @@ Some examples of open periods:\tabular{ll}{
 
 
 Labels starting with \code{"-"}, such as \code{"-2000"}, are not accepted.
+
+\strong{Interval notation}
+
+Labels can also be written in interval notation, as in
+\code{"[2020, 2025)"} or \code{"(-Inf, 2000)"}, including the output of
+\code{period_interval()}. Labels in interval notation are not
+affected by \code{interpret_single} or \code{interpret_multi}.
+
+Brackets are ignored. For instance, \code{"(2020, 2025)"} is read as
+\verb{[2020, 2025)}, and so are versions closed on the right, since, in
+continuous time, the intervals differ only at their limits.
+When brackets differ from \verb{[a, b)}, \pkg{agetime} emits a
+message, since labels for whole numbers, such as those created
+by \code{cut()}, can mean something different.
 }
 
 \section{The \code{open_left} argument}{

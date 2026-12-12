@@ -564,7 +564,7 @@ cohort_interval(
 
 In interval notation, a square bracket means that the interval includes the limit, and a round bracket means that the interval excludes it. Age `"5-9"`, for instance, is `"[5, 10)"`, which includes people who have reached their 5th birthday but not their 10th. The limit of an open interval is written `-Inf` or `Inf`, as in `"[100, Inf)"`.
 
-The `interval` functions return descriptions of labels, not labels, and other `agetime` functions cannot read them.
+`agetime` functions can read labels written in interval notation, including the output of the `interval` functions. When reading labels, `agetime` ignores brackets, so that `"(5, 10]"` is read as `"[5, 10)"`, with a message: see [Labels created by `cut()`](troubleshooting.html#cut-labels) in Troubleshooting.
 
 ### See Also
 

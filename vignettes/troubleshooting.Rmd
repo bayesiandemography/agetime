@@ -123,6 +123,55 @@ With `"warn"`, you at least get a warning at the point where the `NA`
 is created. With `"silent"`, nothing tells you.
 
 
+## Labels created by `cut()` {#cut-labels}
+
+### Problem
+
+Your labels were created by `cut()`, and `agetime` gives a message
+about reading them.
+
+```{r cut-problem}
+df <- tribble(
+  ~age_years, ~count,
+           3,     10,
+           5,     20,
+           7,     15
+) |>
+  mutate(age = cut(age_years, breaks = c(0, 5, 10)))
+
+df |>
+  mutate(age = age_standard(age))
+```
+
+`cut()` labels its groups using interval notation. By default, the
+groups include their upper limit, so that `"(0,5]"` contains 3 and 5.
+`agetime` reads `"(0,5]"` as `[0, 5)`, and so puts someone aged 5 in
+`"0-4"`.
+
+### Solution
+
+Use `right = FALSE` in `cut()`, so that groups include their lower
+limits.
+
+```{r cut-solution}
+df |>
+  mutate(age = cut(age_years, breaks = c(0, 5, 10), right = FALSE)) |>
+  mutate(age = age_standard(age))
+```
+
+### Discussion
+
+`agetime` treats ages, periods, and cohorts as continuous. In continuous
+time, `"(0,5]"` and `"[0,5)"` differ only at their limits, so `agetime`
+reads all bracket forms as `[a, b)`. With whole numbers, however, the
+bracket forms describe different groups, which is why `agetime` gives a
+message.
+
+### See Also
+
+- Cookbook: [Convert lower limits to age group labels](cookbook.html#lower-limits)
+
+
 ## One-year periods written as ranges
 
 ### Problem

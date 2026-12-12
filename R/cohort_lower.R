@@ -86,6 +86,20 @@
 #'
 #' Labels starting with `"-"`, such as `"-2000"`, are not accepted.
 #'
+#' **Interval notation**
+#'
+#' Labels can also be written in interval notation, as in
+#' `"[2020, 2025)"` or `"(-Inf, 2000)"`, including the output of
+#' `cohort_interval()`. Labels in interval notation are not
+#' affected by `interpret_single` or `interpret_multi`.
+#'
+#' Brackets are ignored. For instance, `"(2020, 2025)"` is read as
+#' `[2020, 2025)`, and so are versions closed on the right, since, in
+#' continuous time, the intervals differ only at their limits.
+#' When brackets differ from `[a, b)`, \pkg{agetime} emits a
+#' message, since labels for whole numbers, such as those created
+#' by `cut()`, can mean something different.
+#'
 #' @param labels Vector of cohort labels.
 #' @param interpret_single How to interpret a label for a single year,
 #' such as `"2020"`. Choices are `"lower"` (the default) and `"upper"`.

@@ -95,6 +95,11 @@ intervals_inner <- function(labels,
     byrow = TRUE,
     dimnames = list(labels_unique_norm_unique, NULL)
   )
+  inform_interval_brackets(
+    labels_norm = labels_unique_norm_unique,
+    labels_orig = labels_orig,
+    label_type = label_type
+  )
   ans <- list(
     labels_unique = labels_unique,
     labels_unique_norm_unique = labels_unique_norm_unique,

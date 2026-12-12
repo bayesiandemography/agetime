@@ -87,6 +87,15 @@ interval notation. For instance, \code{"[5, 10)"}
 includes age 5 but not age 10, and \code{"[100, Inf)"} has
 no upper limit. \code{age_interval()} is useful for checking
 how labels are being interpreted.
+
+Age group labels can also be written in interval
+notation, as in \code{"[5, 10)"} or \code{"[100, Inf)"}. Brackets are
+ignored. For instance, \code{"(5, 10)"} is read as \verb{[5, 10)}, and so
+are versions closed on the right, since, in continuous time, the
+intervals differ only at their limits. When brackets differ from
+\verb{[a, b)}, \pkg{agetime} emits a message, since labels for whole
+numbers, such as those created by \code{cut()}, can mean something
+different.
 }
 \examples{
 labels <- c("5-9", "10-14", "100+")

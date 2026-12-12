@@ -1,6 +1,6 @@
 # Specification: read labels written in interval notation
 
-Status: approved, not implemented.
+Status: approved and implemented.
 Date: 12 December 2026.
 
 ## Purpose
@@ -48,7 +48,7 @@ year, silently.
 
   ```
   Reading "(0,5]" as [0, 5).
-  * If "(0,5]" comes from `cut()` applied to whole numbers, it describes 1 to 5.
+  * For whole numbers, "(0,5]" covers 1 to 5.
   ℹ Use `age_standard()` to convert the labels once, so the message is not repeated?
   ```
 
