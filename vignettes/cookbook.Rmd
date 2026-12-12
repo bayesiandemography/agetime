@@ -709,23 +709,22 @@ df |>
 
 ### Solution
 
-Sort on lower or upper limits.
+Sort on lower limits.
 
 ```{r sort-age-lower}
-df <- tribble(
-  ~age_group, ~count,
-       "5-9",     33,
-       "0-4",      7,
-     "10-14",     15
-)
-
 df |>
-  arrange(age_lower(age_group))
+  arrange(
+    age_lower(age_group)
+  )
 ```
 
 ### Discussion
 
-If you want the variable itself to sort in age order, use `age_set_order()`, `period_set_order()`, or `cohort_set_order()`. See [Create an age variable that sorts properly](#sort-age-permanently).
+If you want to make the sorting behavior permanent, or if you need more careful treatment of ties, missing values, and totals, then use `age_set_order()`, `period_set_order()`, or `cohort_set_order()`.
+
+### See Also
+
+- [Create an age variable that sorts properly](#sort-age-permanently)
 
 
 ## Ensure that all age groups appear in a table {#all-levels}
