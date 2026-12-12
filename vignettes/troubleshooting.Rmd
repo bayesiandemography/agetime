@@ -424,7 +424,7 @@ df |>
 
 ### See Also
 
-- Cookbook: [Include levels that don't appear in the data](cookbook.html#fill-levels)
+- Cookbook: [Ensure that all age groups appear in a table](cookbook.html#all-levels)
 
 
 ## Results are factors, not character vectors

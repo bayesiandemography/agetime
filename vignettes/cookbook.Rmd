@@ -250,7 +250,7 @@ labels_age |>
   - `cohort_is_open_right()`
 
   to identify open intervals.
-- The `coarsen`, `fill`, and `set_order` functions, like the `set_open` functions, always return factors
+- The `coarsen`, `set_levels`, and `set_order` functions, like the `set_open` functions, always return factors.
 
 
 ## Create an age variable that sorts properly {#sort-age-permanently}
@@ -291,67 +291,6 @@ If `labels` is not a factor, `age_set_order()` turns it into one.
 - Use `age_is_missing()` and `age_is_total()` to identify missing values and totals in age labels.
 - Use `period_set_order()` and `cohort_set_order()` to make period and cohort labels sort in the right order.
 - [Order by age when working interactively](#sort-age-interactive)
-
-
-## Ensure that all age groups appear in a table
-
-### Problem
-
-You are building a table, and you want it to show every age group, including age groups with no observations.
-
-### Solution
-
-Generate the full set of labels with
-
-- `age_labels()`,
-- `age_labels_one()`,
-- `age_labels_five()`,
-- `age_labels_ten()`, or
-- `age_labels_life()`,
-
-then join the data on to the set.
-
-```{r skeleton}
-all_ages <- tibble(
-  age = age_labels_five(
-    lower_first = 0,
-    lower_last = 20,
-    open_right = FALSE
-  )
-)
-
-observed <- tibble(
-  age = c("0-4", "10-14"),
-  n = c(30, 25)
-)
-
-all_ages |>
-  left_join(observed, by = "age")
-```
-
-Alternatively, to fill gaps between the age groups in the data, use a `fill` function, then `complete()` from the `tidyr` package.
-
-```{r skeleton-complete}
-library(tidyr)
-
-observed |>
-  mutate(age = age_fill_five(age)) |>
-  complete(age, fill = list(n = 0))
-```
-
-`complete()` sorts character vectors alphabetically, so `age` needs to be a factor, as it is here.
-
-### Discussion
-
-`age_labels_life()` creates the labels used by an abridged life table,
-`"0"`, `"1-4"`, `"5-9"`, `"10-14"`, ...
-
-### See Also
-
-- Periods and cohorts have equivalent `labels` functions.
-- The `fill` functions (e.g. `age_fill_five()`) add intermediate levels to a factor.
-- [Create an age variable that sorts properly](#sort-age-permanently)
-- [Include levels that don't appear in the data](#fill-levels)
 
 
 # Check labels
@@ -549,7 +488,7 @@ The `levels` functions throw an error if `labels` is not a factor. Factor-level 
 
 ### See Also
 
-- [Include levels that don't appear in the data](#fill-levels)
+- [Ensure that all age groups appear in a table](#all-levels)
 
 
 ## See the intervals implied by a set of labels {#see-intervals}
@@ -727,63 +666,71 @@ df |>
 If you want the variable itself to sort in age order, use `age_set_order()`, `period_set_order()`, or `cohort_set_order()`. See [Create an age variable that sorts properly](#sort-age-permanently).
 
 
-## Include levels that don't appear in the data {#fill-levels}
+## Ensure that all age groups appear in a table {#all-levels}
 
 ### Problem
 
-Some age groups, periods, or cohorts don't appear in your data, but you want them to appear in tabulations.
+You are building a table, and you want it to show every age group, including age groups with no observations.
 
-```{r fill-gaps-problem}
+```{r all-levels-problem}
 df <- tibble(
   age = c("0-4", "10-14", "0-4"),
   respondents = c(10, 20, 5)
 )
 
-## misses "5-9"
+## misses "5-9" and "15-19"
 df |>
   count(age, wt = respondents)
 ```
 
 ### Solution
 
-Use one of the `fill` functions such as `age_fill_five()`.
+Create the full set of age groups with a `labels` function, such as `age_labels_five()`, and make it the levels of the age variable with `age_set_levels()`. Then use `.drop = FALSE` in `count()`, so that empty age groups are kept.
 
-```{r fill-gaps-solution}
-df <- tibble(
-  age = c("0-4", "10-14", "0-4"),
-  respondents = c(10, 20, 5)
+```{r all-levels-solution}
+all_ages <- age_labels_five(lower_first = 0, lower_last = 15, open_right = FALSE)
+
+df |>
+  mutate(age = age_set_levels(age, to = all_ages)) |>
+  count(age, wt = respondents, .drop = FALSE)
+```
+
+If your data already have one row per age group, use `complete()` from the `tidyr` package to add rows for the missing age groups.
+
+```{r all-levels-complete}
+library(tidyr)
+
+totals <- tibble(
+  age = c("0-4", "10-14"),
+  respondents = c(15, 20)
 )
 
-## includes 5-9
-df |>
-  mutate(age = age_fill_five(age)) |>
-  count(age, wt = respondents, .drop = FALSE)
+totals |>
+  mutate(age = age_set_levels(age, to = all_ages)) |>
+  complete(age, fill = list(respondents = 0))
 ```
 
 ### Discussion
 
-The `fill` functions change the levels of `labels`, not the values. If `labels` is not a factor, the `fill` functions turn it into one.
+`age_set_levels()` changes the levels of the age variable, not the age groups. If the data contain an age group that is not in `to`, such as `"1-4"` when `to` has five-year age groups, `age_set_levels()` gives an error. To merge age groups, use `age_coarsen_to()`.
 
-Tidyverse functions such as `count()` and `summarise()` drop unused levels by default. If `.drop = FALSE` is not included in the call to `count()`, then the extra level added by `age_fill_five()` does not appear in the results,
-```{r fill-no-drop}
+Tidyverse functions such as `count()` and `summarise()` drop unused levels by default. Without `.drop = FALSE`, the new levels don't appear:
+
+```{r all-levels-no-drop}
 df |>
-  mutate(age = age_fill_five(age)) |>
+  mutate(age = age_set_levels(age, to = all_ages)) |>
   count(age, wt = respondents)
 ```
 
+By default, `complete()` puts `NA` in the new rows. Supply zeros through `fill` only when a missing row really means zero.
+
+`to` can also be a column from another dataset, such as a population table where each age group appears once for each sex. Repeated labels in `to` are ignored.
+
 ### See Also
 
-- The full set of `fill` functions:
-
-|                          |                           |                           |
-|--------------------------|---------------------------|---------------------------|
-| `age_fill()`      | `period_fill()`    | `cohort_fill()`    |
-| `age_fill_one()`  | `period_fill_one()` | `cohort_fill_one()` |
-| `age_fill_five()` | `period_fill_five()` | `cohort_fill_five()` |
-| `age_fill_ten()`  | `period_fill_ten()` | `cohort_fill_ten()` |
-| `age_fill_life()` |                           |                           |
-
-- `age_set_order()`, `period_set_order()`, `cohort_set_order()` put levels in the right order.
+- `period_set_levels()` and `cohort_set_levels()` do the same for periods and cohorts.
+- [Create labels from scratch](#create-labels)
+- [Adopt coarser age groups from another age variable](#recode-into-classification)
 
 
 ## Aggregate to broader age groups
