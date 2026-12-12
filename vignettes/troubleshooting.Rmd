@@ -68,6 +68,58 @@ age_standard(x_clean)
 Case, spaces, and leading zeros are ignored.
 
 
+## Labels that can't be interpreted end up as "Missing"
+
+### Problem
+
+You set `interpret_fail` to `"silent"` to get past labels that `agetime`
+can't interpret. Later, counts for those labels turn up in the
+`"Missing"` category.
+
+```{r silent-problem}
+df <- tibble(
+  age = c("0-4", "5-9", "10+ (a)", "Not stated"),
+  count = c(10, 20, 15, 5)
+)
+
+df_std <- df |>
+  mutate(age = age_standard(age, interpret_fail = "silent"))
+df_std
+
+## the 15 people aged "10+ (a)" are counted as missing
+df_std |>
+  mutate(age = age_coarsen(age, breaks = c(0, 10))) |>
+  count(age, wt = count)
+```
+
+### Solution
+
+Keep the default, `interpret_fail = "error"`, and clean the labels
+before passing them to `agetime`, as described in
+["Can't interpret labels"](#cant-interpret-labels).
+
+```{r silent-solution}
+df_clean <- df
+df_clean$age[df_clean$age == "10+ (a)"] <- "10+"
+
+df_clean |>
+  mutate(age = age_coarsen(age, breaks = c(0, 10))) |>
+  count(age, wt = count)
+```
+
+### Discussion
+
+When `interpret_fail` is `"warn"` or `"silent"`, labels that can't be
+interpreted become `NA`. But `agetime` functions also read `NA` in their
+inputs as a missing value, since that is how empty cells arrive from
+files. Once an `NA` from a label that couldn't be interpreted is passed
+to another function, it can't be told apart from a genuine missing
+value.
+
+With `"warn"`, you at least get a warning at the point where the `NA`
+is created. With `"silent"`, nothing tells you.
+
+
 ## One-year periods written as ranges
 
 ### Problem
