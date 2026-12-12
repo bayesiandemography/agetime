@@ -81,9 +81,12 @@ Your age, period, or cohort labels come in a mix of formats, such as `"5to9"`, `
 Use `age_standard()`, `period_standard()`, or `cohort_standard()`.
 
 ```{r standard}
-df <- tibble(
-  age = c("5to9", "10--14", "100plus", "infants"),
-  count = c(11, 9, 2, 22)
+df <- tribble(
+       ~age, ~count,
+     "5to9",     11,
+   "10--14",      9,
+  "100plus",      2,
+  "infants",     22
 )
 
 df |>
@@ -260,9 +263,11 @@ labels_age |>
 Raw age group labels sort in alphabetical order:
 
 ```{r sort-age-wrong}
-df <- tibble(
-  age = c("10-14", "0-4", "5-9"),
-  count = c(33, 7, 15)
+df <- tribble(
+     ~age, ~count,
+  "10-14",     33,
+    "0-4",      7,
+    "5-9",     15
 )
 
 df |>
@@ -306,8 +311,11 @@ You want to check that a set of labels fulfills conditions such as having no gap
 Use the `df_diagnose_values` functions to report checks on observed labels in a data frame. Use the `df_assert_values` functions to stop a pipeline when a condition is violated.
 
 ```{r validate}
-dat <- tibble(
-  period = c("2020-2025", "2025-2030", "2030-2035")
+dat <- tribble(
+      ~period,
+  "2020-2025",
+  "2025-2030",
+  "2030-2035"
 )
 period_df_diagnose_values(
   dat,
@@ -571,10 +579,12 @@ You want to keep rows from your dataset for certain ages, periods, or cohorts, a
 Filter on lower or upper limits.
 
 ```{r filter-limits}
-df <- tibble(
-  age = c("0-14", "15-64", "65+", "Total"),
-  period = c("2017", "2033", "2050+", "2020-2030"),
-  count = c(100, 200, 50, 350)
+df <- tribble(
+     ~age,     ~period, ~count,
+   "0-14",      "2017",    100,
+  "15-64",      "2033",    200,
+    "65+",     "2050+",     50,
+  "Total", "2020-2030",    350
 )
 
 df |>
@@ -610,9 +620,12 @@ Your dataset includes rows for totals, such as `"All ages"`, which you want to r
 Use `age_is_total()`, `period_is_total()`, or `cohort_is_total()` to identify rows with totals, and then filter.
 
 ```{r drop-totals}
-df <- tibble(
-  age = c("0-14", "15-64", "65+", "All"),
-  count = c(10, 20, 5, 35)
+df <- tribble(
+     ~age, ~count,
+   "0-14",     10,
+  "15-64",     20,
+    "65+",      5,
+    "All",     35
 )
 
 df |>
@@ -639,9 +652,12 @@ Your dataset includes rows where age, period, or cohort is not stated or missing
 Use `age_is_missing()`, `period_is_missing()`, or `cohort_is_missing()` to identify rows with not stated or missing and then filter.
 
 ```{r drop-missing}
-df <- tibble(
-  time = c("2005", "unknown", "2005-2010", NA),
-  count = c(100, 2, 55, 12)
+df <- tribble(
+        ~time, ~count,
+       "2005",    100,
+    "unknown",      2,
+  "2005-2010",     55,
+           NA,     12
 )
 
 df |>
@@ -664,9 +680,11 @@ df |>
 You are exploring a dataset interactively, and you want to sort on age, but the age labels are sorted in alphabetical order.
 
 ```{r sort-age-wrong-interactive}
-df <- tibble(
-  age_group = c("5-9", "0-4", "10-14"),
-  count = c(33, 7, 15)
+df <- tribble(
+  ~age_group, ~count,
+       "5-9",     33,
+       "0-4",      7,
+     "10-14",     15
 )
 
 df |>
@@ -678,9 +696,11 @@ df |>
 Sort on lower or upper limits.
 
 ```{r sort-age-lower}
-df <- tibble(
-  age_group = c("5-9", "0-4", "10-14"),
-  count = c(33, 7, 15)
+df <- tribble(
+  ~age_group, ~count,
+       "5-9",     33,
+       "0-4",      7,
+     "10-14",     15
 )
 
 df |>
@@ -699,9 +719,11 @@ If you want the variable itself to sort in age order, use `age_set_order()`, `pe
 You are building a table, and you want it to show every age group, including age groups with no observations.
 
 ```{r all-levels-problem}
-df <- tibble(
-  age = c("0-4", "10-14", "0-4"),
-  respondents = c(10, 20, 5)
+df <- tribble(
+     ~age, ~respondents,
+    "0-4",           10,
+  "10-14",           20,
+    "0-4",            5
 )
 
 ## misses "5-9" and "15-19"
@@ -726,9 +748,10 @@ If your data already have one row per age group, use `complete()` from the `tidy
 ```{r all-levels-complete}
 library(tidyr)
 
-totals <- tibble(
-  age = c("0-4", "10-14"),
-  respondents = c(15, 20)
+totals <- tribble(
+     ~age, ~respondents,
+    "0-4",           15,
+  "10-14",           20
 )
 
 totals |>
@@ -770,9 +793,15 @@ Your data use one-year age groups, and you want to aggregate to five-year age gr
 Convert to coarser labels, then aggregate.
 
 ```{r coarsen-aggregate}
-deaths <- tibble(
-  age = c("0", "1", "2", "5", "6", "10", "11"),
-  n = c(3, 1, 2, 4, 5, 6, 7)
+deaths <- tribble(
+  ~age, ~n,
+   "0",  3,
+   "1",  1,
+   "2",  2,
+   "5",  4,
+   "6",  5,
+  "10",  6,
+  "11",  7
 )
 deaths
 
@@ -1005,9 +1034,11 @@ Your data use multi-year periods, and you want annual rates.
 Use `period_width()`.
 
 ```{r width}
-df <- tibble(
-  period = c("2010-2020", "2020-2023", "2023-2030"),
-  departures = c(2000, 50, 3000)
+df <- tribble(
+      ~period, ~departures,
+  "2010-2020",        2000,
+  "2020-2023",          50,
+  "2023-2030",        3000
 )
 
 df |>
@@ -1064,10 +1095,12 @@ check_deaths <- function(data, age, by) {
   invisible(data)
 }
 
-deaths <- tibble(
-  age = c("0-4", "5-9", "0-4", "5-9"),
-  sex = c("F", "F", "M", "M"),
-  count = c(3, 1, 4, 2)
+deaths <- tribble(
+   ~age, ~sex, ~count,
+  "0-4",  "F",      3,
+  "5-9",  "F",      1,
+  "0-4",  "M",      4,
+  "5-9",  "M",      2
 )
 ```
 
