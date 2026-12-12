@@ -9,11 +9,13 @@
 #' @return Factor with the same length as `labels`.
 #'
 #' @seealso
-#' - [period_set_open_left()] Specify period open on left
-#' - [period_set_open_right()] Specify period open on right
-#' - [cohort_set_open_left()] Specify cohort open on left
-#' - [cohort_set_open_right()] Specify cohort open on right
-#' - [age_is_open_right()] Identify age groups open on right
+#' Related age functions
+#' - [age_is_open_right()]: Find age groups with no upper limit.
+#' - [age_coarsen()]: Coarsen to age groups defined by break points.
+#'
+#' Period and cohort versions
+#' - [period_set_open_left()], [period_set_open_right()]
+#' - [cohort_set_open_left()], [cohort_set_open_right()]
 #'
 #' @examples
 #' labels <- c("20-24", "80-84", "100+")
@@ -21,7 +23,6 @@
 #' age_set_open_right(labels, at = 50)
 #' age_set_open_right(c("0-4", "60-64"), at = 70)
 #' @export
-#' @template x-arg-call
 
 age_set_open_right <- function(labels,
                                   at,

@@ -25,8 +25,15 @@
 #' existing levels.
 #'
 #' @seealso
-#' - [period_extend()] Period equivalent of `age_extend()`
-#' - [cohort_extend()] Cohort equivalent of `age_extend()`
+#' Related age functions
+#' - [age_set_levels()]: Use an existing set of labels as levels, without
+#'   changing age groups.
+#' - [age_labels()], [age_labels_one()], [age_labels_five()],
+#'   [age_labels_ten()], [age_labels_life()]: Create age group labels.
+#'
+#' Period and cohort versions
+#' - [period_extend()]
+#' - [cohort_extend()]
 #'
 #' @examples
 #' labels <- c("0-4", "5-9")
@@ -34,7 +41,6 @@
 #' age_extend(labels, n = 2, width = 10)
 #' age_extend(labels, n = 2, include_labels = FALSE)
 #' @export
-#' @template x-arg-call
 
 # When length(labels) == 0, throws an error (no interval to extend from).
 age_extend <- function(labels,

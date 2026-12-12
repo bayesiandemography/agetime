@@ -67,18 +67,15 @@ and \code{"below_upper"}. See below for details.}
 
 \item{interpret_fail}{Action if element of \code{labels}
 cannot be interpreted. Choices are \code{"error"} (the default),
-\code{"warn"}, and \code{"silent"}.}
+\code{"warn"}, and \code{"silent"}.
+Labels that can't be interpreted become \code{NA}, which other
+\pkg{agetime} functions read as missing.}
 
-\item{x_arg}{Name of \code{labels} to use in error and warning
-messages. Defaults to the expression supplied for \code{labels}.
-A function that calls this function can supply its own name,
-such as \code{"data$age"}.}
+\item{x_arg}{For developers. Name of \code{labels} to use in error and warning
+messages. Defaults to the expression supplied for \code{labels}.}
 
-\item{call}{Execution environment of the function to name
-in error and warning messages. The default is this function
-itself. A function that calls this function can supply
-\code{call = rlang::current_env()}, so that messages name it
-instead.}
+\item{call}{For developers. Environment of the function to name
+in error and warning messages.}
 }
 \value{
 \code{cohort_interval()} returns a character vector,
@@ -87,7 +84,7 @@ The result has the same length as \code{labels}.
 If \code{labels} has names, the result has the same names.
 }
 \description{
-Calculate lower limits, upper limits,
+Derive lower limits, upper limits,
 widths, midpoints, and intervals from cohort labels.
 }
 \details{
@@ -96,11 +93,12 @@ to filter on cohorts.
 See below for examples.
 
 \code{cohort_mid()} assigns open cohorts (e.g., \code{"<2000"})
-honorary midpoints, which are useful for plotting.
-An interval that is open on the right gets a midpoint
-half the width of the closed cohort with the highest lower limit,
-and an interval that is open on the left gets a midpoint
-half the width of the closed cohort with the lowest upper limit.
+honorary midpoints.
+An interval that is open on the right is treated as having
+the same width as the closed cohort with the highest lower limit,
+and an interval that is open on the left is treated as having
+the same width as the closed cohort with the lowest upper limit.
+Honorary midpoints are useful for plotting.
 
 \code{cohort_interval()} describes each cohort using
 interval notation. For instance, \code{"[2020, 2025)"}
@@ -229,16 +227,16 @@ cohorts <- c(parents = "1960-1970", children = "1990-2000")
 cohort_lower(cohorts)
 }
 \seealso{
+Related cohort functions
 \itemize{
-\item \code{\link[=age_lower]{age_lower()}} Age equivalent of \code{cohort_lower()}
-\item \code{\link[=age_upper]{age_upper()}} Age equivalent of \code{cohort_upper()}
-\item \code{\link[=age_mid]{age_mid()}} Age equivalent of \code{cohort_mid()}
-\item \code{\link[=age_width]{age_width()}} Age equivalent of \code{cohort_width()}
-\item \code{\link[=age_interval]{age_interval()}} Age equivalent of \code{cohort_interval()}
-\item \code{\link[=period_lower]{period_lower()}} Period equivalent of \code{cohort_lower()}
-\item \code{\link[=period_upper]{period_upper()}} Period equivalent of \code{cohort_upper()}
-\item \code{\link[=period_mid]{period_mid()}} Period equivalent of \code{cohort_mid()}
-\item \code{\link[=period_width]{period_width()}} Period equivalent of \code{cohort_width()}
-\item \code{\link[=period_interval]{period_interval()}} Period equivalent of \code{cohort_interval()}
+\item \code{\link[=cohort_set_order]{cohort_set_order()}}: Order cohorts by lower limit.
+}
+
+Age and period versions
+\itemize{
+\item \code{\link[=age_lower]{age_lower()}}, \code{\link[=age_mid]{age_mid()}}, \code{\link[=age_upper]{age_upper()}}, \code{\link[=age_width]{age_width()}},
+\code{\link[=age_interval]{age_interval()}}
+\item \code{\link[=period_lower]{period_lower()}}, \code{\link[=period_mid]{period_mid()}}, \code{\link[=period_upper]{period_upper()}},
+\code{\link[=period_width]{period_width()}}, \code{\link[=period_interval]{period_interval()}}
 }
 }

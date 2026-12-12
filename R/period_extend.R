@@ -27,8 +27,15 @@
 #' existing levels.
 #'
 #' @seealso
-#' - [age_extend()] Age equivalent of `period_extend()`
-#' - [cohort_extend()] Cohort equivalent of `period_extend()`
+#' Related period functions
+#' - [period_set_levels()]: Use an existing set of labels as levels, without
+#'   changing periods.
+#' - [period_labels()], [period_labels_one()], [period_labels_five()],
+#'   [period_labels_ten()]: Create period labels.
+#'
+#' Age and cohort versions
+#' - [age_extend()]
+#' - [cohort_extend()]
 #'
 #' @examples
 #' labels <- c("2020-2025", "2025-2030")
@@ -36,7 +43,6 @@
 #' period_extend(labels, n = 2, width = 10)
 #' period_extend(labels, n = 2, include_labels = FALSE)
 #' @export
-#' @template x-arg-call
 
 # When length(labels) == 0, throws an error (no interval to extend from).
 period_extend <- function(labels,

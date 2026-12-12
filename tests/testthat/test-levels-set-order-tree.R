@@ -115,13 +115,26 @@ test_that("age_set_order_tree() error lists at most three pairs", {
   )
 })
 
-test_that("age_set_order_tree() throws error with totals", {
+test_that("age_set_order_tree() puts totals last, after missing values", {
+  ans <- age_set_order_tree(c("Total", "0-4", "Missing", "5+", "0+"))
+  expect_identical(levels(ans), c("0-4", "5+", "0+", "Missing", "Total"))
+  expect_identical(as.character(ans), c("Total", "0-4", "Missing", "5+", "0+"))
+})
+
+test_that("age_set_order_tree() keeps several totals in order of appearance", {
+  ans <- age_set_order_tree(c("all", "0-4", "Total", "5+"))
+  expect_identical(levels(ans), c("0-4", "5+", "all", "Total"))
+})
+
+test_that("age_set_order_tree() puts totals after unparsed labels", {
+  ans <- age_set_order_tree(c("Total", "wrong", "0-4", NA),
+                            interpret_fail = "silent")
+  expect_identical(levels(ans), c("0-4", "wrong", NA, "Total"))
+})
+
+test_that("age_set_order_tree() ignores totals in check for nesting", {
   expect_snapshot(
-    age_set_order_tree(c("0-4", "5+", "Total")),
-    error = TRUE
-  )
-  expect_snapshot(
-    age_set_order_tree(c("0-4", "Total", "all")),
+    age_set_order_tree(c("0-9", "5-14", "Total")),
     error = TRUE
   )
 })
@@ -159,8 +172,13 @@ test_that("period_set_order_tree() and cohort_set_order_tree() throw errors", {
     period_set_order_tree(c("2000-2010", "2005-2015"), interpret_multi = "at_upper"),
     error = TRUE
   )
-  expect_snapshot(
-    cohort_set_order_tree(c("1950-1960", "Total"), interpret_multi = "at_upper"),
-    error = TRUE
-  )
+})
+
+test_that("period_set_order_tree() and cohort_set_order_tree() put totals last", {
+  ans <- period_set_order_tree(c("Total", "2000-2010", "2000-2005", "2005-2010"),
+                               interpret_multi = "at_upper")
+  expect_identical(levels(ans), c("2000-2005", "2005-2010", "2000-2010", "Total"))
+  ans <- cohort_set_order_tree(c("1950-1960", "Total", "Missing"),
+                               interpret_multi = "at_upper")
+  expect_identical(levels(ans), c("1950-1960", "Missing", "Total"))
 })

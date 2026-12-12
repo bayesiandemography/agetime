@@ -16,18 +16,15 @@ age_is_subtotal(
 
 \item{interpret_fail}{Action if element of \code{labels}
 cannot be interpreted. Choices are \code{"error"} (the default),
-\code{"warn"}, and \code{"silent"}.}
+\code{"warn"}, and \code{"silent"}.
+Labels that can't be interpreted become \code{NA}, which other
+\pkg{agetime} functions read as missing.}
 
-\item{x_arg}{Name of \code{labels} to use in error and warning
-messages. Defaults to the expression supplied for \code{labels}.
-A function that calls this function can supply its own name,
-such as \code{"data$age"}.}
+\item{x_arg}{For developers. Name of \code{labels} to use in error and warning
+messages. Defaults to the expression supplied for \code{labels}.}
 
-\item{call}{Execution environment of the function to name
-in error and warning messages. The default is this function
-itself. A function that calls this function can supply
-\code{call = rlang::current_env()}, so that messages name it
-instead.}
+\item{call}{For developers. Environment of the function to name
+in error and warning messages.}
 }
 \value{
 Logical vector with the same length as \code{labels}.
@@ -44,6 +41,9 @@ intervals of two or more other labels in the same set. For example, in
 
 Subtotals are distinct from grand total labels such as \code{"Total"} or \code{"All"},
 which are identified by \code{\link[=age_is_total]{age_is_total()}}.
+
+In a \link[=reporting_trees]{reporting tree}, subtotals are the labels
+between the root and the leaves.
 
 If \code{labels} is a factor, unused levels are ignored.
 }
@@ -79,11 +79,20 @@ df |>
   filter(!age_is_subtotal(age))
 }
 \seealso{
+Related age functions
 \itemize{
-\item \code{\link[=period_is_subtotal]{period_is_subtotal()}} Period equivalent of \code{age_is_subtotal()}
-\item \code{\link[=cohort_is_subtotal]{cohort_is_subtotal()}} Cohort equivalent of \code{age_is_subtotal()}
-\item \code{\link[=age_is_total]{age_is_total()}} Identify grand totals
-\item \code{\link[=age_is_missing]{age_is_missing()}} Identify missing age group labels
-\item \code{\link[=age_is_open_right]{age_is_open_right()}} Identify age groups open on right
+\item \code{\link[=age_is_total]{age_is_total()}}: Find labels for totals.
+\item \code{\link[=age_is_missing]{age_is_missing()}}: Find labels for missing values.
+\item \code{\link[=age_is_open_right]{age_is_open_right()}}: Find age groups with no upper limit.
+\item \code{\link[=age_diagnose_levels]{age_diagnose_levels()}}, \code{\link[=age_assert_levels]{age_assert_levels()}}: Check the levels of
+a factor, including unused levels.
+\item \code{\link[=age_df_diagnose_values]{age_df_diagnose_values()}}, \code{\link[=age_df_assert_values]{age_df_assert_values()}}: Check age
+labels in a data frame column, optionally within groups.
+}
+
+Period and cohort versions
+\itemize{
+\item \code{\link[=period_is_subtotal]{period_is_subtotal()}}
+\item \code{\link[=cohort_is_subtotal]{cohort_is_subtotal()}}
 }
 }

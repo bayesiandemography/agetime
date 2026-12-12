@@ -48,18 +48,15 @@ age_interval(
 
 \item{interpret_fail}{Action if element of \code{labels}
 cannot be interpreted. Choices are \code{"error"} (the default),
-\code{"warn"}, and \code{"silent"}.}
+\code{"warn"}, and \code{"silent"}.
+Labels that can't be interpreted become \code{NA}, which other
+\pkg{agetime} functions read as missing.}
 
-\item{x_arg}{Name of \code{labels} to use in error and warning
-messages. Defaults to the expression supplied for \code{labels}.
-A function that calls this function can supply its own name,
-such as \code{"data$age"}.}
+\item{x_arg}{For developers. Name of \code{labels} to use in error and warning
+messages. Defaults to the expression supplied for \code{labels}.}
 
-\item{call}{Execution environment of the function to name
-in error and warning messages. The default is this function
-itself. A function that calls this function can supply
-\code{call = rlang::current_env()}, so that messages name it
-instead.}
+\item{call}{For developers. Environment of the function to name
+in error and warning messages.}
 }
 \value{
 \code{age_interval()} returns a character vector,
@@ -68,7 +65,7 @@ The result has the same length as \code{labels}.
 If \code{labels} has names, the result has the same names.
 }
 \description{
-Calculate lower limits, upper limits,
+Derive lower limits, upper limits,
 widths, midpoints, and intervals from age group labels.
 }
 \details{
@@ -76,13 +73,14 @@ Lower and upper limits can be used
 to filter on age. See below for examples.
 
 \code{age_mid()} assigns open age groups (e.g., \code{"100+"})
-honorary midpoints, which are useful for plotting.
-An open age group gets a midpoint half the width of the
+honorary midpoints.
+An open age group is treated as having the same width as the
 closed age group with the highest lower limit, so that,
 for instance, the midpoint of \code{"100+"} is \code{102.5} when
 the other age groups are five-year groups.
 If \code{labels} has no closed age groups, \code{age_mid()}
 throws an error.
+Honorary midpoints are useful for plotting.
 
 \code{age_interval()} describes each age group using
 interval notation. For instance, \code{"[5, 10)"}
@@ -124,8 +122,16 @@ pop <- c(young = "0-14", working = "15-64", old = "65+")
 age_lower(pop)
 }
 \seealso{
+Related age functions
 \itemize{
-\item \code{\link[=period_lower]{period_lower()}} Period equivalent of \code{age_lower()}
-\item \code{\link[=cohort_lower]{cohort_lower()}} Cohort equivalent of \code{age_lower()}
+\item \code{\link[=age_set_order]{age_set_order()}}: Order age groups by lower limit.
+}
+
+Period and cohort versions
+\itemize{
+\item \code{\link[=period_lower]{period_lower()}}, \code{\link[=period_mid]{period_mid()}}, \code{\link[=period_upper]{period_upper()}},
+\code{\link[=period_width]{period_width()}}, \code{\link[=period_interval]{period_interval()}}
+\item \code{\link[=cohort_lower]{cohort_lower()}}, \code{\link[=cohort_mid]{cohort_mid()}}, \code{\link[=cohort_upper]{cohort_upper()}},
+\code{\link[=cohort_width]{cohort_width()}}, \code{\link[=cohort_interval]{cohort_interval()}}
 }
 }

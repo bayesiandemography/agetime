@@ -8,11 +8,18 @@
 #' If `labels` has names, the result has the same names.
 #'
 #' @seealso
-#' - [period_is_total()] Period equivalent of `age_is_total()`
-#' - [cohort_is_total()] Cohort equivalent of `age_is_total()`
-#' - [age_is_subtotal()] Identify subtotals
-#' - [age_is_missing()] Identify missing age group labels
-#' - [age_is_open_right()] Identify age groups open on right
+#' Related age functions
+#' - [age_is_subtotal()]: Find labels for subtotals.
+#' - [age_is_missing()]: Find labels for missing values.
+#' - [age_is_open_right()]: Find age groups with no upper limit.
+#' - [age_diagnose_levels()], [age_assert_levels()]: Check the levels of
+#'   a factor, including unused levels.
+#' - [age_df_diagnose_values()], [age_df_assert_values()]: Check age
+#'   labels in a data frame column, optionally within groups.
+#'
+#' Period and cohort versions
+#' - [period_is_total()]
+#' - [cohort_is_total()]
 #'
 #' @examples
 #' labels <- c("0-4", "5-9", "0-64", "Total")
@@ -31,7 +38,6 @@
 #' df |>
 #'   filter(!age_is_total(age))
 #' @export
-#' @template x-arg-call
 
 # When length(labels) == 0, returns logical(0).
 age_is_total <- function(labels,
@@ -61,16 +67,23 @@ age_is_total <- function(labels,
 #' If `labels` has names, the result has the same names.
 #'
 #' @seealso
-#' - [period_is_missing()] Period equivalent of `age_is_missing()`
-#' - [cohort_is_missing()] Cohort equivalent of `age_is_missing()`
-#' - [age_is_total()] Identify totals for age groups
-#' - [age_is_open_right()] Identify age groups open on right
+#' Related age functions
+#' - [age_is_total()]: Find labels for totals.
+#' - [age_is_subtotal()]: Find labels for subtotals.
+#' - [age_is_open_right()]: Find age groups with no upper limit.
+#' - [age_diagnose_levels()], [age_assert_levels()]: Check the levels of
+#'   a factor, including unused levels.
+#' - [age_df_diagnose_values()], [age_df_assert_values()]: Check age
+#'   labels in a data frame column, optionally within groups.
+#'
+#' Period and cohort versions
+#' - [period_is_missing()]
+#' - [cohort_is_missing()]
 #'
 #' @examples
 #' labels <- c("0-4", NA, "not stated", "Total", "missing")
 #' age_is_missing(labels)
 #' @export
-#' @template x-arg-call
 
 # When length(labels) == 0, returns logical(0).
 age_is_missing <- function(labels,
@@ -99,19 +112,25 @@ age_is_missing <- function(labels,
 #' If `labels` has names, the result has the same names.
 #'
 #' @seealso
-#' - [cohort_is_open_left()] Identify cohorts open on left
-#' - [cohort_is_open_right()] Identify cohorts open on right
-#' - [period_is_open_left()] Identify periods open on left
-#' - [period_is_open_right()] Identify periods open on right
-#' - [age_is_total()] Identify totals for age groups
-#' - [age_is_missing()] Identify missing age group labels
-#' - [age_set_open_right()] Specify age group open on right
+#' Related age functions
+#' - [age_is_total()]: Find labels for totals.
+#' - [age_is_subtotal()]: Find labels for subtotals.
+#' - [age_is_missing()]: Find labels for missing values.
+#' - [age_set_open_right()]: Create an open age group, merging age
+#'   groups where needed.
+#' - [age_diagnose_levels()], [age_assert_levels()]: Check the levels of
+#'   a factor, including unused levels.
+#' - [age_df_diagnose_values()], [age_df_assert_values()]: Check age
+#'   labels in a data frame column, optionally within groups.
+#'
+#' Period and cohort versions
+#' - [period_is_open_left()], [period_is_open_right()]
+#' - [cohort_is_open_left()], [cohort_is_open_right()]
 #'
 #' @examples
 #' labels <- c("20+", "infant", "100+", "60to79", "80 years or more")
 #' age_is_open_right(labels)
 #' @export
-#' @template x-arg-call
 
 # When length(labels) == 0, returns logical(0).
 age_is_open_right <- function(labels,

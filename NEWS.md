@@ -2,14 +2,28 @@
 
 - Initial CRAN release.
 
+- New functions `age_set_levels()`, `period_set_levels()`, and
+  `cohort_set_levels()` make an existing set of labels the levels of a
+  factor, without changing the age groups, periods, or cohorts, so
+  that tables show categories with no observations.
+- The `fill` functions (`age_fill()`, `age_fill_one()`, `age_fill_five()`,
+  `age_fill_ten()`, `age_fill_life()`, and their period and cohort
+  versions) have been removed. They took the range of levels from the
+  data, so they could not add categories beyond the highest or lowest
+  observed one. Use the `set_levels` functions with a `labels`
+  function, as in `age_set_levels(age, age_labels_five(0, 85))`.
+- `age_coarsen_to()`, `period_coarsen_to()`, and `cohort_coarsen_to()`
+  read `NA` in `to` as a missing value, and give it the level
+  `"Missing"` (previously the level was `NA`). `to` can no longer
+  contain two labels for totals (such as `"Total"` and `"All ages"`)
+  or two for missing values (such as `"Missing"` and `"Not stated"`).
 - New functions `age_set_order_tree()`, `period_set_order_tree()`,
   and `cohort_set_order_tree()` order the levels of labels that form
   a reporting tree, such as census tables with
   detailed ages, broad ages, and age not stated. Levels are ordered
   as leaves (by lower limit), then broader groups (each after the
-  groups inside it), then missing values. Leaves can lie at different
-  depths. Overlapping labels that do not nest, and totals, are
-  errors.
+  groups inside it), then missing values, then totals. Leaves can lie
+  at different depths. Overlapping labels that do not nest are errors.
 - The diagnose and assert functions for ages, periods, and cohorts
   (for instance `age_diagnose_values()` and `age_assert_levels()`)
   have a new condition, `valid_tree`, which checks that labels form a
@@ -25,7 +39,7 @@
   including errors from parsing labels, name that function instead.
   agetime now imports rlang (previously an indirect dependency).
 - All functions that take labels (for instance `age_lower()`,
-  `age_coarsen_to()`, `age_fill()`, and `period_set_open_left()`)
+  `age_coarsen_to()`, `age_set_order()`, and `period_set_open_left()`)
   now have arguments `x_arg` and `call`, like the assert functions,
   so that they can be used inside other functions. `x_arg` names the
   labels in error and warning messages, and defaults to the

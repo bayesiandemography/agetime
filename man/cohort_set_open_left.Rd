@@ -43,18 +43,15 @@ and \code{"below_upper"}. See below for details.}
 
 \item{interpret_fail}{Action if element of \code{labels}
 cannot be interpreted. Choices are \code{"error"} (the default),
-\code{"warn"}, and \code{"silent"}.}
+\code{"warn"}, and \code{"silent"}.
+Labels that can't be interpreted become \code{NA}, which other
+\pkg{agetime} functions read as missing.}
 
-\item{x_arg}{Name of \code{labels} to use in error and warning
-messages. Defaults to the expression supplied for \code{labels}.
-A function that calls this function can supply its own name,
-such as \code{"data$age"}.}
+\item{x_arg}{For developers. Name of \code{labels} to use in error and warning
+messages. Defaults to the expression supplied for \code{labels}.}
 
-\item{call}{Execution environment of the function to name
-in error and warning messages. The default is this function
-itself. A function that calls this function can supply
-\code{call = rlang::current_env()}, so that messages name it
-instead.}
+\item{call}{For developers. Environment of the function to name
+in error and warning messages.}
 }
 \value{
 Factor with the same length as \code{labels}.
@@ -143,11 +140,16 @@ labels <- c("2020-2025", "2025-2030", "2030")
 cohort_set_open_right(labels, at = 2030)
 }
 \seealso{
+Related cohort functions
 \itemize{
-\item \code{\link[=age_set_open_right]{age_set_open_right()}} Specify age group open on right
-\item \code{\link[=period_set_open_left]{period_set_open_left()}} Specify period open on left
-\item \code{\link[=period_set_open_right]{period_set_open_right()}} Specify period open on right
-\item \code{\link[=cohort_is_open_left]{cohort_is_open_left()}} Identify cohorts open on left
-\item \code{\link[=cohort_is_open_right]{cohort_is_open_right()}} Identify cohorts open on right
+\item \code{\link[=cohort_is_open_left]{cohort_is_open_left()}}, \code{\link[=cohort_is_open_right]{cohort_is_open_right()}}: Find cohorts
+that are open on the left or right.
+\item \code{\link[=cohort_coarsen]{cohort_coarsen()}}: Coarsen to cohorts defined by break points.
+}
+
+Age and period versions
+\itemize{
+\item \code{\link[=age_set_open_right]{age_set_open_right()}}
+\item \code{\link[=period_set_open_left]{period_set_open_left()}}, \code{\link[=period_set_open_right]{period_set_open_right()}}
 }
 }

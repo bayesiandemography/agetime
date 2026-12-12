@@ -10,12 +10,19 @@
 #' If `labels` has names, the result has the same names.
 #'
 #' @seealso
-#' - [cohort_is_open_left()] Identify cohorts open on left
-#' - [cohort_is_open_right()] Identify cohorts open on right
-#' - [age_is_total()] Age equivalent of `cohort_is_total()`
-#' - [period_is_total()] Period equivalent of `cohort_is_total()`
-#' - [cohort_is_subtotal()] Identify subtotals
-#' - [cohort_is_missing()] Identify missing cohort labels
+#' Related cohort functions
+#' - [cohort_is_subtotal()]: Find labels for subtotals.
+#' - [cohort_is_missing()]: Find labels for missing values.
+#' - [cohort_is_open_left()], [cohort_is_open_right()]: Find cohorts
+#'   that are open on the left or right.
+#' - [cohort_diagnose_levels()], [cohort_assert_levels()]: Check the
+#'   levels of a factor, including unused levels.
+#' - [cohort_df_diagnose_values()], [cohort_df_assert_values()]: Check
+#'   cohort labels in a data frame column, optionally within groups.
+#'
+#' Age and period versions
+#' - [age_is_total()]
+#' - [period_is_total()]
 #'
 #' @examples
 #' labels <- c("2020-2025", "2025-2030", "2020-2035", "Total")
@@ -34,7 +41,6 @@
 #' df |>
 #'   filter(!cohort_is_total(cohort))
 #' @export
-#' @template x-arg-call
 
 # When length(labels) == 0, returns logical(0).
 cohort_is_total <- function(labels,
@@ -68,17 +74,24 @@ cohort_is_total <- function(labels,
 #' If `labels` has names, the result has the same names.
 #'
 #' @seealso
-#' - [age_is_missing()] Age equivalent of `cohort_is_missing()`
-#' - [period_is_missing()] Period equivalent of `cohort_is_missing()`
-#' - [cohort_is_total()] Identify cohort totals
-#' - [cohort_is_open_left()] Identify cohorts open on left
-#' - [cohort_is_open_right()] Identify cohorts open on right
+#' Related cohort functions
+#' - [cohort_is_total()]: Find labels for totals.
+#' - [cohort_is_subtotal()]: Find labels for subtotals.
+#' - [cohort_is_open_left()], [cohort_is_open_right()]: Find cohorts
+#'   that are open on the left or right.
+#' - [cohort_diagnose_levels()], [cohort_assert_levels()]: Check the
+#'   levels of a factor, including unused levels.
+#' - [cohort_df_diagnose_values()], [cohort_df_assert_values()]: Check
+#'   cohort labels in a data frame column, optionally within groups.
+#'
+#' Age and period versions
+#' - [age_is_missing()]
+#' - [period_is_missing()]
 #'
 #' @examples
 #' labels <- c("2020-2025", NA, "not stated", "Total", "missing")
 #' cohort_is_missing(labels)
 #' @export
-#' @template x-arg-call
 
 # When length(labels) == 0, returns logical(0).
 cohort_is_missing <- function(labels,
@@ -124,20 +137,26 @@ cohort_is_missing <- function(labels,
 #' If `labels` has names, the result has the same names.
 #'
 #' @seealso
-#' - [age_is_open_right()] Identify age groups open on right
-#' - [period_is_open_left()] Identify periods open on left
-#' - [period_is_open_right()] Identify periods open on right
-#' - [cohort_is_total()] Identify cohort totals
-#' - [cohort_is_missing()] Identify missing cohort labels
-#' - [cohort_set_open_left()] Specify cohort open on left
-#' - [cohort_set_open_right()] Specify cohort open on right
+#' Related cohort functions
+#' - [cohort_is_total()]: Find labels for totals.
+#' - [cohort_is_subtotal()]: Find labels for subtotals.
+#' - [cohort_is_missing()]: Find labels for missing values.
+#' - [cohort_set_open_left()], [cohort_set_open_right()]: Create an open
+#'   cohort, merging cohorts where needed.
+#' - [cohort_diagnose_levels()], [cohort_assert_levels()]: Check the
+#'   levels of a factor, including unused levels.
+#' - [cohort_df_diagnose_values()], [cohort_df_assert_values()]: Check
+#'   cohort labels in a data frame column, optionally within groups.
+#'
+#' Age and period versions
+#' - [age_is_open_right()]
+#' - [period_is_open_left()], [period_is_open_right()]
 #'
 #' @examples
 #' labels <- c("2020", "<1900", "2040-2050", "1900 or less", "2030+")
 #' cohort_is_open_left(labels)
 #' cohort_is_open_right(labels)
 #' @export
-#' @template x-arg-call
 
 # When length(labels) == 0, returns logical(0).
 cohort_is_open_left <- function(labels,

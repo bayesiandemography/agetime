@@ -1,7 +1,6 @@
 #' Create Cohort Labels for a Reporting Tree
 #'
-#' Create labels for a reporting tree, in which records are
-#' tabulated at different levels of detail: detailed cohorts,
+#' Create labels for a [reporting tree][reporting_trees]: detailed cohorts,
 #' broader cohorts, and, optionally, cohort not stated.
 #'
 #' The most detailed cohorts (the leaves of the tree) are
@@ -9,7 +8,6 @@
 #' [cohort_labels()]. Broader cohorts are supplied through `nodes`,
 #' as ordinary cohort labels. Broader cohorts can be given
 #' in any order, and can nest to any depth.
-#' Leaves do not need to be the same distance from the root.
 #'
 #' Labels in `nodes` are interpreted using the same rules as
 #' are used to format the leaves, as set by `format_single` and
@@ -48,12 +46,14 @@
 #' @return Character vector.
 #'
 #' @seealso
-#' - [cohort_labels()] Create labels without broad cohorts
-#' - [cohort_set_order_tree()] Order existing labels as a tree
-#' - [cohort_diagnose_values()] Check labels, including with
-#'   `valid_tree = TRUE`
-#' - [age_labels_tree()] Age equivalent of `cohort_labels_tree()`
-#' - [period_labels_tree()] Period equivalent of `cohort_labels_tree()`
+#' Related cohort functions
+#' - [cohort_labels()], [cohort_labels_one()], [cohort_labels_five()],
+#'   [cohort_labels_ten()]: Create cohort labels.
+#' - [cohort_set_order_tree()]: Order labels as a reporting tree.
+#'
+#' Age and period versions
+#' - [age_labels_tree()]
+#' - [period_labels_tree()]
 #'
 #' @examples
 #' ## year of birth: 10-year cohorts, a broad group

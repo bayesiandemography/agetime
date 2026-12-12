@@ -67,18 +67,15 @@ and \code{"below_upper"}. See below for details.}
 
 \item{interpret_fail}{Action if element of \code{labels}
 cannot be interpreted. Choices are \code{"error"} (the default),
-\code{"warn"}, and \code{"silent"}.}
+\code{"warn"}, and \code{"silent"}.
+Labels that can't be interpreted become \code{NA}, which other
+\pkg{agetime} functions read as missing.}
 
-\item{x_arg}{Name of \code{labels} to use in error and warning
-messages. Defaults to the expression supplied for \code{labels}.
-A function that calls this function can supply its own name,
-such as \code{"data$age"}.}
+\item{x_arg}{For developers. Name of \code{labels} to use in error and warning
+messages. Defaults to the expression supplied for \code{labels}.}
 
-\item{call}{Execution environment of the function to name
-in error and warning messages. The default is this function
-itself. A function that calls this function can supply
-\code{call = rlang::current_env()}, so that messages name it
-instead.}
+\item{call}{For developers. Environment of the function to name
+in error and warning messages.}
 }
 \value{
 \code{period_interval()} returns a character vector,
@@ -87,7 +84,7 @@ The result has the same length as \code{labels}.
 If \code{labels} has names, the result has the same names.
 }
 \description{
-Calculate lower limits, upper limits,
+Derive lower limits, upper limits,
 widths, midpoints, and intervals from period labels.
 }
 \details{
@@ -96,11 +93,12 @@ to filter on periods.
 See below for examples.
 
 \code{period_mid()} assigns open periods (e.g., \code{"2025+"})
-honorary midpoints, which are useful for plotting.
-An interval that is open on the right gets a midpoint
-half the width of the closed period with the highest lower limit,
-and an interval that is open on the left gets a midpoint
-half the width of the closed period with the lowest upper limit.
+honorary midpoints.
+An interval that is open on the right is treated as having
+the same width as the closed period with the highest lower limit,
+and an interval that is open on the left is treated as having
+the same width as the closed period with the lowest upper limit.
+Honorary midpoints are useful for plotting.
 
 \code{period_interval()} describes each period using
 interval notation. For instance, \code{"[2020, 2025)"}
@@ -231,16 +229,16 @@ periods <- c(base = "2020", forecast = "2025-2030")
 period_lower(periods)
 }
 \seealso{
+Related period functions
 \itemize{
-\item \code{\link[=age_lower]{age_lower()}} Age equivalent of \code{period_lower()}
-\item \code{\link[=age_upper]{age_upper()}} Age equivalent of \code{period_upper()}
-\item \code{\link[=age_mid]{age_mid()}} Age equivalent of \code{period_mid()}
-\item \code{\link[=age_width]{age_width()}} Age equivalent of \code{period_width()}
-\item \code{\link[=age_interval]{age_interval()}} Age equivalent of \code{period_interval()}
-\item \code{\link[=cohort_lower]{cohort_lower()}} Cohort equivalent of \code{period_lower()}
-\item \code{\link[=cohort_upper]{cohort_upper()}} Cohort equivalent of \code{period_upper()}
-\item \code{\link[=cohort_mid]{cohort_mid()}} Cohort equivalent of \code{period_mid()}
-\item \code{\link[=cohort_width]{cohort_width()}} Cohort equivalent of \code{period_width()}
-\item \code{\link[=cohort_interval]{cohort_interval()}} Cohort equivalent of \code{period_interval()}
+\item \code{\link[=period_set_order]{period_set_order()}}: Order periods by lower limit.
+}
+
+Age and cohort versions
+\itemize{
+\item \code{\link[=age_lower]{age_lower()}}, \code{\link[=age_mid]{age_mid()}}, \code{\link[=age_upper]{age_upper()}}, \code{\link[=age_width]{age_width()}},
+\code{\link[=age_interval]{age_interval()}}
+\item \code{\link[=cohort_lower]{cohort_lower()}}, \code{\link[=cohort_mid]{cohort_mid()}}, \code{\link[=cohort_upper]{cohort_upper()}},
+\code{\link[=cohort_width]{cohort_width()}}, \code{\link[=cohort_interval]{cohort_interval()}}
 }
 }

@@ -5,7 +5,7 @@
     Condition
       Error in `age_set_order_tree()`:
       ! Age groups do not form a tree.
-      i '10-19' and '15-24' overlap, but neither contains the other.
+      x "10-19" and "15-24" overlap, but neither contains the other.
 
 # age_set_order_tree() error lists at most three pairs
 
@@ -14,32 +14,19 @@
     Condition
       Error in `age_set_order_tree()`:
       ! Age groups do not form a tree.
-      i '0-4' and '3-7' overlap, but neither contains the other.
-      i '0-4' and '2-6' overlap, but neither contains the other.
-      i '10-19' and '15-24' overlap, but neither contains the other.
-      i ...and 5 more pairs.
+      x "0-4" and "3-7" overlap, but neither contains the other.
+      x "0-4" and "2-6" overlap, but neither contains the other.
+      x "10-19" and "15-24" overlap, but neither contains the other.
+      x ...and 5 more pairs.
 
-# age_set_order_tree() throws error with totals
-
-    Code
-      age_set_order_tree(c("0-4", "5+", "Total"))
-    Condition
-      Error in `age_set_order_tree()`:
-      ! Age groups include a total, so do not form a reporting tree.
-      i Total: "Total".
-      i If a total means age not stated, recode it to "Missing" first, e.g. `age[age_is_total(age)] <- "Missing"`.
-      i If a total is a sum over other age groups, remove it.
-
----
+# age_set_order_tree() ignores totals in check for nesting
 
     Code
-      age_set_order_tree(c("0-4", "Total", "all"))
+      age_set_order_tree(c("0-9", "5-14", "Total"))
     Condition
       Error in `age_set_order_tree()`:
-      ! Age groups include a total, so do not form a reporting tree.
-      i Totals: "Total" and "all".
-      i If a total means age not stated, recode it to "Missing" first, e.g. `age[age_is_total(age)] <- "Missing"`.
-      i If a total is a sum over other age groups, remove it.
+      ! Age groups do not form a tree.
+      x "0-9" and "5-14" overlap, but neither contains the other.
 
 # period_set_order_tree() and cohort_set_order_tree() throw errors
 
@@ -48,16 +35,5 @@
     Condition
       Error in `period_set_order_tree()`:
       ! Periods do not form a tree.
-      i '2000-2010' and '2005-2015' overlap, but neither contains the other.
-
----
-
-    Code
-      cohort_set_order_tree(c("1950-1960", "Total"), interpret_multi = "at_upper")
-    Condition
-      Error in `cohort_set_order_tree()`:
-      ! Cohorts include a total, so do not form a reporting tree.
-      i Total: "Total".
-      i If a total means cohort not stated, recode it to "Missing" first, e.g. `cohort[cohort_is_total(cohort)] <- "Missing"`.
-      i If a total is a sum over other cohorts, remove it.
+      x "2000-2010" and "2005-2015" overlap, but neither contains the other.
 

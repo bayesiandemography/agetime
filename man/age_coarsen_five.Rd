@@ -38,18 +38,15 @@ open on the right. Optional. See below for details.}
 
 \item{interpret_fail}{Action if element of \code{labels}
 cannot be interpreted. Choices are \code{"error"} (the default),
-\code{"warn"}, and \code{"silent"}.}
+\code{"warn"}, and \code{"silent"}.
+Labels that can't be interpreted become \code{NA}, which other
+\pkg{agetime} functions read as missing.}
 
-\item{x_arg}{Name of \code{labels} to use in error and warning
-messages. Defaults to the expression supplied for \code{labels}.
-A function that calls this function can supply its own name,
-such as \code{"data$age"}.}
+\item{x_arg}{For developers. Name of \code{labels} to use in error and warning
+messages. Defaults to the expression supplied for \code{labels}.}
 
-\item{call}{Execution environment of the function to name
-in error and warning messages. The default is this function
-itself. A function that calls this function can supply
-\code{call = rlang::current_env()}, so that messages name it
-instead.}
+\item{call}{For developers. Environment of the function to name
+in error and warning messages.}
 }
 \value{
 Factor with the same length as \code{labels}.
@@ -61,7 +58,8 @@ pattern:
 \itemize{
 \item \code{age_coarsen_five()} Five-year age groups
 \item \code{age_coarsen_ten()} Ten-year age groups
-\item \code{age_coarsen_life()} Age groups used in abridged life tables
+\item \code{age_coarsen_life()} Age groups used in
+\link[=life_table_ages]{abridged life tables}
 }
 }
 \details{
@@ -71,17 +69,6 @@ age groups.
 If \code{labels} is a factor, its levels are modified
 along with its elements.
 }
-\section{Abridged and complete life tables}{
-
-\itemize{
-\item An abridged life table uses age groups \code{"0"}
-and \code{"1-4"}, followed by 5-year age groups such as \code{"5-9"} and \code{"10-14"}.
-\item A complete life table uses single-year age groups such as \code{"0"}, \code{"1"}, and \code{"2"}.
-\item Both types of life table usually have an open age group
-such as \code{"85+"} or \code{"100+"}.
-}
-}
-
 \section{The \code{open_right} argument}{
 
 
@@ -111,13 +98,15 @@ age_coarsen_five(labels_no_open)
 age_coarsen_five(labels_no_open, open_right = TRUE)
 }
 \seealso{
+Related age functions
 \itemize{
-\item \code{\link[=age_coarsen]{age_coarsen()}} Coarsen to general age groups
-\item \code{\link[=age_coarsen_to]{age_coarsen_to()}} Coarsen to an existing set of labels
-\item \code{\link[=period_coarsen_five]{period_coarsen_five()}} Period equivalent of \code{age_coarsen_five()}
-\item \code{\link[=period_coarsen_ten]{period_coarsen_ten()}} Period equivalent of \code{age_coarsen_ten()}
-\item \code{\link[=cohort_coarsen_five]{cohort_coarsen_five()}} Cohort equivalent of \code{age_coarsen_five()}
-\item \code{\link[=cohort_coarsen_ten]{cohort_coarsen_ten()}} Cohort equivalent of \code{age_coarsen_ten()}
-\item \code{\link[=age_fill]{age_fill()}} Add levels for intermediate age groups
+\item \code{\link[=age_coarsen]{age_coarsen()}}: Coarsen to age groups defined by break points.
+\item \code{\link[=age_coarsen_to]{age_coarsen_to()}}: Coarsen to an existing set of labels.
+}
+
+Period and cohort versions
+\itemize{
+\item \code{\link[=period_coarsen_five]{period_coarsen_five()}}, \code{\link[=period_coarsen_ten]{period_coarsen_ten()}}
+\item \code{\link[=cohort_coarsen_five]{cohort_coarsen_five()}}, \code{\link[=cohort_coarsen_ten]{cohort_coarsen_ten()}}
 }
 }

@@ -30,6 +30,7 @@
 #'
 #' @inheritSection period_lower Rules for interpreting inputs
 #'
+#' @inheritParams age_mapping
 #' @inheritParams period_lower
 #' @param labels_x Vector of period labels.
 #' @param labels_y Vector of period labels or `NULL`.
@@ -47,9 +48,12 @@
 #' depending on the value of `format`.
 #'
 #' @seealso
-#' - [period_coarsen_to()] Recode labels into another classification
-#' - [age_mapping()] Age equivalent of `period_mapping()`
-#' - [cohort_mapping()] Cohort equivalent of `period_mapping()`
+#' Related period functions
+#' - [period_coarsen_to()]: Coarsen to an existing set of labels.
+#'
+#' Age and cohort versions
+#' - [age_mapping()]
+#' - [cohort_mapping()]
 #'
 #' @examples
 #' x <- c("2020-2025", "2030", "2025-2027")
@@ -70,7 +74,6 @@
 #' x <- c("2020--2025", "2020-2025", "2030")
 #' period_mapping(x)
 #' @export
-#' @template x-arg-call-mapping
 # When labels_x or labels_y is character(0), or a factor with no levels, returns
 # an empty mapping (zero-row tibble or zero-by-zero matrix, per format).
 period_mapping <- function(labels_x,

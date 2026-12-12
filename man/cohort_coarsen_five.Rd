@@ -52,18 +52,15 @@ and \code{"below_upper"}. See below for details.}
 
 \item{interpret_fail}{Action if element of \code{labels}
 cannot be interpreted. Choices are \code{"error"} (the default),
-\code{"warn"}, and \code{"silent"}.}
+\code{"warn"}, and \code{"silent"}.
+Labels that can't be interpreted become \code{NA}, which other
+\pkg{agetime} functions read as missing.}
 
-\item{x_arg}{Name of \code{labels} to use in error and warning
-messages. Defaults to the expression supplied for \code{labels}.
-A function that calls this function can supply its own name,
-such as \code{"data$age"}.}
+\item{x_arg}{For developers. Name of \code{labels} to use in error and warning
+messages. Defaults to the expression supplied for \code{labels}.}
 
-\item{call}{Execution environment of the function to name
-in error and warning messages. The default is this function
-itself. A function that calls this function can supply
-\code{call = rlang::current_env()}, so that messages name it
-instead.}
+\item{call}{For developers. Environment of the function to name
+in error and warning messages.}
 }
 \value{
 Factor with the same length as \code{labels}.
@@ -204,13 +201,15 @@ cohort_coarsen_five(c("2010", "2020-2025"))
 cohort_coarsen_five(c("2010", "2020-2025"), open_left = TRUE)
 }
 \seealso{
+Related cohort functions
 \itemize{
-\item \code{\link[=cohort_coarsen]{cohort_coarsen()}} Coarsen to general cohorts
-\item \code{\link[=cohort_coarsen_to]{cohort_coarsen_to()}} Coarsen to an existing set of labels
-\item \code{\link[=age_coarsen_five]{age_coarsen_five()}} Age equivalent of \code{cohort_coarsen_five()}
-\item \code{\link[=age_coarsen_ten]{age_coarsen_ten()}} Age equivalent of \code{cohort_coarsen_ten()}
-\item \code{\link[=period_coarsen_five]{period_coarsen_five()}} Period equivalent of \code{cohort_coarsen_five()}
-\item \code{\link[=period_coarsen_ten]{period_coarsen_ten()}} Period equivalent of \code{cohort_coarsen_ten()}
-\item \code{\link[=cohort_fill]{cohort_fill()}} Add levels for intermediate cohorts
+\item \code{\link[=cohort_coarsen]{cohort_coarsen()}}: Coarsen to cohorts defined by break points.
+\item \code{\link[=cohort_coarsen_to]{cohort_coarsen_to()}}: Coarsen to an existing set of labels.
+}
+
+Age and period versions
+\itemize{
+\item \code{\link[=age_coarsen_five]{age_coarsen_five()}}, \code{\link[=age_coarsen_ten]{age_coarsen_ten()}}, \code{\link[=age_coarsen_life]{age_coarsen_life()}}
+\item \code{\link[=period_coarsen_five]{period_coarsen_five()}}, \code{\link[=period_coarsen_ten]{period_coarsen_ten()}}
 }
 }

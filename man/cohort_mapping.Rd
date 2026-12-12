@@ -48,21 +48,18 @@ and \code{"below_upper"}. See below for details.}
 
 \item{interpret_fail}{Action if element of \code{labels}
 cannot be interpreted. Choices are \code{"error"} (the default),
-\code{"warn"}, and \code{"silent"}.}
+\code{"warn"}, and \code{"silent"}.
+Labels that can't be interpreted become \code{NA}, which other
+\pkg{agetime} functions read as missing.}
 
-\item{x_arg}{Name of \code{labels_x} to use in error and warning
-messages. Defaults to the expression supplied for \code{labels_x}.
-A function that calls this function can supply its own name,
-such as \code{"data$age"}.}
+\item{x_arg}{For developers. Name of \code{labels_x} to use in error and warning
+messages. Defaults to the expression supplied for \code{labels_x}.}
 
-\item{y_arg}{Name of \code{labels_y} to use in error and warning
+\item{y_arg}{For developers. Name of \code{labels_y} to use in error and warning
 messages. Defaults to the expression supplied for \code{labels_y}.}
 
-\item{call}{Execution environment of the function to name
-in error and warning messages. The default is this function
-itself. A function that calls this function can supply
-\code{call = rlang::current_env()}, so that messages name it
-instead.}
+\item{call}{For developers. Environment of the function to name
+in error and warning messages.}
 }
 \value{
 \link[tibble:tibble]{Tibble} or matrix,
@@ -183,9 +180,14 @@ x <- c("2020--2025", "2020-2025", "<2030")
 cohort_mapping(x)
 }
 \seealso{
+Related cohort functions
 \itemize{
-\item \code{\link[=cohort_coarsen_to]{cohort_coarsen_to()}} Recode labels into another classification
-\item \code{\link[=age_mapping]{age_mapping()}} Age equivalent of \code{cohort_mapping()}
-\item \code{\link[=period_mapping]{period_mapping()}} Period equivalent of \code{cohort_mapping()}
+\item \code{\link[=cohort_coarsen_to]{cohort_coarsen_to()}}: Coarsen to an existing set of labels.
+}
+
+Age and period versions
+\itemize{
+\item \code{\link[=age_mapping]{age_mapping()}}
+\item \code{\link[=period_mapping]{period_mapping()}}
 }
 }

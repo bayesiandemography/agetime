@@ -138,12 +138,13 @@ inner_diagnose <- function(labels,
                         x_arg = arg_nm("labels")) {
   on <- match.arg(on, choices = c("levels", "values"))
   if (identical(on, "levels") && !is.factor(labels)) {
-    cli::cli_abort(c("{.arg {x_arg}} is not a factor.",
+    abort_msg(c("{.arg {x_arg}} is not a factor.",
       i = paste(
-        "To check each element of {.arg {x_arg}}, use",
-        "{.fn {label_type}_diagnose_values} or {.fn {label_type}_assert_values}."
+        "Use {.fn {label_type}_df_diagnose_values} or",
+        "{.fn {label_type}_df_assert_values} to check observed labels",
+        "in a data frame?"
       ),
-      i = "To treat the distinct values of {.arg {x_arg}} as levels, use {.fn factor}."
+      i = "Use {.fn factor} to treat the distinct values of {.arg {x_arg}} as levels?"
     ), call = user_frame())
   }
   labels <- to_character_or_factor(
@@ -325,28 +326,22 @@ inner_diagnose_no_overlap <- function(intervals, on) {
     comment <- NA_character_
   } else if (!is.null(repeated)) {
     comment <- sprintf(
-      paste(
-        "Example of overlap among values: '%s' appears %d times.",
-        "To allow repeats, such as one per sex, check within groups,",
-        "for instance using dplyr::group_by()"
-      ),
+      "Example of overlap among values: \"%s\" appears %d times.",
       repeated[["label"]], repeated[["n"]]
     )
   } else if (!is.null(synonyms)) {
     comment <- sprintf(
-      "Example of overlap among %s: '%s' and '%s' describe the same interval",
+      "Example of overlap among %s: \"%s\" and \"%s\" describe the same interval",
       on, synonyms[[1L]], synonyms[[2L]]
     )
   } else {
-    labels_unique <- get_labels_unique(intervals)
-    i_xun_to_xunu <- get_i_xun_to_xunu(intervals)
     i_overlap <- match(TRUE, m_overlap)
     i1 <- row(m_overlap)[[i_overlap]]
     i2 <- col(m_overlap)[[i_overlap]]
-    lab1 <- labels_unique[[match(i1, i_xun_to_xunu)]]
-    lab2 <- labels_unique[[match(i2, i_xun_to_xunu)]]
+    lab1 <- label_for_m_row(intervals, i1)
+    lab2 <- label_for_m_row(intervals, i2)
     comment <- sprintf(
-      "Example of overlap among %s: '%s' and '%s'",
+      "Example of overlap among %s: \"%s\" and \"%s\"",
       on, lab1, lab2
     )
   }
@@ -453,13 +448,10 @@ inner_diagnose_no_gap <- function(intervals, on) {
   if (identical(passed, TRUE)) {
     comment <- NA_character_
   } else {
-    i_xun_to_xunu <- get_i_xun_to_xunu(intervals)
-    labels_unique <- get_labels_unique(intervals)
     i_gap <- match(TRUE, is_gap)
     i_xunu <- ord[[i_gap + 1L]]
-    i_xu <- match(i_xunu, i_xun_to_xunu)
-    lab <- labels_unique[[i_xu]]
-    comment <- sprintf("Example: gap among %s below '%s'", on, lab)
+    lab <- label_for_m_row(intervals, i_xunu)
+    comment <- sprintf("Example: gap among %s below \"%s\"", on, lab)
   }
   tibble::tibble_row(
     condition = "no_gap",
@@ -487,12 +479,9 @@ inner_diagnose_no_total <- function(intervals, on) {
   if (identical(passed, TRUE)) {
     comment <- NA_character_
   } else {
-    labels_unique <- get_labels_unique(intervals)
-    i_xun_to_xunu <- get_i_xun_to_xunu(intervals)
     i_total <- match(TRUE, is_total)
-    i_xu <- match(i_total, i_xun_to_xunu)
-    lab <- labels_unique[[i_xu]]
-    comment <- sprintf("Example among %s: '%s'", on, lab)
+    lab <- label_for_m_row(intervals, i_total)
+    comment <- sprintf("Example among %s: \"%s\"", on, lab)
   }
   tibble::tibble_row(
     condition = "no_total",
@@ -513,7 +502,7 @@ inner_diagnose_no_subtotal <- function(subtotal_labels, on) {
   comment <- if (passed) {
     NA_character_
   } else {
-    sprintf("Example of subtotal among %s: '%s'", on, subtotal_labels[[1L]])
+    sprintf("Example of subtotal among %s: \"%s\"", on, subtotal_labels[[1L]])
   }
   tibble::tibble_row(
     condition = "no_subtotal",
@@ -594,11 +583,10 @@ inner_diagnose_no_missing <- function(intervals, on) {
   if (identical(passed, TRUE)) {
     comment <- NA_character_
   } else {
-    labels_unique <- get_labels_unique(intervals)
-    i_xun_to_xunu <- get_i_xun_to_xunu(intervals)
-    lab <- labels_unique[[match(which(is_missing)[[1L]], i_xun_to_xunu)]]
+    lab <- label_for_m_row(intervals, which(is_missing)[[1L]])
+    lab <- if (is.na(lab)) "NA" else sprintf("\"%s\"", lab)
     comment <- sprintf(
-      "%s include missing value: '%s'",
+      "%s include missing value: %s",
       on_sentence_start(on), lab
     )
   }
@@ -628,12 +616,9 @@ inner_diagnose_no_open_left <- function(intervals, on) {
   if (identical(passed, TRUE)) {
     comment <- NA_character_
   } else {
-    labels_unique <- get_labels_unique(intervals)
-    i_xun_to_xunu <- get_i_xun_to_xunu(intervals)
     i_open <- match(TRUE, is_open_left)
-    i_xu <- match(i_open, i_xun_to_xunu)
-    lab <- labels_unique[[i_xu]]
-    comment <- sprintf("Example among %s: '%s'", on, lab)
+    lab <- label_for_m_row(intervals, i_open)
+    comment <- sprintf("Example among %s: \"%s\"", on, lab)
   }
   tibble::tibble_row(
     condition = "no_open_left",
@@ -661,12 +646,9 @@ inner_diagnose_no_open_right <- function(intervals, on) {
   if (identical(passed, TRUE)) {
     comment <- NA_character_
   } else {
-    labels_unique <- get_labels_unique(intervals)
-    i_xun_to_xunu <- get_i_xun_to_xunu(intervals)
     i_open <- match(TRUE, is_open_right)
-    i_xu <- match(i_open, i_xun_to_xunu)
-    lab <- labels_unique[[i_xu]]
-    comment <- sprintf("Example among %s: '%s'", on, lab)
+    lab <- label_for_m_row(intervals, i_open)
+    comment <- sprintf("Example among %s: \"%s\"", on, lab)
   }
   tibble::tibble_row(
     condition = "no_open_right",
@@ -686,8 +668,6 @@ inner_diagnose_no_open_right <- function(intervals, on) {
 inner_diagnose_has_zero <- function(intervals, on) {
   int_is_empty <- int_is_empty(intervals)
   m <- get_m(intervals)
-  labels_unique <- get_labels_unique(intervals)
-  i_xun_to_xunu <- get_i_xun_to_xunu(intervals)
   lower <- m[, 1L]
   ## totals, missing values, and unparsed labels are not intervals
   has_interval <- any(!is.na(m[, 1L]) | !is.na(m[, 2L]))
@@ -704,9 +684,8 @@ inner_diagnose_has_zero <- function(intervals, on) {
     comment <- sprintf("No intervals among %s.", on)
   } else {
     i_min <- which.min(lower)
-    i_xu <- match(i_min, i_xun_to_xunu)
-    lab <- labels_unique[[i_xu]]
-    comment <- sprintf("Lowest interval among %s: '%s'", on, lab)
+    lab <- label_for_m_row(intervals, i_min)
+    comment <- sprintf("Lowest interval among %s: \"%s\"", on, lab)
   }
   tibble::tibble_row(
     condition = "has_zero",
@@ -725,8 +704,6 @@ inner_diagnose_has_zero <- function(intervals, on) {
 inner_diagnose_has_open_left <- function(intervals, on) {
   int_is_empty <- int_is_empty(intervals)
   m <- get_m(intervals)
-  labels_unique <- get_labels_unique(intervals)
-  i_xun_to_xunu <- get_i_xun_to_xunu(intervals)
   lower <- m[, 1L]
   is_open_left <- is.infinite(lower) & is.finite(m[, 2L])
   ## totals, missing values, and unparsed labels are not intervals
@@ -744,9 +721,8 @@ inner_diagnose_has_open_left <- function(intervals, on) {
     comment <- sprintf("No intervals among %s.", on)
   } else {
     i_min <- which.min(ifelse(is.finite(lower), lower, Inf))
-    i_xu <- match(i_min, i_xun_to_xunu)
-    lab <- labels_unique[[i_xu]]
-    comment <- sprintf("Lowest interval among %s: '%s'", on, lab)
+    lab <- label_for_m_row(intervals, i_min)
+    comment <- sprintf("Lowest interval among %s: \"%s\"", on, lab)
   }
   tibble::tibble_row(
     condition = "has_open_left",
@@ -765,8 +741,6 @@ inner_diagnose_has_open_left <- function(intervals, on) {
 inner_diagnose_has_open_right <- function(intervals, on) {
   int_is_empty <- int_is_empty(intervals)
   m <- get_m(intervals)
-  labels_unique <- get_labels_unique(intervals)
-  i_xun_to_xunu <- get_i_xun_to_xunu(intervals)
   lower <- m[, 1L]
   upper <- m[, 2L]
   is_open_right <- is.finite(lower) & is.infinite(upper)
@@ -785,9 +759,8 @@ inner_diagnose_has_open_right <- function(intervals, on) {
     comment <- sprintf("No intervals among %s.", on)
   } else {
     i_max <- which.max(upper)
-    i_xu <- match(i_max, i_xun_to_xunu)
-    lab <- labels_unique[[i_xu]]
-    comment <- sprintf("Highest interval among %s: '%s'", on, lab)
+    lab <- label_for_m_row(intervals, i_max)
+    comment <- sprintf("Highest interval among %s: \"%s\"", on, lab)
   }
   tibble::tibble_row(
     condition = "has_open_right",
@@ -797,6 +770,9 @@ inner_diagnose_has_open_right <- function(intervals, on) {
 }
 #' Inner Diagnose Valid Life
 #'
+#' Checks that the intervals form a full classification for
+#' a complete or an abridged life table.
+#'
 #' @param intervals An `agetime_intervals` object.
 #' @param on Universe checked: `"levels"` or `"values"`.
 #' @returns One-row tibble with condition result details.
@@ -805,24 +781,40 @@ inner_diagnose_has_open_right <- function(intervals, on) {
 
 
 inner_diagnose_valid_life <- function(intervals, on) {
-  int_is_empty <- int_is_empty(intervals)
-  if (int_is_empty) {
-    passed <- TRUE
-  } else {
-    val <- label_non_life(intervals)
-    passed <- is.null(val)
-  }
-  if (identical(passed, TRUE)) {
-    comment <- NA_character_
-  } else {
+  is_abridged <- is_life_abridged(intervals)
+  is_complete <- is_life_complete(intervals)
+  i_neither <- match(FALSE, is_abridged | is_complete)
+  comment <- NA_character_
+  if (!is.na(i_neither)) {
     comment <- sprintf(
-      "Not valid for life table among %s: '%s'",
-      on, val
+      "Not valid for a complete or abridged life table among %s: \"%s\"",
+      on, label_for_m_row(intervals, i_neither)
     )
+  } else if (!all(is_abridged) && !all(is_complete)) {
+    ## each label fits one type, but not all fit the same type
+    comment <- sprintf(
+      "Not valid for a complete or abridged life table among %s: \"%s\" and \"%s\"",
+      on,
+      label_for_m_row(intervals, match(FALSE, is_abridged)),
+      label_for_m_row(intervals, match(FALSE, is_complete))
+    )
+  } else {
+    ## Reuse the individual checks, retaining their explanatory comments.
+    ## Checking for zero before gaps also handles empty/non-interval input.
+    for (check in list(inner_diagnose_no_overlap,
+                       inner_diagnose_has_zero,
+                       inner_diagnose_no_gap,
+                       inner_diagnose_has_open_right)) {
+      result <- check(intervals = intervals, on = on)
+      if (!result$passed) {
+        comment <- result$comment
+        break
+      }
+    }
   }
   tibble::tibble_row(
     condition = "valid_life",
-    passed = passed,
+    passed = is.na(comment),
     comment = comment
   )
 }
@@ -865,7 +857,7 @@ throw_assert_error <- function(val, label_type, x_arg, call) {
     msg <- paste0(label, " labels in {.arg {x_arg}} fail {cli::qty(n)}check{?s} {.arg {conditions}}.")
     bullets <- paste0("{.arg {conditions[[", seq_len(n), "]]}}: {comments[[", seq_len(n), "]]}")
     names(bullets) <- rep("x", times = n)
-    cli::cli_abort(c(msg, bullets), call = call)
+    abort_msg(c(msg, bullets), call = call)
   }
   invisible(NULL)
 }
@@ -895,11 +887,9 @@ inner_diagnose_valid_tree <- function(intervals, on, label_type) {
     is_missing <- get_is_missing(intervals)
     is_total <- get_is_total(intervals)
     is_unparsed <- !is_missing & !is_total & (is.na(m[, 1L]) | is.na(m[, 2L]))
-    labels_unique <- get_labels_unique(intervals)
-    i_xun_to_xunu <- get_i_xun_to_xunu(intervals)
     i_keep <- which(!is_missing & !is_total & !is_unparsed)
     m_keep <- m[i_keep, , drop = FALSE]
-    label_keep <- function(k) labels_unique[[match(i_keep[[k]], i_xun_to_xunu)]]
+    label_keep <- function(k) label_for_m_row(intervals, i_keep[[k]])
     noun <- paste0(label_name(label_type), "s")
     comment <- tree_diagnose_comment(
       m = m_keep,
@@ -909,7 +899,7 @@ inner_diagnose_valid_tree <- function(intervals, on, label_type) {
     passed <- is.na(comment)
     if (!passed && any(is_total)) {
       comment <- sprintf(
-        "%s. If a total means %s not stated, recode it to 'Missing'",
+        "%s. If a total means %s not stated, recode it to \"Missing\"",
         comment, label_type
       )
     }

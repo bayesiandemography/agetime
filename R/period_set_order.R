@@ -24,14 +24,22 @@
 #' @return Factor with the same length as `labels`.
 #'
 #' @seealso
-#' - [age_set_order()] Age equivalent of `period_set_order()`
-#' - [cohort_set_order()] Cohort equivalent of `period_set_order()`
+#' Related period functions
+#' - [period_set_levels()]: Use an existing set of labels as levels, without
+#'   changing periods.
+#' - [period_set_order_tree()]: Order labels as a reporting tree.
+#' - [period_lower()], [period_mid()], [period_upper()],
+#'   [period_width()], [period_interval()]: Extract limits, midpoints,
+#'   widths, and intervals.
+#'
+#' Age and cohort versions
+#' - [age_set_order()]
+#' - [cohort_set_order()]
 #'
 #' @examples
 #' labels <- c("2020-2025", "2050", "Total", NA, "2025-2050")
 #' period_set_order(labels)
 #' @export
-#' @template x-arg-call
 
 # When length(labels) == 0 and there are no levels to order,
 # returns an empty factor.

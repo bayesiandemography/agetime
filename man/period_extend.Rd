@@ -39,18 +39,15 @@ and \code{"below_upper"}. See below for details.}
 
 \item{interpret_fail}{Action if element of \code{labels}
 cannot be interpreted. Choices are \code{"error"} (the default),
-\code{"warn"}, and \code{"silent"}.}
+\code{"warn"}, and \code{"silent"}.
+Labels that can't be interpreted become \code{NA}, which other
+\pkg{agetime} functions read as missing.}
 
-\item{x_arg}{Name of \code{labels} to use in error and warning
-messages. Defaults to the expression supplied for \code{labels}.
-A function that calls this function can supply its own name,
-such as \code{"data$age"}.}
+\item{x_arg}{For developers. Name of \code{labels} to use in error and warning
+messages. Defaults to the expression supplied for \code{labels}.}
 
-\item{call}{Execution environment of the function to name
-in error and warning messages. The default is this function
-itself. A function that calls this function can supply
-\code{call = rlang::current_env()}, so that messages name it
-instead.}
+\item{call}{For developers. Environment of the function to name
+in error and warning messages.}
 }
 \value{
 A factor if \code{labels} is a factor, and
@@ -145,8 +142,17 @@ period_extend(labels, n = 2, width = 10)
 period_extend(labels, n = 2, include_labels = FALSE)
 }
 \seealso{
+Related period functions
 \itemize{
-\item \code{\link[=age_extend]{age_extend()}} Age equivalent of \code{period_extend()}
-\item \code{\link[=cohort_extend]{cohort_extend()}} Cohort equivalent of \code{period_extend()}
+\item \code{\link[=period_set_levels]{period_set_levels()}}: Use an existing set of labels as levels, without
+changing periods.
+\item \code{\link[=period_labels]{period_labels()}}, \code{\link[=period_labels_one]{period_labels_one()}}, \code{\link[=period_labels_five]{period_labels_five()}},
+\code{\link[=period_labels_ten]{period_labels_ten()}}: Create period labels.
+}
+
+Age and cohort versions
+\itemize{
+\item \code{\link[=age_extend]{age_extend()}}
+\item \code{\link[=cohort_extend]{cohort_extend()}}
 }
 }

@@ -16,18 +16,15 @@ age_standard(
 
 \item{interpret_fail}{Action if element of \code{labels}
 cannot be interpreted. Choices are \code{"error"} (the default),
-\code{"warn"}, and \code{"silent"}.}
+\code{"warn"}, and \code{"silent"}.
+Labels that can't be interpreted become \code{NA}, which other
+\pkg{agetime} functions read as missing.}
 
-\item{x_arg}{Name of \code{labels} to use in error and warning
-messages. Defaults to the expression supplied for \code{labels}.
-A function that calls this function can supply its own name,
-such as \code{"data$age"}.}
+\item{x_arg}{For developers. Name of \code{labels} to use in error and warning
+messages. Defaults to the expression supplied for \code{labels}.}
 
-\item{call}{Execution environment of the function to name
-in error and warning messages. The default is this function
-itself. A function that calls this function can supply
-\code{call = rlang::current_env()}, so that messages name it
-instead.}
+\item{call}{For developers. Environment of the function to name
+in error and warning messages.}
 }
 \value{
 Character vector or factor with the same length as \code{labels}.
@@ -49,10 +46,16 @@ labels <- c("Under 5", "5to9", "10--14", "100plus", "all")
 age_standard(labels)
 }
 \seealso{
+Related age functions
 \itemize{
-\item \code{\link[=period_standard]{period_standard()}} Period equivalent of \code{age_standard()}
-\item \code{\link[=cohort_standard]{cohort_standard()}} Cohort equivalent of \code{age_standard()}
-\item \code{\link[=age_labels]{age_labels()}} Create age group labels
-\item \code{\link[=age_coarsen_to]{age_coarsen_to()}} Map labels onto an existing set of labels
+\item \code{\link[=age_labels]{age_labels()}}, \code{\link[=age_labels_one]{age_labels_one()}}, \code{\link[=age_labels_five]{age_labels_five()}},
+\code{\link[=age_labels_ten]{age_labels_ten()}}, \code{\link[=age_labels_life]{age_labels_life()}}: Create age group labels.
+\item \code{\link[=age_coarsen_to]{age_coarsen_to()}}: Coarsen to an existing set of labels.
+}
+
+Period and cohort versions
+\itemize{
+\item \code{\link[=period_standard]{period_standard()}}
+\item \code{\link[=cohort_standard]{cohort_standard()}}
 }
 }

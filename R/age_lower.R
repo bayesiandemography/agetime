@@ -1,20 +1,21 @@
 ## HAS_TESTS
 #' Limits, Widths, Midpoints, and Intervals from Age Group Labels
 #'
-#' Calculate lower limits, upper limits,
+#' Derive lower limits, upper limits,
 #' widths, midpoints, and intervals from age group labels.
 #'
 #' Lower and upper limits can be used
 #' to filter on age. See below for examples.
 #'
 #' `age_mid()` assigns open age groups (e.g., `"100+"`)
-#' honorary midpoints, which are useful for plotting.
-#' An open age group gets a midpoint half the width of the
+#' honorary midpoints.
+#' An open age group is treated as having the same width as the
 #' closed age group with the highest lower limit, so that,
 #' for instance, the midpoint of `"100+"` is `102.5` when
 #' the other age groups are five-year groups.
 #' If `labels` has no closed age groups, `age_mid()`
 #' throws an error.
+#' Honorary midpoints are useful for plotting.
 #'
 #' `age_interval()` describes each age group using
 #' interval notation. For instance, `"[5, 10)"`
@@ -26,14 +27,22 @@
 #' @param interpret_fail Action if element of `labels`
 #' cannot be interpreted. Choices are `"error"` (the default),
 #' `"warn"`, and `"silent"`.
+#' Labels that can't be interpreted become `NA`, which other
+#' \pkg{agetime} functions read as missing.
 #' @return `age_interval()` returns a character vector,
 #' and the other functions return a numeric vector.
 #' The result has the same length as `labels`.
 #' If `labels` has names, the result has the same names.
 #'
 #' @seealso
-#' - [period_lower()] Period equivalent of `age_lower()`
-#' - [cohort_lower()] Cohort equivalent of `age_lower()`
+#' Related age functions
+#' - [age_set_order()]: Order age groups by lower limit.
+#'
+#' Period and cohort versions
+#' - [period_lower()], [period_mid()], [period_upper()],
+#'   [period_width()], [period_interval()]
+#' - [cohort_lower()], [cohort_mid()], [cohort_upper()],
+#'   [cohort_width()], [cohort_interval()]
 #'
 #' @examples
 #' labels <- c("5-9", "10-14", "100+")
@@ -68,7 +77,10 @@
 #' pop <- c(young = "0-14", working = "15-64", old = "65+")
 #' age_lower(pop)
 #' @export
-#' @template x-arg-call
+#' @param x_arg For developers. Name of `labels` to use in error and warning
+#' messages. Defaults to the expression supplied for `labels`.
+#' @param call For developers. Environment of the function to name
+#' in error and warning messages.
 
 # When length(labels) == 0, returns numeric(0).
 age_lower <- function(labels,

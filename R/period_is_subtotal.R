@@ -10,6 +10,9 @@
 #' Subtotals are distinct from grand total labels such as `"Total"` or `"All"`,
 #' which are identified by [period_is_total()].
 #'
+#' In a [reporting tree][reporting_trees], subtotals are the labels
+#' between the root and the leaves.
+#'
 #' If `labels` is a factor, unused levels are ignored.
 #'
 #' @inheritSection period_lower Rules for interpreting inputs
@@ -20,12 +23,19 @@
 #' If `labels` has names, the result has the same names.
 #'
 #' @seealso
-#' - [age_is_subtotal()] Age equivalent of `period_is_subtotal()`
-#' - [cohort_is_subtotal()] Cohort equivalent of `period_is_subtotal()`
-#' - [period_is_total()] Identify grand totals
-#' - [period_is_missing()] Identify missing period labels
-#' - [period_is_open_left()] Identify periods open on left
-#' - [period_is_open_right()] Identify periods open on right
+#' Related period functions
+#' - [period_is_total()]: Find labels for totals.
+#' - [period_is_missing()]: Find labels for missing values.
+#' - [period_is_open_left()], [period_is_open_right()]: Find periods
+#'   that are open on the left or right.
+#' - [period_diagnose_levels()], [period_assert_levels()]: Check the
+#'   levels of a factor, including unused levels.
+#' - [period_df_diagnose_values()], [period_df_assert_values()]: Check
+#'   period labels in a data frame column, optionally within groups.
+#'
+#' Age and cohort versions
+#' - [age_is_subtotal()]
+#' - [cohort_is_subtotal()]
 #'
 #' @examples
 #' labels <- c(
@@ -54,7 +64,6 @@
 #' df |>
 #'   filter(!period_is_subtotal(period))
 #' @export
-#' @template x-arg-call
 
 # When length(labels) == 0, returns logical(0).
 period_is_subtotal <- function(labels,

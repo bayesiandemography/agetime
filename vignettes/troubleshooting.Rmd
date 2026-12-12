@@ -28,7 +28,7 @@ encounter when using `agetime`, and suggests solutions.
 
 # Reading labels
 
-## "Don't know how to interpret label"
+## "Can't interpret labels"
 
 ### Problem
 
@@ -66,6 +66,58 @@ age_standard(x_clean)
 - missing values such as `"Not stated"`, `"Unknown"`, and `"Age not stated"`.
 
 Case, spaces, and leading zeros are ignored.
+
+
+## Labels that can't be interpreted end up as "Missing"
+
+### Problem
+
+You set `interpret_fail` to `"silent"` to get past labels that `agetime`
+can't interpret. Later, counts for those labels turn up in the
+`"Missing"` category.
+
+```{r silent-problem}
+df <- tibble(
+  age = c("0-4", "5-9", "10+ (a)", "Not stated"),
+  count = c(10, 20, 15, 5)
+)
+
+df_std <- df |>
+  mutate(age = age_standard(age, interpret_fail = "silent"))
+df_std
+
+## the 15 people aged "10+ (a)" are counted as missing
+df_std |>
+  mutate(age = age_coarsen(age, breaks = c(0, 10))) |>
+  count(age, wt = count)
+```
+
+### Solution
+
+Keep the default, `interpret_fail = "error"`, and clean the labels
+before passing them to `agetime`, as described in
+["Can't interpret labels"](#cant-interpret-labels).
+
+```{r silent-solution}
+df_clean <- df
+df_clean$age[df_clean$age == "10+ (a)"] <- "10+"
+
+df_clean |>
+  mutate(age = age_coarsen(age, breaks = c(0, 10))) |>
+  count(age, wt = count)
+```
+
+### Discussion
+
+When `interpret_fail` is `"warn"` or `"silent"`, labels that can't be
+interpreted become `NA`. But `agetime` functions also read `NA` in their
+inputs as a missing value, since that is how empty cells arrive from
+files. Once an `NA` from a label that couldn't be interpreted is passed
+to another function, it can't be told apart from a genuine missing
+value.
+
+With `"warn"`, you at least get a warning at the point where the `NA`
+is created. With `"silent"`, nothing tells you.
 
 
 ## One-year periods written as ranges
@@ -176,12 +228,12 @@ have open periods or cohorts are rare.
 
 ### Problem
 
-`age_assert_values()` or `age_diagnose_values()` reports an overlap,
+`age_df_assert_values()` or `age_df_diagnose_values()` reports an overlap,
 even though the age groups look distinct.
 
 ```{r synonyms-problem, error = TRUE}
 x <- c("0", "infant", "1-4", "5+")
-age_assert_values(x, no_overlap = TRUE)
+age_df_assert_values(tibble(age = x), age = age, no_overlap = TRUE)
 ```
 
 ### Solution
@@ -202,7 +254,7 @@ groups](#overlap-df) for one possible approach.
 
 ### Problem
 
-`age_assert_values()` reports an overlap in a column of a data frame
+`age_df_assert_values()` reports an overlap in a column of a data frame
 where each age group appears once for each sex, region, or year.
 
 ```{r repeats-problem, error = TRUE}
@@ -211,7 +263,7 @@ df <- tibble(
   sex = c("F", "F", "M", "M")
 )
 df |>
-  mutate(age = age_assert_values(age, no_overlap = TRUE))
+  age_df_assert_values(age = age, no_overlap = TRUE)
 ```
 
 ### Solution
@@ -221,12 +273,42 @@ Check within groups.
 ```{r repeats-solution}
 df |>
   group_by(sex) |>
-  mutate(age = age_assert_values(age, no_overlap = TRUE))
+  age_df_assert_values(age = age, no_overlap = TRUE)
 ```
 
 ### See Also
 
+- [Overlaps in data that mix levels of detail](#overlap-tree)
 - Cookbook: [Check labels within groups of a data frame](cookbook.html#validate-labels-groups)
+
+
+## Overlaps in data that mix levels of detail {#overlap-tree}
+
+### Problem
+
+`age_df_assert_values()` reports an overlap in data where some records
+use narrow age groups and others use broad ones.
+
+```{r tree-problem, error = TRUE}
+df <- tibble(age = c("0-4", "5-9", "10-14", "0-14", "15+"))
+df |>
+  age_df_assert_values(age = age, no_overlap = TRUE)
+```
+
+### Solution
+
+Check that the labels form a reporting tree, instead of checking for
+overlaps.
+
+```{r tree-solution}
+df |>
+  age_df_assert_values(age = age, valid_tree = TRUE)
+```
+
+### See Also
+
+- [Overlaps in a data frame with repeated age groups](#overlap-df)
+- Cookbook: [Check labels that mix levels of detail](cookbook.html#validate-labels-tree)
 
 
 ## Totals and missing values
@@ -239,7 +321,7 @@ or a missing value.
 
 ```{r totals-problem, error = TRUE}
 x <- c("0-4", "5-9", "Total")
-age_assert_values(x, no_total = TRUE)
+age_df_assert_values(tibble(age = x), age = age, no_total = TRUE)
 ```
 
 ### Solution
@@ -309,16 +391,17 @@ With `age_coarsen_to()`, every label must lie inside one of the labels in
 
 ### Problem
 
-You used a `fill` function to add age, period, or cohort
-levels, but tidyverse functions `count()` or `summarise()`
-drop these levels if they have no observations.
+You used `age_set_levels()`, `period_set_levels()`, or
+`cohort_set_levels()` to add levels, but tidyverse functions
+`count()` or `summarise()` drop these levels if they have no
+observations.
 
 ```{r unused-problem}
 df <- tibble(
   age = c("0-4", "10-14", "0-4"),
   respondents = c(10, 20, 5)
 ) |>
-  mutate(age = age_fill(age))
+  mutate(age = age_set_levels(age, to = c("0-4", "5-9", "10-14")))
 
 levels(df$age)
 
@@ -342,14 +425,14 @@ df |>
 
 ### See Also
 
-- Cookbook: [Include levels that don't appear in the data](cookbook.html#fill-levels)
+- Cookbook: [Ensure that all age groups appear in a table](cookbook.html#all-levels)
 
 
 ## Results are factors, not character vectors
 
 ### Problem
 
-`age_coarsen()`, `age_fill()`, `age_set_open_right()`, and `age_set_order()`
+`age_coarsen()`, `age_set_levels()`, `age_set_open_right()`, and `age_set_order()`
 return factors. They do this because factor levels can contain
 useful information, such as labels that do not appear in the data.
 But sometimes the task calls for a character vector, not a factor.

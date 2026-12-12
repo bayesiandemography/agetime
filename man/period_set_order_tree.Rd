@@ -27,18 +27,15 @@ and \code{"below_upper"}. See below for details.}
 
 \item{interpret_fail}{Action if element of \code{labels}
 cannot be interpreted. Choices are \code{"error"} (the default),
-\code{"warn"}, and \code{"silent"}.}
+\code{"warn"}, and \code{"silent"}.
+Labels that can't be interpreted become \code{NA}, which other
+\pkg{agetime} functions read as missing.}
 
-\item{x_arg}{Name of \code{labels} to use in error and warning
-messages. Defaults to the expression supplied for \code{labels}.
-A function that calls this function can supply its own name,
-such as \code{"data$age"}.}
+\item{x_arg}{For developers. Name of \code{labels} to use in error and warning
+messages. Defaults to the expression supplied for \code{labels}.}
 
-\item{call}{Execution environment of the function to name
-in error and warning messages. The default is this function
-itself. A function that calls this function can supply
-\code{call = rlang::current_env()}, so that messages name it
-instead.}
+\item{call}{For developers. Environment of the function to name
+in error and warning messages.}
 }
 \value{
 Factor with the same length as \code{labels}.
@@ -49,10 +46,7 @@ are ordered as a reporting tree: the most detailed periods
 first, then broader periods, then period not stated.
 }
 \details{
-In a reporting tree, periods nest: any two periods
-either do not overlap, or one contains the other.
-Reporting trees arise, for instance, in
-census tables of year of arrival, where most records have detailed periods (\code{"2015-2020"}), some have only broad periods (\code{"<2010"}), and some have no period at all (\code{"Missing"}).
+See \link{reporting_trees} for an introduction to reporting trees.
 
 Levels are ordered as follows:
 \enumerate{
@@ -64,20 +58,15 @@ entirely above it.
 \item Labels that could not be interpreted, if \code{interpret_fail}
 is \code{"warn"} or \code{"silent"}.
 \item Labels for missing values, as defined by \code{\link[=period_is_missing]{period_is_missing()}}.
+\item Labels for totals, as defined by \code{\link[=period_is_total]{period_is_total()}}.
 }
 
 Different labels that describe the same period are placed
 next to each other, in the order in which they first appear.
-Leaves do not need to lie at the same depth in the tree.
 
 \code{period_set_order_tree()} checks only that the periods nest.
 It does not check, for instance, that the leaves cover the
-full span. Labels for totals, as defined by \code{\link[=period_is_total]{period_is_total()}}, are
-not part of a reporting tree, and cause an error.
-Some tables use \code{"Total"} to mean period not stated. In such
-cases, recode the total to \code{"Missing"} before calling
-\code{period_set_order_tree()}, for instance using
-\code{x[period_is_total(x)] <- "Missing"}.
+full span.
 
 \code{period_set_order_tree()} has no effect on the
 values of \code{labels}. Only the levels are changed.
@@ -156,9 +145,15 @@ labels <- c("2015-2020", "2010-2015", "<2000", "2000-2010",
 period_set_order_tree(labels)
 }
 \seealso{
+Related period functions
 \itemize{
-\item \code{\link[=period_set_order]{period_set_order()}} Order periods by lower limit
-\item \code{\link[=age_set_order_tree]{age_set_order_tree()}} Age equivalent of \code{period_set_order_tree()}
-\item \code{\link[=cohort_set_order_tree]{cohort_set_order_tree()}} Cohort equivalent of \code{period_set_order_tree()}
+\item \code{\link[=period_set_order]{period_set_order()}}: Order periods by lower limit.
+\item \code{\link[=period_labels_tree]{period_labels_tree()}}: Create labels for a reporting tree.
+}
+
+Age and cohort versions
+\itemize{
+\item \code{\link[=age_set_order_tree]{age_set_order_tree()}}
+\item \code{\link[=cohort_set_order_tree]{cohort_set_order_tree()}}
 }
 }

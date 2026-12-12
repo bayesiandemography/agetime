@@ -30,6 +30,7 @@
 #'
 #' @inheritSection cohort_lower Rules for interpreting inputs
 #'
+#' @inheritParams age_mapping
 #' @inheritParams cohort_lower
 #' @param labels_x Vector of cohort labels.
 #' @param labels_y Vector of cohort labels or `NULL`.
@@ -47,9 +48,12 @@
 #' depending on the value of `format`.
 #'
 #' @seealso
-#' - [cohort_coarsen_to()] Recode labels into another classification
-#' - [age_mapping()] Age equivalent of `cohort_mapping()`
-#' - [period_mapping()] Period equivalent of `cohort_mapping()`
+#' Related cohort functions
+#' - [cohort_coarsen_to()]: Coarsen to an existing set of labels.
+#'
+#' Age and period versions
+#' - [age_mapping()]
+#' - [period_mapping()]
 #'
 #' @examples
 #' x <- c("2020-2025", "2030", "2025-2027")
@@ -70,7 +74,6 @@
 #' x <- c("2020--2025", "2020-2025", "<2030")
 #' cohort_mapping(x)
 #' @export
-#' @template x-arg-call-mapping
 # When labels_x or labels_y is character(0), or a factor with no levels, returns
 # an empty mapping (zero-row tibble or zero-by-zero matrix, per format).
 cohort_mapping <- function(labels_x,

@@ -15,16 +15,19 @@
 #' @return Character vector or factor with the same length as `labels`.
 #'
 #' @seealso
-#' - [period_standard()] Period equivalent of `age_standard()`
-#' - [cohort_standard()] Cohort equivalent of `age_standard()`
-#' - [age_labels()] Create age group labels
-#' - [age_coarsen_to()] Map labels onto an existing set of labels
+#' Related age functions
+#' - [age_labels()], [age_labels_one()], [age_labels_five()],
+#'   [age_labels_ten()], [age_labels_life()]: Create age group labels.
+#' - [age_coarsen_to()]: Coarsen to an existing set of labels.
+#'
+#' Period and cohort versions
+#' - [period_standard()]
+#' - [cohort_standard()]
 #'
 #' @examples
 #' labels <- c("Under 5", "5to9", "10--14", "100plus", "all")
 #' age_standard(labels)
 #' @export
-#' @template x-arg-call
 
 # Character input returns character; factor input returns factor with the same
 # length and ordered attribute. Element values and levels(labels)

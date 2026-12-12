@@ -31,8 +31,7 @@ Default is \code{TRUE}.}
 Character vector.
 }
 \description{
-Create labels for a reporting tree, in which records are
-tabulated at different levels of detail: detailed age groups,
+Create labels for a \link[=reporting_trees]{reporting tree}: detailed age groups,
 broader age groups, and, optionally, age not stated.
 }
 \details{
@@ -44,7 +43,6 @@ Broader age groups can be given in any order, and can nest
 to any depth: for instance, \code{nodes = c("0-14", "15+", "15-64", "65+")}
 describes a tree where \code{"15+"} is divided into \code{"15-64"} and
 \code{"65+"}, each of which is divided into detailed age groups.
-Leaves do not need to be the same distance from the root.
 
 Each broad age group must start and end at values in \code{breaks}
 (or be open, if \code{open_right} is \code{TRUE}), so that it is a union
@@ -87,12 +85,16 @@ age_labels_tree(
 )
 }
 \seealso{
+Related age functions
 \itemize{
-\item \code{\link[=age_labels]{age_labels()}} Create labels without broad age groups
-\item \code{\link[=age_set_order_tree]{age_set_order_tree()}} Order existing labels as a tree
-\item \code{\link[=age_diagnose_values]{age_diagnose_values()}} Check labels, including with
-\code{valid_tree = TRUE}
-\item \code{\link[=period_labels_tree]{period_labels_tree()}} Period equivalent of \code{age_labels_tree()}
-\item \code{\link[=cohort_labels_tree]{cohort_labels_tree()}} Cohort equivalent of \code{age_labels_tree()}
+\item \code{\link[=age_labels]{age_labels()}}, \code{\link[=age_labels_one]{age_labels_one()}}, \code{\link[=age_labels_five]{age_labels_five()}},
+\code{\link[=age_labels_ten]{age_labels_ten()}}, \code{\link[=age_labels_life]{age_labels_life()}}: Create age group labels.
+\item \code{\link[=age_set_order_tree]{age_set_order_tree()}}: Order labels as a reporting tree.
+}
+
+Period and cohort versions
+\itemize{
+\item \code{\link[=period_labels_tree]{period_labels_tree()}}
+\item \code{\link[=cohort_labels_tree]{cohort_labels_tree()}}
 }
 }

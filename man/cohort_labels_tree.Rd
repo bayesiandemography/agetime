@@ -49,8 +49,7 @@ Default is \code{TRUE}.}
 Character vector.
 }
 \description{
-Create labels for a reporting tree, in which records are
-tabulated at different levels of detail: detailed cohorts,
+Create labels for a \link[=reporting_trees]{reporting tree}: detailed cohorts,
 broader cohorts, and, optionally, cohort not stated.
 }
 \details{
@@ -59,7 +58,6 @@ created from \code{breaks}, \code{open_left}, and \code{open_right}, exactly as 
 \code{\link[=cohort_labels]{cohort_labels()}}. Broader cohorts are supplied through \code{nodes},
 as ordinary cohort labels. Broader cohorts can be given
 in any order, and can nest to any depth.
-Leaves do not need to be the same distance from the root.
 
 Labels in \code{nodes} are interpreted using the same rules as
 are used to format the leaves, as set by \code{format_single} and
@@ -119,12 +117,16 @@ cohort_labels_tree(
 )
 }
 \seealso{
+Related cohort functions
 \itemize{
-\item \code{\link[=cohort_labels]{cohort_labels()}} Create labels without broad cohorts
-\item \code{\link[=cohort_set_order_tree]{cohort_set_order_tree()}} Order existing labels as a tree
-\item \code{\link[=cohort_diagnose_values]{cohort_diagnose_values()}} Check labels, including with
-\code{valid_tree = TRUE}
-\item \code{\link[=age_labels_tree]{age_labels_tree()}} Age equivalent of \code{cohort_labels_tree()}
-\item \code{\link[=period_labels_tree]{period_labels_tree()}} Period equivalent of \code{cohort_labels_tree()}
+\item \code{\link[=cohort_labels]{cohort_labels()}}, \code{\link[=cohort_labels_one]{cohort_labels_one()}}, \code{\link[=cohort_labels_five]{cohort_labels_five()}},
+\code{\link[=cohort_labels_ten]{cohort_labels_ten()}}: Create cohort labels.
+\item \code{\link[=cohort_set_order_tree]{cohort_set_order_tree()}}: Order labels as a reporting tree.
+}
+
+Age and period versions
+\itemize{
+\item \code{\link[=age_labels_tree]{age_labels_tree()}}
+\item \code{\link[=period_labels_tree]{period_labels_tree()}}
 }
 }

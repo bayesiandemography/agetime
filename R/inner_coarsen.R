@@ -317,6 +317,43 @@ inner_coarsen_to <- function(labels,
                              interpret_single,
                              interpret_multi,
                              interpret_fail) {
+  matched <- match_labels_to(
+    labels = labels,
+    to = to,
+    label_type = label_type,
+    interpret_single = interpret_single,
+    interpret_multi = interpret_multi,
+    interpret_fail = interpret_fail,
+    source = "to"
+  )
+  factor_matched(matched)
+}
+
+
+#' Match Labels to the Labels in a Target Set
+#'
+#' Shared by `inner_coarsen_to()` and `inner_set_levels()`.
+#' Checks `to`, then finds, for each unique label in `labels`,
+#' the label in `to` that contains it.
+#'
+#' @inheritParams inner_coarsen_to
+#' @param source `"to"` for `*_coarsen_to()` or `"set_levels"`
+#' for `*_set_levels()`. Used in error messages.
+#' @returns A list with `levels` (levels of the result),
+#' `i_new` (for each unique label, its position in `levels`),
+#' `i_x_to_xu` (for each label, its position among unique labels),
+#' `labels_unique` (unique labels), `m_old` and `m_new`
+#' (interval matrices for unique labels and for `levels`),
+#' and `is_ordered`.
+#'
+#' @noRd
+match_labels_to <- function(labels,
+                            to,
+                            label_type,
+                            interpret_single,
+                            interpret_multi,
+                            interpret_fail,
+                            source) {
   is_factor <- is.factor(labels)
   is_ordered <- is_factor && is.ordered(labels)
   labels <- to_character_or_factor(
@@ -329,14 +366,27 @@ inner_coarsen_to <- function(labels,
     nm_labels = "to",
     length_zero_ok = TRUE
   )
+  to <- na_to_missing(to)
+  empty <- list(
+    levels = character(),
+    i_new = integer(),
+    i_x_to_xu = integer(),
+    labels_unique = character(),
+    m_old = matrix(numeric(), ncol = 2L),
+    m_new = matrix(numeric(), ncol = 2L),
+    is_ordered = is_ordered
+  )
   if (mapping_has_no_labels(to)) {
     if (mapping_has_no_labels(labels)) {
-      return(factor(levels = character(), ordered = is_ordered))
+      return(empty)
     }
-    cli::cli_abort(c(
-      "{.arg {arg_nm('to')}} has no labels.",
-      i = "Supply at least one label to coarsen to?"
-    ), call = user_frame())
+    msg <- c("{.arg {arg_nm('to')}} has no labels.")
+    if (source == "to") {
+      msg <- c(msg, "*" = "Supply at least one label to coarsen to?")
+    } else {
+      msg <- c(msg, "*" = "Supply at least one label?")
+    }
+    abort_msg(msg, call = user_frame())
   }
   intervals_to <- intervals(
     labels = to,
@@ -350,14 +400,9 @@ inner_coarsen_to <- function(labels,
     intervals_to = intervals_to,
     label_type = label_type
   )
-  levels_output <- get_labels_unique(intervals_to)
+  empty$levels <- get_labels_unique(intervals_to)
   if (mapping_has_no_labels(labels)) {
-    return(factor(
-      character(0),
-      levels = levels_output,
-      ordered = is_ordered,
-      exclude = NULL
-    ))
+    return(empty)
   }
   intervals_labels <- intervals(
     labels = labels,
@@ -377,18 +422,33 @@ inner_coarsen_to <- function(labels,
     m_new = m_new,
     m_old = m_old,
     label_type = label_type,
-    source = "to"
+    source = source
   )
-  i_new <- apply(m_contains, 2L, which)
-  if (length(labels) > 0L) {
-    ans <- levels_output[i_new][get_i_x_to_xu(intervals_labels)]
-  } else {
-    ans <- character(0)
-  }
+  list(
+    levels = get_labels_unique(intervals_to),
+    i_new = as.integer(apply(m_contains, 2L, which)),
+    i_x_to_xu = get_i_x_to_xu(intervals_labels),
+    labels_unique = get_labels_unique(intervals_labels),
+    m_old = m_old,
+    m_new = m_new,
+    is_ordered = is_ordered
+  )
+}
+
+
+#' Build the Factor from Matched Labels
+#'
+#' @param matched Return value of `match_labels_to()`.
+#' @returns A factor with levels `matched$levels`.
+#'
+#' @noRd
+factor_matched <- function(matched) {
+  levels <- matched[["levels"]]
+  ans <- levels[matched[["i_new"]]][matched[["i_x_to_xu"]]]
   factor(
     x = ans,
-    levels = levels_output,
-    ordered = is_ordered,
+    levels = levels,
+    ordered = matched[["is_ordered"]],
     exclude = NULL
   )
 }

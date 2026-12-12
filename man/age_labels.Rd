@@ -71,6 +71,8 @@ Character vector.
 }
 \description{
 Create a new set of age group labels.
+\code{age_labels_life()} creates the age groups used in an
+\link[=life_table_ages]{abridged life table}.
 }
 \section{Rules for formatting output}{
 \tabular{lll}{
@@ -78,17 +80,6 @@ Create a new set of age group labels.
    single \tab \verb{[a,a+1) -> "a"} \tab \verb{[10,11) -> "10"} \cr
    multi \tab \verb{[a,a+n) -> "a-<a+n-1>"} \tab \verb{[10,15) -> "10-14"} \cr
    open on right \tab \verb{[a,Inf) -> "a+"} \tab \verb{[85,Inf) -> "85+"} \cr
-}
-}
-
-\section{Abridged and complete life tables}{
-
-\itemize{
-\item An abridged life table uses age groups \code{"0"}
-and \code{"1-4"}, followed by 5-year age groups such as \code{"5-9"} and \code{"10-14"}.
-\item A complete life table uses single-year age groups such as \code{"0"}, \code{"1"}, and \code{"2"}.
-\item Both types of life table usually have an open age group
-such as \code{"85+"} or \code{"100+"}.
 }
 }
 
@@ -134,10 +125,18 @@ age_labels(
 age_labels_life(lower_last = 75)
 }
 \seealso{
+Related age functions
 \itemize{
-\item \code{\link[=age_standard]{age_standard()}} Clean existing labels
-\item \code{\link[=age_coarsen_to]{age_coarsen_to()}} Map labels onto an existing set of labels
-\item \code{\link[=period_labels]{period_labels()}} Period equivalent of \code{age_labels()}
-\item \code{\link[=cohort_labels]{cohort_labels()}} Cohort equivalent of \code{age_labels()}
+\item \code{\link[=age_labels_tree]{age_labels_tree()}}: Create labels for a reporting tree.
+\item \code{\link[=age_extend]{age_extend()}}: Add age groups to the end of a set.
+\item \code{\link[=age_standard]{age_standard()}}: Convert labels to the standard format.
+}
+
+Period and cohort versions
+\itemize{
+\item \code{\link[=period_labels]{period_labels()}}, \code{\link[=period_labels_one]{period_labels_one()}}, \code{\link[=period_labels_five]{period_labels_five()}},
+\code{\link[=period_labels_ten]{period_labels_ten()}}
+\item \code{\link[=cohort_labels]{cohort_labels()}}, \code{\link[=cohort_labels_one]{cohort_labels_one()}}, \code{\link[=cohort_labels_five]{cohort_labels_five()}},
+\code{\link[=cohort_labels_ten]{cohort_labels_ten()}}
 }
 }

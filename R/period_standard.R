@@ -18,16 +18,19 @@
 #' @inherit age_standard return
 #'
 #' @seealso
-#' - [age_standard()] Age equivalent of `period_standard()`
-#' - [cohort_standard()] Cohort equivalent of `period_standard()`
-#' - [period_labels()] Create period labels
-#' - [period_coarsen_to()] Map labels onto an existing set of labels
+#' Related period functions
+#' - [period_labels()], [period_labels_one()], [period_labels_five()],
+#'   [period_labels_ten()]: Create period labels.
+#' - [period_coarsen_to()]: Coarsen to an existing set of labels.
+#'
+#' Age and cohort versions
+#' - [age_standard()]
+#' - [cohort_standard()]
 #'
 #' @examples
 #' labels <- c("2025to2030", "1910--1915", " 2022 ", "all")
 #' period_standard(labels)
 #' @export
-#' @template x-arg-call
 period_standard <- function(labels,
                             interpret_single = c("lower", "upper"),
                             interpret_multi = NULL,

@@ -1,12 +1,16 @@
 #' Work with Age, Period, and Cohort Labels
 #'
-#' Functions for working with
-#' labels for age groups, periods, and cohorts.
+#' Functions for working with labels for age groups, periods,
+#' and cohorts.
+#'
+#' For an introduction to reporting trees, see [reporting_trees].
+#' For age groups in life tables, see [life_table_ages].
 #'
 #' @section Functions:
 #'
 #' **Extract lower limits, upper limits, widths, midpoints, intervals**
-#' |                  |                     |                     |
+#'
+#' |              |                     |                     |
 #' |------------------|---------------------|---------------------|
 #' | [age_lower()]    | [period_lower()]    | [cohort_lower()]    |
 #' | [age_upper()]    | [period_upper()]    | [cohort_upper()]    |
@@ -40,21 +44,17 @@
 #' | [age_coarsen_ten()]  | [period_coarsen_ten()] | [cohort_coarsen_ten()] |
 #' | [age_coarsen_life()] |                      |                      |
 #'
+#' **Coarsen a column in a data frame**
+#'
+#' |                     |                      |                      |
+#' |---------------------|----------------------|----------------------|
+#' | [age_df_coarsen_to()] | [period_df_coarsen_to()] | [cohort_df_coarsen_to()] |
+#'
 #' **Continue series**
 #'
 #' |                 |                   |                   |
 #' |-----------------|-------------------|-------------------|
 #' | [age_extend()]  | [period_extend()] | [cohort_extend()] |
-#'
-#' **Fill in gaps in levels**
-#'
-#' |                          |                           |                           |
-#' |--------------------------|---------------------------|---------------------------|
-#' | [age_fill()]      | [period_fill()]    | [cohort_fill()]    |
-#' | [age_fill_one()]  | [period_fill_one()] | [cohort_fill_one()] |
-#' | [age_fill_five()] | [period_fill_five()] | [cohort_fill_five()] |
-#' | [age_fill_ten()]  | [period_fill_ten()] | [cohort_fill_ten()] |
-#' | [age_fill_life()] |                           |                           |
 #'
 #' **Define open intervals**
 #'
@@ -62,6 +62,12 @@
 #' |---------------------|-----------------------|-----------------------|
 #' |  | [period_set_open_left()] | [cohort_set_open_left()] |
 #' | [age_set_open_right()] | [period_set_open_right()] | [cohort_set_open_right()] |
+#'
+#' **Use an existing set of labels as levels**
+#'
+#' |                     |                         |                         |
+#' |---------------------|-------------------------|-------------------------|
+#' | [age_set_levels()] | [period_set_levels()] | [cohort_set_levels()] |
 #'
 #' **Put levels in order**
 #'
@@ -81,23 +87,25 @@
 #' | [age_labels_life()] |                         |                         |
 #' | [age_labels_tree()] | [period_labels_tree()] | [cohort_labels_tree()] |
 #'
-#' **Characterise labels or make assertions**
+#' **Check factor levels**
 #'
 #' |                |                   |                   |
 #' |----------------|-------------------|-------------------|
 #' | [age_diagnose_levels()]  | [period_diagnose_levels()]  | [cohort_diagnose_levels()]  |
-#' | [age_diagnose_values()]  | [period_diagnose_values()]  | [cohort_diagnose_values()]  |
 #' | [age_assert_levels()] | [period_assert_levels()] | [cohort_assert_levels()] |
-#' | [age_assert_values()] | [period_assert_values()] | [cohort_assert_values()] |
-#' | [age_diagnose_coarsen()] | [period_diagnose_coarsen()] | [cohort_diagnose_coarsen()] |
-#' | [age_assert_coarsen()] | [period_assert_coarsen()] | [cohort_assert_coarsen()] |
+#'
+#' **Check observed values in a data frame**
+#'
+#' |                |                   |                   |
+#' |----------------|-------------------|-------------------|
+#' | [age_df_diagnose_values()]  | [period_df_diagnose_values()]  | [cohort_df_diagnose_values()]  |
+#' | [age_df_assert_values()] | [period_df_assert_values()] | [cohort_df_assert_values()] |
 #'
 #' **Create mappings between labels**
 #'
 #' |                 |                    |                    |
 #' |-----------------|--------------------|--------------------|
 #' | [age_mapping()] | [period_mapping()] | [cohort_mapping()] |
-#'
 #'
 #' @docType package
 #' @name agetime-package

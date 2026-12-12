@@ -3,8 +3,6 @@
 \name{period_diagnose_levels}
 \alias{period_diagnose_levels}
 \alias{period_assert_levels}
-\alias{period_diagnose_values}
-\alias{period_assert_values}
 \title{Diagnostics and Assertions for Periods}
 \usage{
 period_diagnose_levels(
@@ -29,49 +27,6 @@ period_diagnose_levels(
 )
 
 period_assert_levels(
-  labels,
-  no_overlap = FALSE,
-  no_gap = FALSE,
-  no_total = FALSE,
-  no_subtotal = FALSE,
-  no_missing = FALSE,
-  no_open_left = FALSE,
-  no_open_right = FALSE,
-  has_total = FALSE,
-  has_subtotal = FALSE,
-  has_missing = FALSE,
-  has_open_left = FALSE,
-  has_open_right = FALSE,
-  valid_tree = FALSE,
-  interpret_single = c("lower", "upper"),
-  interpret_multi = NULL,
-  interpret_fail = c("error", "warn", "silent"),
-  x_arg = rlang::caller_arg(labels),
-  call = rlang::current_env()
-)
-
-period_diagnose_values(
-  labels,
-  no_overlap = FALSE,
-  no_gap = FALSE,
-  no_total = FALSE,
-  no_subtotal = FALSE,
-  no_missing = FALSE,
-  no_open_left = FALSE,
-  no_open_right = FALSE,
-  has_total = FALSE,
-  has_subtotal = FALSE,
-  has_missing = FALSE,
-  has_open_left = FALSE,
-  has_open_right = FALSE,
-  valid_tree = FALSE,
-  interpret_single = c("lower", "upper"),
-  interpret_multi = NULL,
-  interpret_fail = c("error", "warn", "silent"),
-  x_arg = rlang::caller_arg(labels)
-)
-
-period_assert_values(
   labels,
   no_overlap = FALSE,
   no_gap = FALSE,
@@ -153,17 +108,8 @@ is open on the right (has no upper limit),
 as defined by \code{\link[=period_is_open_right]{period_is_open_right()}}.
 Default is \code{FALSE} (don't check).}
 
-\item{valid_tree}{Check that periods form a reporting tree:
-any two periods either do not overlap, or one contains the other,
-and the most detailed periods (those containing no other period)
-cover the full span of the periods, with no gaps.
-Totals and missing values, as defined by \code{\link[=period_is_total]{period_is_total()}}
-and \code{\link[=period_is_missing]{period_is_missing()}}, are removed before the check.
-Unlike \code{no_overlap}, repeated labels, and different labels
-that describe the same interval, are allowed.
-Whether the span is open on the left or right is checked by
-\code{has_open_left} and \code{has_open_right}.
-See the section on reporting trees.
+\item{valid_tree}{Check that periods form a
+\link[=reporting_trees]{reporting tree}.
 Default is \code{FALSE} (don't check).}
 
 \item{interpret_single}{How to interpret a label for a single year,
@@ -177,42 +123,31 @@ and \code{"below_upper"}. See below for details.}
 
 \item{interpret_fail}{Action if element of \code{labels}
 cannot be interpreted. Choices are \code{"error"} (the default),
-\code{"warn"}, and \code{"silent"}.}
+\code{"warn"}, and \code{"silent"}.
+Labels that can't be interpreted become \code{NA}, which other
+\pkg{agetime} functions read as missing.}
 
-\item{x_arg}{Name of \code{labels} to use in error and warning
-messages, including messages about labels that cannot be
-interpreted. Defaults to the expression supplied for \code{labels}.
-A function that calls a \code{diagnose} or \code{assert} function can
-supply its own name, such as \code{"data$age"}.}
+\item{x_arg}{For developers. Name of \code{labels} to use in error and warning
+messages. Defaults to the expression supplied for \code{labels}.}
 
-\item{call}{Execution environment of the function
-to be named in error messages from the \code{assert} functions.
-The default is the \code{assert} function itself, so that errors
-name, for instance, \code{period_assert_values()}. A function that
-calls an \code{assert} function can supply
-\code{call = rlang::current_env()}, so that errors name that
-function instead.}
+\item{call}{For developers. Environment of the function to name
+in error and warning messages.}
 }
 \value{
 \itemize{
-\item \code{period_diagnose_levels()} and \code{period_diagnose_values()} return a list
-with a logical flag called \code{ok} and a \link[tibble:tibble]{tibble}
-called \code{details}.
-\item \code{period_assert_levels()} and \code{period_assert_values()} return \code{labels}
-invisibly, or raise an error.
+\item \code{period_diagnose_levels()} returns a list with a logical \code{ok} flag
+and a \code{details} tibble containing \code{condition}, \code{passed}, and \code{comment}.
+\item \code{period_assert_levels()} returns \code{labels} invisibly, or raises an error.
 }
 }
 \description{
 Check whether period labels meet conditions.
 The \code{diagnose} functions report on each condition, and the
 \code{assert} functions throw an error if a condition is not met.
-\itemize{
-\item \code{period_diagnose_values()} and \code{period_assert_values()} check the
-elements of \code{labels}.
-\item \code{period_diagnose_levels()} and \code{period_assert_levels()} check
+
+\code{period_diagnose_levels()} and \code{period_assert_levels()} check
 the levels of \code{labels}, including any unused levels.
 Both functions require \code{labels} to be a factor.
-}
 
 Conditions include:
 \itemize{
@@ -222,167 +157,31 @@ Conditions include:
 \item Having, or not having, open periods
 }
 }
-\section{Presence and absence checks}{
-
-
-Arguments starting with \code{no_} require absence; arguments starting with
-\code{has_} require at least one occurrence. \code{FALSE} means that the check
-is not requested. On empty input, \code{no_} checks pass and \code{has_} checks fail.
-A subtotal must be fully divided by two or more other intervals in the
-labels being checked. For factor levels, this includes unused levels;
-for values, unused levels are ignored.
-}
-
-\section{Reporting trees}{
-
-
-In a reporting tree, records are tabulated at different levels of
-detail. A census table, for instance, might have detailed
-periods, some broader periods for records with less detailed
-information, and a category for records with no information.
-The periods nest: any two either do not overlap, or one
-contains the other. The most detailed periods (the leaves of
-the tree) cover the full span, so that every broader period is
-divided exactly into narrower ones. Leaves do not need to be
-the same distance from the root: some broader periods can be
-divided further than others.
-
-Some tables use a label such as \code{"Total"} to mean that the
-period is not stated. Recode such labels to \code{"Missing"},
-for instance using \code{x[period_is_total(x)] <- "Missing"},
-so that they are not treated as totals (for instance
-by \code{no_total}).
-
-To check trees separately for each group, use \code{\link[dplyr:group_by]{dplyr::group_by()}}.
-}
-
-\section{Rules for interpreting inputs}{
-
-
-\strong{Single-year}
-
-Labels for single-year periods sometimes refer to
-the lower limits of periods, and sometimes
-refer to upper limits. For instance, the label \code{"2020"}
-is sometimes used to refer to the period that
-starts at midnight on 1 January 2020
-and ends at midnight on 1 January 2021,
-and is sometimes used to refer to the
-period that starts at midnight on 1 July 2019
-and ends at midnight on 1 July 2020.
-
-The \code{interpret_single} argument can be used to distinguish
-between the two conventions:\tabular{lll}{
-   \code{interpret_single} \tab \emph{Rule} \tab \emph{Example} \cr
-   \code{"lower"} \tab \verb{"a" -> [a,a+1)} \tab \verb{"2020" -> [2020,2021)} \cr
-   \code{"upper"} \tab \verb{"a" -> [a-1,a)} \tab \verb{"2020" -> [2019,2020)} \cr
-}
-
-
-\strong{Multi-year}
-
-In labels for multi-year periods, the second number is
-sometimes the upper limit of the period, and sometimes
-the upper limit minus 1. For instance, the period
-that starts at midnight on 1 January 2020 and ends
-at midnight on 1 January 2025 is sometimes labelled
-\code{"2020-2025"} and is sometimes labelled \code{"2020-2024"}.
-
-The \code{interpret_multi} argument can be used to distinguish
-between the two conventions:\tabular{lll}{
-   \code{interpret_multi} \tab \emph{Rule} \tab \emph{Example} \cr
-   \code{"at_upper"} \tab \verb{"a-b" -> [a,b)} \tab \verb{"2020-2025" -> [2020,2025)} \cr
-   \code{"below_upper"} \tab \verb{"a-b" -> [a,b+1)} \tab \verb{"2020-2024" -> [2020,2025)} \cr
-}
-
-
-If \code{interpret_multi} is \code{NULL} (the default), then multi-year
-labels are interpreted using the \code{"at_upper"} convention.
-If, however, the \code{"at_upper"} convention
-leads to intervals with
-widths 4, 9, 14, \dots, then \pkg{agetime} emits a message.
-Supplying an explicit value for \code{interpret_multi}
-silences this message.
-
-\strong{Open}
-
-A period that is open on the left has no lower limit,
-and a period that is open on the right has no upper limit.
-Labels for open periods are not affected by \code{interpret_single}
-or \code{interpret_multi}.
-
-Some examples of open periods:\tabular{ll}{
-   \emph{Label} \tab \emph{Interval} \cr
-   \code{"<2000"}, \code{"before 2000"}, \code{"under 2000"} \tab \verb{(-Inf,2000)} \cr
-   \code{"2000 or earlier"}, \code{"up to 2000"} \tab \verb{(-Inf,2001)} \cr
-   \code{"2000+"}, \code{"2000 or more"}, \code{"2000 or later"} \tab \verb{[2000,Inf)} \cr
-}
-
-
-Labels starting with \code{"-"}, such as \code{"-2000"}, are not accepted.
-}
-
 \examples{
-## require totals, subtotals, and missing values
-period_assert_values(
-  c("2020-2025", "2025-2030", "2020-2030", "Total", "Missing"),
-  has_total = TRUE,
-  has_subtotal = TRUE,
-  has_missing = TRUE
-)
+fac <- factor(c("2020-2025", "2025-2030", "2020-2025", "2025-2030"))
+period_diagnose_levels(fac, no_gap = TRUE, no_overlap = TRUE)
+period_assert_levels(fac, no_gap = TRUE)
 
-## require no subtotals
-period_diagnose_values(c("2020-2025", "2025-2030", "2020-2030"), no_subtotal = TRUE)
-
-lab <- period_labels_five(
-  lower_first = 2020,
-  lower_last = 2030
-)
-lab
-
-## get info on everything
-period_diagnose_values(
-  labels = lab,
-  no_overlap = TRUE,
-  no_gap = TRUE,
-  no_total = TRUE,
-  no_missing = TRUE
-)
-
-## throw error if overlap or gap
-period_assert_values(
-  labels = lab,
-  no_overlap = TRUE,
-  no_gap = TRUE
-)
-
-## repeated labels count as overlapping...
-df <- data.frame(
-  period = c("2020-2025", "2025-2030", "2020-2025", "2025-2030"),
-  sex = c("F", "F", "M", "M")
-)
-period_diagnose_values(df$period, no_overlap = TRUE)
-
-## ...so check within groups
-library(dplyr, warn.conflicts = FALSE)
-df |>
-  group_by(sex) |>
-  mutate(period = period_assert_values(period, no_overlap = TRUE))
-
-## factor with unused level
-fac <- factor(
-  x = "2020-2025",
-  levels = c("2020-2025", "2030-2035")
-)
-fac
+## unused levels are checked too
+fac <- factor("2020-2025",
+              levels = c("2020-2025", "2025-2030", "2030-2035"))
 period_diagnose_levels(fac, no_gap = TRUE)
-period_diagnose_values(fac, no_gap = TRUE)
 }
 \seealso{
+Related period functions
 \itemize{
-\item \code{\link[=age_assert_values]{age_assert_values()}}, \code{\link[=age_assert_levels]{age_assert_levels()}}
-\item \code{\link[=age_diagnose_values]{age_diagnose_values()}}, \code{\link[=age_diagnose_levels]{age_diagnose_levels()}}
-\item \code{\link[=cohort_assert_values]{cohort_assert_values()}}, \code{\link[=cohort_assert_levels]{cohort_assert_levels()}}
-\item \code{\link[=cohort_diagnose_values]{cohort_diagnose_values()}}, \code{\link[=cohort_diagnose_levels]{cohort_diagnose_levels()}}
+\item \code{\link[=period_df_diagnose_values]{period_df_diagnose_values()}}, \code{\link[=period_df_assert_values]{period_df_assert_values()}}: Check
+period labels in a data frame column, optionally within groups.
+\item \code{\link[=period_is_total]{period_is_total()}}: Find labels for totals.
+\item \code{\link[=period_is_subtotal]{period_is_subtotal()}}: Find labels for subtotals.
+\item \code{\link[=period_is_missing]{period_is_missing()}}: Find labels for missing values.
+\item \code{\link[=period_is_open_left]{period_is_open_left()}}, \code{\link[=period_is_open_right]{period_is_open_right()}}: Find periods
+that are open on the left or right.
+}
+
+Age and cohort versions
+\itemize{
+\item \code{\link[=age_diagnose_levels]{age_diagnose_levels()}}, \code{\link[=age_assert_levels]{age_assert_levels()}}
+\item \code{\link[=cohort_diagnose_levels]{cohort_diagnose_levels()}}, \code{\link[=cohort_assert_levels]{cohort_assert_levels()}}
 }
 }

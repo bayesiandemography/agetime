@@ -1,8 +1,11 @@
 ---
-title: "Quick start"
-output: rmarkdown::html_vignette
+title: "Get started"
+output:
+  rmarkdown::html_vignette:
+    toc: true
+    toc_depth: 2
 vignette: >
-  %\VignetteIndexEntry{Quick start}
+  %\VignetteIndexEntry{Get started}
   %\VignetteEngine{knitr::rmarkdown}
   %\VignetteEncoding{UTF-8}
 ---
@@ -14,7 +17,7 @@ knitr::opts_chunk$set(
 )
 ```
 
-Working with age group, period, and cohort labels can be awkward and error-prone. The `agetime` package makes it easier.
+`agetime` makes it easier to work with age, period, and cohort labels. It helps with tasks such as sorting, manipulating, and checking.
 
 ## Infer intervals from labels
 
@@ -46,27 +49,28 @@ df |>
 
 ## Find special labels
 
-`agetime` knows about totals and open intervals.
+`agetime` knows about totals, subtotals, missing values, and open intervals.
 
 ```{r filter-total-open}
 df <- tibble(
-  period = c("<2000", "2000-2010", "2010-2015", "Total"),
-  count  = c(5, 2, 6, 13)
+  period = c("<2000", "2000-2010", "2010-2015", "2015+", "Missing", "Total"),
+  count  = c(5, 2, 6, 4, 1, 18)
 )
 
 df |>
-  filter(!period_is_total(period))
+  filter(!period_is_total(period), !period_is_missing(period))
 
 df |>
-  filter(period_is_open_right(period))
+  filter(period_is_open_left(period) | period_is_open_right(period))
 ```
 
 ## Standardize messy labels
 
-`age_standard()` converts labels to a standard format:
+`age_standard()` converts labels to a standard format, including
+labels for totals and missing values:
 
 ```{r standard}
-x <- c("5to9", "10--14", "100plus")
+x <- c("5to9", "10--14", "Infants", "100plus", "Not stated", "ALL AGES")
 age_standard(x)
 ```
 
@@ -85,37 +89,74 @@ Use the `age_coarsen` functions to convert to wider age groups.
 ```{r coarsen}
 x <- c("0-4", "5-9", "10-14", "50-54")
 age_coarsen(x, breaks = c(0, 15, 55))
-age_coarsen_five(x)
+age_coarsen_ten(x)
 ```
 
-Use the `age_fill` functions to add intermediate levels:
+`age_coarsen_to()` coarsens to an existing set of labels:
 
-```{r fill}
+```{r coarsen-to}
+age_coarsen_to(x, to = c("0-14", "15-64", "65+"))
+```
+
+`age_set_levels()` makes an existing set of labels the levels, so that tables show age groups with no observations:
+
+```{r set-levels}
+all_ages <- age_labels_ten(lower_last = 50, open_right = FALSE)
 x |>
-  age_coarsen_five() |>
-  age_fill_five()
+  age_coarsen_ten() |>
+  age_set_levels(to = all_ages) |>
+  table()
 ```
+
+Use functions such as `age_coarsen_life()` to work with age groups used in abridged life tables (`"0"`, `"1-4"`, `"5-9"`, ...).
 
 ## Check and assert
 
-Check whether period labels conform to expectations:
+Check observed period labels in a data frame, optionally within groups:
 
 ```{r check}
 lab <- period_labels_five(
   lower_first = 2000,
   lower_last = 2020
 )
-period_diagnose_values(
-  lab,
+period_df_diagnose_values(
+  data.frame(period = lab),
+  period = period,
   no_overlap = TRUE,
   no_gap = TRUE,
   no_open_right = TRUE
 )
 ```
 
-`period_assert_values()` throws an error if a check fails.
-`period_diagnose_levels()` and `period_assert_levels()` check
-the levels of a factor, including unused levels.
+## Reporting trees
+
+Datasets often mix together data with varying levels of detail.
+
+```{r tree-data}
+df <- tribble(
+  ~age,      ~count,
+  "Total",      925,
+  "15+",        750,
+  "0-4",         50,
+  "Missing",     10,
+  "0-14",       165,
+  "10-14",       60,
+  "15-64",      600,
+  "5-9",         55,
+  "65+",        150
+)
+```
+
+`agetime` calls mixed labels a 'reporting tree' and contains functions for working with them. For instance,
+
+```{r tree-functions}
+df |>
+  mutate(age = age_set_order_tree(age)) |>
+  arrange(age)
+
+df |>
+  filter(age_is_subtotal(age))
+```
 
 ## Create mappings
 
@@ -133,34 +174,113 @@ age_mapping(
 ```
 
 
-## Age, period, and cohort
+## Complete list of functions in agetime
 
-Most functions have age, period, and cohort equivalents. For instance:
+**Extract lower limits, upper limits, widths, midpoints, intervals**
 
-| Age                 | Period                 | Cohort                 |
-|---------------------|------------------------|------------------------|
-| `age_lower()`       | `period_lower()`       | `cohort_lower()`       |
-| `age_standard()`    | `period_standard()`    | `cohort_standard()`    |
+| Age | Period | Cohort |
+|-----|--------|--------|
+| `age_lower()` | `period_lower()` | `cohort_lower()` |
+| `age_upper()` | `period_upper()` | `cohort_upper()` |
+| `age_width()` | `period_width()` | `cohort_width()` |
+| `age_mid()` | `period_mid()` | `cohort_mid()` |
+| `age_interval()` | `period_interval()` | `cohort_interval()` |
+
+**Identify open intervals, totals, and missing values**
+
+| Age | Period | Cohort |
+|-----|--------|--------|
+|  | `period_is_open_left()` | `cohort_is_open_left()` |
+| `age_is_open_right()` | `period_is_open_right()` | `cohort_is_open_right()` |
+| `age_is_total()` | `period_is_total()` | `cohort_is_total()` |
+| `age_is_missing()` | `period_is_missing()` | `cohort_is_missing()` |
+| `age_is_subtotal()` | `period_is_subtotal()` | `cohort_is_subtotal()` |
+
+**Use `agetime` default format**
+
+| Age | Period | Cohort |
+|-----|--------|--------|
+| `age_standard()` | `period_standard()` | `cohort_standard()` |
+
+**Coarsen intervals**
+
+| Age | Period | Cohort |
+|-----|--------|--------|
+| `age_coarsen()` | `period_coarsen()` | `cohort_coarsen()` |
+| `age_coarsen_to()` | `period_coarsen_to()` | `cohort_coarsen_to()` |
+| `age_coarsen_five()` | `period_coarsen_five()` | `cohort_coarsen_five()` |
+| `age_coarsen_ten()` | `period_coarsen_ten()` | `cohort_coarsen_ten()` |
+| `age_coarsen_life()` |  |  |
+
+**Coarsen a column in a data frame**
+
+| Age | Period | Cohort |
+|-----|--------|--------|
+| `age_df_coarsen_to()` | `period_df_coarsen_to()` | `cohort_df_coarsen_to()` |
+
+**Continue series**
+
+| Age | Period | Cohort |
+|-----|--------|--------|
+| `age_extend()` | `period_extend()` | `cohort_extend()` |
+
+**Define open intervals**
+
+| Age | Period | Cohort |
+|-----|--------|--------|
+|  | `period_set_open_left()` | `cohort_set_open_left()` |
+| `age_set_open_right()` | `period_set_open_right()` | `cohort_set_open_right()` |
+
+**Use an existing set of labels as levels**
+
+| Age | Period | Cohort |
+|-----|--------|--------|
+| `age_set_levels()` | `period_set_levels()` | `cohort_set_levels()` |
+
+**Put levels in order**
+
+| Age | Period | Cohort |
+|-----|--------|--------|
+| `age_set_order()` | `period_set_order()` | `cohort_set_order()` |
+| `age_set_order_tree()` | `period_set_order_tree()` | `cohort_set_order_tree()` |
+
+**Create new labels**
+
+| Age | Period | Cohort |
+|-----|--------|--------|
+| `age_labels()` | `period_labels()` | `cohort_labels()` |
+| `age_labels_one()` | `period_labels_one()` | `cohort_labels_one()` |
 | `age_labels_five()` | `period_labels_five()` | `cohort_labels_five()` |
-| `age_coarsen()`     | `period_coarsen()`     | `cohort_coarsen()`     |
+| `age_labels_ten()` | `period_labels_ten()` | `cohort_labels_ten()` |
+| `age_labels_life()` |  |  |
+| `age_labels_tree()` | `period_labels_tree()` | `cohort_labels_tree()` |
 
+**Check factor levels**
 
-## Function tasks
+| Age | Period | Cohort |
+|-----|--------|--------|
+| `age_diagnose_levels()` | `period_diagnose_levels()` | `cohort_diagnose_levels()` |
+| `age_assert_levels()` | `period_assert_levels()` | `cohort_assert_levels()` |
 
-`agetime` functions fall into five groups:
+**Check observed values in a data frame**
 
-| Task | Examples (`age`/`period`/`cohort` omitted) | Return value |
-|-------------------------------------------|---------------------------------------------------------------|----------------------------------|
-| Extract limits or identify special labels | `_lower()`, `_upper()`, `_mid()`, `_width()`, `_is_total()` | Numeric or logical |
-| Create a new series, or reformat existing labels | `_interval()`, `_labels_five()`, `_standard()`, `_extend()` | Character, or same type as `labels` |
-| Recode values and set factor levels | `_coarsen()`, `_fill()`, `_set_open_right()`, `_set_order()` | Factor |
-| Validate labels | `_diagnose_values()`, `_assert_values()` | Diagnostics, or `labels` |
-| Relate two sets of labels | `_mapping()` | Tibble or matrix |
+| Age | Period | Cohort |
+|-----|--------|--------|
+| `age_df_diagnose_values()` | `period_df_diagnose_values()` | `cohort_df_diagnose_values()` |
+| `age_df_assert_values()` | `period_df_assert_values()` | `cohort_df_assert_values()` |
+
+**Create mappings between labels**
+
+| Age | Period | Cohort |
+|-----|--------|--------|
+| `age_mapping()` | `period_mapping()` | `cohort_mapping()` |
 
 
 ## More information
 
-- `?agetime` for a full list of functions
-- [Cookbook](cookbook.html) for suggestions for performing common label-related tasks
-- [Troubleshooting](troubleshooting.html) for solutions to common problems
+- `?agetime`: List of functions, with links to help
+- `?reporting_trees`: Mixing labels with different levels of detail
+- `?life_table_ages`: Age groups for abridged life tables
+- [Cookbook](cookbook.html): Suggestions for common label-related tasks
+- [Troubleshooting](troubleshooting.html): Solutions to common problems
 - Package website: <https://bayesiandemography.github.io/agetime/>

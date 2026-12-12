@@ -47,13 +47,13 @@ resolve_interpret_multi <- function(interpret_multi,
     l <- m[row, 1L]
     u <- m[row, 2L]
     w <- width[[row]]
-    cli::cli_inform(c(
+    inform_msg(c(
       "Interpreting {.val {label}} as [{l}, {u}), which has width {w}.",
       i = paste0(
         "If {.val {label}} should instead be interpreted as [{l}, {u + 1}), ",
-        "set {.arg interpret_multi} to {.val {\"below_upper\"}}."
+        "set {.arg interpret_multi} to {.val {\"below_upper\"}}?"
       ),
-      i = "Supplying a value for {.arg interpret_multi} silences this message."
+      i = "Supply a value for {.arg interpret_multi} to silence this message?"
     ))
   }
   ans

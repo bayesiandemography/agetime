@@ -10,6 +10,9 @@
 #' Subtotals are distinct from grand total labels such as `"Total"` or `"All"`,
 #' which are identified by [cohort_is_total()].
 #'
+#' In a [reporting tree][reporting_trees], subtotals are the labels
+#' between the root and the leaves.
+#'
 #' If `labels` is a factor, unused levels are ignored.
 #'
 #' @inheritSection cohort_lower Rules for interpreting inputs
@@ -20,12 +23,19 @@
 #' If `labels` has names, the result has the same names.
 #'
 #' @seealso
-#' - [age_is_subtotal()] Age equivalent of `cohort_is_subtotal()`
-#' - [period_is_subtotal()] Period equivalent of `cohort_is_subtotal()`
-#' - [cohort_is_total()] Identify grand totals
-#' - [cohort_is_missing()] Identify missing cohort labels
-#' - [cohort_is_open_left()] Identify cohorts open on left
-#' - [cohort_is_open_right()] Identify cohorts open on right
+#' Related cohort functions
+#' - [cohort_is_total()]: Find labels for totals.
+#' - [cohort_is_missing()]: Find labels for missing values.
+#' - [cohort_is_open_left()], [cohort_is_open_right()]: Find cohorts
+#'   that are open on the left or right.
+#' - [cohort_diagnose_levels()], [cohort_assert_levels()]: Check the
+#'   levels of a factor, including unused levels.
+#' - [cohort_df_diagnose_values()], [cohort_df_assert_values()]: Check
+#'   cohort labels in a data frame column, optionally within groups.
+#'
+#' Age and period versions
+#' - [age_is_subtotal()]
+#' - [period_is_subtotal()]
 #'
 #' @examples
 #' labels <- c(
@@ -54,7 +64,6 @@
 #' df |>
 #'   filter(!cohort_is_subtotal(cohort))
 #' @export
-#' @template x-arg-call
 
 # When length(labels) == 0, returns logical(0).
 cohort_is_subtotal <- function(labels,

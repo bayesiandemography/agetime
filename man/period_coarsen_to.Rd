@@ -31,21 +31,18 @@ and \code{"below_upper"}. See below for details.}
 
 \item{interpret_fail}{Action if an element of \code{labels} or \code{to}
 cannot be interpreted. Choices are \code{"error"} (the default),
-\code{"warn"}, and \code{"silent"}.}
+\code{"warn"}, and \code{"silent"}.
+Labels that can't be interpreted become \code{NA}, which other
+\pkg{agetime} functions read as missing.}
 
-\item{x_arg}{Name of \code{labels} to use in error and warning
-messages. Defaults to the expression supplied for \code{labels}.
-A function that calls this function can supply its own name,
-such as \code{"data$age"}.}
+\item{x_arg}{For developers. Name of \code{labels} to use in error and warning
+messages. Defaults to the expression supplied for \code{labels}.}
 
-\item{to_arg}{Name of \code{to} to use in error and warning
+\item{to_arg}{For developers. Name of \code{to} to use in error and warning
 messages. Defaults to the expression supplied for \code{to}.}
 
-\item{call}{Execution environment of the function to name
-in error and warning messages. The default is this function
-itself. A function that calls this function can supply
-\code{call = rlang::current_env()}, so that messages name it
-instead.}
+\item{call}{For developers. Environment of the function to name
+in error and warning messages.}
 }
 \value{
 Factor with the same length as \code{labels}.
@@ -141,14 +138,20 @@ period_coarsen_to(labels, to)
 period_coarsen_to(c("2020", "2021"), to)
 }
 \seealso{
+Related period functions
 \itemize{
-\item \code{\link[=period_coarsen]{period_coarsen()}} Coarsen using break points
-\item \code{\link[=period_mapping]{period_mapping()}} Inspect the relationship between two sets of labels
-\item \code{\link[=period_assert_coarsen]{period_assert_coarsen()}}, \code{\link[=period_diagnose_coarsen]{period_diagnose_coarsen()}} Check complete aggregation
-to a target classification
-\item \code{\link[=period_labels]{period_labels()}} Create period labels
-\item \code{\link[=period_standard]{period_standard()}} Clean existing labels
-\item \code{\link[=age_coarsen_to]{age_coarsen_to()}} Age equivalent of \code{period_coarsen_to()}
-\item \code{\link[=cohort_coarsen_to]{cohort_coarsen_to()}} Cohort equivalent of \code{period_coarsen_to()}
+\item \code{\link[=period_coarsen]{period_coarsen()}}: Coarsen to periods defined by break points.
+\item \code{\link[=period_df_coarsen_to]{period_df_coarsen_to()}}: Coarsen a period column in a data frame,
+using target labels that can differ between groups.
+\item \code{\link[=period_mapping]{period_mapping()}}: Show how two sets of labels relate.
+\item \code{\link[=period_set_levels]{period_set_levels()}}: Use an existing set of labels as levels, without
+changing periods.
+\item \code{\link[=period_standard]{period_standard()}}: Convert labels to the standard format.
+}
+
+Age and cohort versions
+\itemize{
+\item \code{\link[=age_coarsen_to]{age_coarsen_to()}}
+\item \code{\link[=cohort_coarsen_to]{cohort_coarsen_to()}}
 }
 }

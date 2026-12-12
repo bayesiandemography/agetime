@@ -16,18 +16,15 @@ age_set_order_tree(
 
 \item{interpret_fail}{Action if element of \code{labels}
 cannot be interpreted. Choices are \code{"error"} (the default),
-\code{"warn"}, and \code{"silent"}.}
+\code{"warn"}, and \code{"silent"}.
+Labels that can't be interpreted become \code{NA}, which other
+\pkg{agetime} functions read as missing.}
 
-\item{x_arg}{Name of \code{labels} to use in error and warning
-messages. Defaults to the expression supplied for \code{labels}.
-A function that calls this function can supply its own name,
-such as \code{"data$age"}.}
+\item{x_arg}{For developers. Name of \code{labels} to use in error and warning
+messages. Defaults to the expression supplied for \code{labels}.}
 
-\item{call}{Execution environment of the function to name
-in error and warning messages. The default is this function
-itself. A function that calls this function can supply
-\code{call = rlang::current_env()}, so that messages name it
-instead.}
+\item{call}{For developers. Environment of the function to name
+in error and warning messages.}
 }
 \value{
 Factor with the same length as \code{labels}.
@@ -38,12 +35,7 @@ are ordered as a reporting tree: the most detailed age groups
 first, then broader age groups, then age not stated.
 }
 \details{
-In a reporting tree, age groups nest: any two age groups
-either do not overlap, or one contains the other.
-Reporting trees arise, for instance, in census tables where
-most records have detailed ages (\code{"0-4"}, \code{"5-9"}, ...),
-some have only broad ages (\code{"0-14"}, \code{"15+"}), and
-some have no age at all (\code{"Missing"}).
+See \link{reporting_trees} for an introduction to reporting trees.
 
 Levels are ordered as follows:
 \enumerate{
@@ -56,25 +48,15 @@ entirely above it. For instance, \code{"15-64"}, \code{"65+"}, and
 \item Labels that could not be interpreted, if \code{interpret_fail}
 is \code{"warn"} or \code{"silent"}.
 \item Labels for missing values, as defined by \code{\link[=age_is_missing]{age_is_missing()}}.
+\item Labels for totals, as defined by \code{\link[=age_is_total]{age_is_total()}}.
 }
 
 Different labels that describe the same age group, such as
 \code{"0-4"} and \code{"Under 5"}, are placed next to each other,
 in the order in which they first appear.
 
-Leaves do not need to lie at the same depth in the tree.
-For instance, a tree can have a broad group \code{"65+"} and no
-broad groups at younger ages, so that \code{"0-4"} sits directly
-below the root while \code{"70-74"} sits below \code{"65+"}.
-
 \code{age_set_order_tree()} checks only that the age groups nest.
 It does not check, for instance, that the leaves cover all ages.
-Labels for totals, as defined by \code{\link[=age_is_total]{age_is_total()}}, are
-not part of a reporting tree, and cause an error.
-Some tables use \code{"Total"} to mean age not stated. In such
-cases, recode the total to \code{"Missing"} before calling
-\code{age_set_order_tree()}, for instance using
-\code{age[age_is_total(age)] <- "Missing"}.
 
 If \code{labels} is not a factor, and so
 does not have levels, it is converted to a factor
@@ -93,10 +75,15 @@ labels <- c(age_labels_five(lower_last = 85),
 levels(age_set_order_tree(labels))
 }
 \seealso{
+Related age functions
 \itemize{
-\item \code{\link[=age_set_order]{age_set_order()}} Order age groups by lower limit
-\item \code{\link[=age_is_missing]{age_is_missing()}} Identify labels for missing values
-\item \code{\link[=period_set_order_tree]{period_set_order_tree()}} Period equivalent of \code{age_set_order_tree()}
-\item \code{\link[=cohort_set_order_tree]{cohort_set_order_tree()}} Cohort equivalent of \code{age_set_order_tree()}
+\item \code{\link[=age_set_order]{age_set_order()}}: Order age groups by lower limit.
+\item \code{\link[=age_labels_tree]{age_labels_tree()}}: Create labels for a reporting tree.
+}
+
+Period and cohort versions
+\itemize{
+\item \code{\link[=period_set_order_tree]{period_set_order_tree()}}
+\item \code{\link[=cohort_set_order_tree]{cohort_set_order_tree()}}
 }
 }

@@ -6,8 +6,12 @@
 \alias{agetime}
 \title{Work with Age, Period, and Cohort Labels}
 \description{
-Functions for working with
-labels for age groups, periods, and cohorts.
+Functions for working with labels for age groups, periods,
+and cohorts.
+}
+\details{
+For an introduction to reporting trees, see \link{reporting_trees}.
+For age groups in life tables, see \link{life_table_ages}.
 }
 \section{Functions}{
 
@@ -48,19 +52,15 @@ labels for age groups, periods, and cohorts.
 }
 
 
-\strong{Continue series}\tabular{lll}{
+\strong{Coarsen a column in a data frame}\tabular{lll}{
     \tab  \tab  \cr
-   \code{\link[=age_extend]{age_extend()}} \tab \code{\link[=period_extend]{period_extend()}} \tab \code{\link[=cohort_extend]{cohort_extend()}} \cr
+   \code{\link[=age_df_coarsen_to]{age_df_coarsen_to()}} \tab \code{\link[=period_df_coarsen_to]{period_df_coarsen_to()}} \tab \code{\link[=cohort_df_coarsen_to]{cohort_df_coarsen_to()}} \cr
 }
 
 
-\strong{Fill in gaps in levels}\tabular{lll}{
+\strong{Continue series}\tabular{lll}{
     \tab  \tab  \cr
-   \code{\link[=age_fill]{age_fill()}} \tab \code{\link[=period_fill]{period_fill()}} \tab \code{\link[=cohort_fill]{cohort_fill()}} \cr
-   \code{\link[=age_fill_one]{age_fill_one()}} \tab \code{\link[=period_fill_one]{period_fill_one()}} \tab \code{\link[=cohort_fill_one]{cohort_fill_one()}} \cr
-   \code{\link[=age_fill_five]{age_fill_five()}} \tab \code{\link[=period_fill_five]{period_fill_five()}} \tab \code{\link[=cohort_fill_five]{cohort_fill_five()}} \cr
-   \code{\link[=age_fill_ten]{age_fill_ten()}} \tab \code{\link[=period_fill_ten]{period_fill_ten()}} \tab \code{\link[=cohort_fill_ten]{cohort_fill_ten()}} \cr
-   \code{\link[=age_fill_life]{age_fill_life()}} \tab  \tab  \cr
+   \code{\link[=age_extend]{age_extend()}} \tab \code{\link[=period_extend]{period_extend()}} \tab \code{\link[=cohort_extend]{cohort_extend()}} \cr
 }
 
 
@@ -68,6 +68,12 @@ labels for age groups, periods, and cohorts.
     \tab  \tab  \cr
     \tab \code{\link[=period_set_open_left]{period_set_open_left()}} \tab \code{\link[=cohort_set_open_left]{cohort_set_open_left()}} \cr
    \code{\link[=age_set_open_right]{age_set_open_right()}} \tab \code{\link[=period_set_open_right]{period_set_open_right()}} \tab \code{\link[=cohort_set_open_right]{cohort_set_open_right()}} \cr
+}
+
+
+\strong{Use an existing set of labels as levels}\tabular{lll}{
+    \tab  \tab  \cr
+   \code{\link[=age_set_levels]{age_set_levels()}} \tab \code{\link[=period_set_levels]{period_set_levels()}} \tab \code{\link[=cohort_set_levels]{cohort_set_levels()}} \cr
 }
 
 
@@ -89,14 +95,17 @@ labels for age groups, periods, and cohorts.
 }
 
 
-\strong{Characterise labels or make assertions}\tabular{lll}{
+\strong{Check factor levels}\tabular{lll}{
     \tab  \tab  \cr
    \code{\link[=age_diagnose_levels]{age_diagnose_levels()}} \tab \code{\link[=period_diagnose_levels]{period_diagnose_levels()}} \tab \code{\link[=cohort_diagnose_levels]{cohort_diagnose_levels()}} \cr
-   \code{\link[=age_diagnose_values]{age_diagnose_values()}} \tab \code{\link[=period_diagnose_values]{period_diagnose_values()}} \tab \code{\link[=cohort_diagnose_values]{cohort_diagnose_values()}} \cr
    \code{\link[=age_assert_levels]{age_assert_levels()}} \tab \code{\link[=period_assert_levels]{period_assert_levels()}} \tab \code{\link[=cohort_assert_levels]{cohort_assert_levels()}} \cr
-   \code{\link[=age_assert_values]{age_assert_values()}} \tab \code{\link[=period_assert_values]{period_assert_values()}} \tab \code{\link[=cohort_assert_values]{cohort_assert_values()}} \cr
-   \code{\link[=age_diagnose_coarsen]{age_diagnose_coarsen()}} \tab \code{\link[=period_diagnose_coarsen]{period_diagnose_coarsen()}} \tab \code{\link[=cohort_diagnose_coarsen]{cohort_diagnose_coarsen()}} \cr
-   \code{\link[=age_assert_coarsen]{age_assert_coarsen()}} \tab \code{\link[=period_assert_coarsen]{period_assert_coarsen()}} \tab \code{\link[=cohort_assert_coarsen]{cohort_assert_coarsen()}} \cr
+}
+
+
+\strong{Check observed values in a data frame}\tabular{lll}{
+    \tab  \tab  \cr
+   \code{\link[=age_df_diagnose_values]{age_df_diagnose_values()}} \tab \code{\link[=period_df_diagnose_values]{period_df_diagnose_values()}} \tab \code{\link[=cohort_df_diagnose_values]{cohort_df_diagnose_values()}} \cr
+   \code{\link[=age_df_assert_values]{age_df_assert_values()}} \tab \code{\link[=period_df_assert_values]{period_df_assert_values()}} \tab \code{\link[=cohort_df_assert_values]{cohort_df_assert_values()}} \cr
 }
 
 

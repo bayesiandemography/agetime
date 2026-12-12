@@ -32,18 +32,15 @@ and \code{"below_upper"}. See below for details.}
 
 \item{interpret_fail}{Action if element of \code{labels}
 cannot be interpreted. Choices are \code{"error"} (the default),
-\code{"warn"}, and \code{"silent"}.}
+\code{"warn"}, and \code{"silent"}.
+Labels that can't be interpreted become \code{NA}, which other
+\pkg{agetime} functions read as missing.}
 
-\item{x_arg}{Name of \code{labels} to use in error and warning
-messages. Defaults to the expression supplied for \code{labels}.
-A function that calls this function can supply its own name,
-such as \code{"data$age"}.}
+\item{x_arg}{For developers. Name of \code{labels} to use in error and warning
+messages. Defaults to the expression supplied for \code{labels}.}
 
-\item{call}{Execution environment of the function to name
-in error and warning messages. The default is this function
-itself. A function that calls this function can supply
-\code{call = rlang::current_env()}, so that messages name it
-instead.}
+\item{call}{For developers. Environment of the function to name
+in error and warning messages.}
 }
 \value{
 Factor with the same length as \code{labels}.
@@ -136,8 +133,19 @@ labels <- c("2020-2025", "2050", "Total", NA, "2025-2050")
 period_set_order(labels)
 }
 \seealso{
+Related period functions
 \itemize{
-\item \code{\link[=age_set_order]{age_set_order()}} Age equivalent of \code{period_set_order()}
-\item \code{\link[=cohort_set_order]{cohort_set_order()}} Cohort equivalent of \code{period_set_order()}
+\item \code{\link[=period_set_levels]{period_set_levels()}}: Use an existing set of labels as levels, without
+changing periods.
+\item \code{\link[=period_set_order_tree]{period_set_order_tree()}}: Order labels as a reporting tree.
+\item \code{\link[=period_lower]{period_lower()}}, \code{\link[=period_mid]{period_mid()}}, \code{\link[=period_upper]{period_upper()}},
+\code{\link[=period_width]{period_width()}}, \code{\link[=period_interval]{period_interval()}}: Extract limits, midpoints,
+widths, and intervals.
+}
+
+Age and cohort versions
+\itemize{
+\item \code{\link[=age_set_order]{age_set_order()}}
+\item \code{\link[=cohort_set_order]{cohort_set_order()}}
 }
 }

@@ -37,18 +37,15 @@ and \code{"below_upper"}. See below for details.}
 
 \item{interpret_fail}{Action if element of \code{labels}
 cannot be interpreted. Choices are \code{"error"} (the default),
-\code{"warn"}, and \code{"silent"}.}
+\code{"warn"}, and \code{"silent"}.
+Labels that can't be interpreted become \code{NA}, which other
+\pkg{agetime} functions read as missing.}
 
-\item{x_arg}{Name of \code{labels} to use in error and warning
-messages. Defaults to the expression supplied for \code{labels}.
-A function that calls this function can supply its own name,
-such as \code{"data$age"}.}
+\item{x_arg}{For developers. Name of \code{labels} to use in error and warning
+messages. Defaults to the expression supplied for \code{labels}.}
 
-\item{call}{Execution environment of the function to name
-in error and warning messages. The default is this function
-itself. A function that calls this function can supply
-\code{call = rlang::current_env()}, so that messages name it
-instead.}
+\item{call}{For developers. Environment of the function to name
+in error and warning messages.}
 }
 \value{
 Logical vector with the same length as \code{labels}.
@@ -137,13 +134,22 @@ cohort_is_open_left(labels)
 cohort_is_open_right(labels)
 }
 \seealso{
+Related cohort functions
 \itemize{
-\item \code{\link[=age_is_open_right]{age_is_open_right()}} Identify age groups open on right
-\item \code{\link[=period_is_open_left]{period_is_open_left()}} Identify periods open on left
-\item \code{\link[=period_is_open_right]{period_is_open_right()}} Identify periods open on right
-\item \code{\link[=cohort_is_total]{cohort_is_total()}} Identify cohort totals
-\item \code{\link[=cohort_is_missing]{cohort_is_missing()}} Identify missing cohort labels
-\item \code{\link[=cohort_set_open_left]{cohort_set_open_left()}} Specify cohort open on left
-\item \code{\link[=cohort_set_open_right]{cohort_set_open_right()}} Specify cohort open on right
+\item \code{\link[=cohort_is_total]{cohort_is_total()}}: Find labels for totals.
+\item \code{\link[=cohort_is_subtotal]{cohort_is_subtotal()}}: Find labels for subtotals.
+\item \code{\link[=cohort_is_missing]{cohort_is_missing()}}: Find labels for missing values.
+\item \code{\link[=cohort_set_open_left]{cohort_set_open_left()}}, \code{\link[=cohort_set_open_right]{cohort_set_open_right()}}: Create an open
+cohort, merging cohorts where needed.
+\item \code{\link[=cohort_diagnose_levels]{cohort_diagnose_levels()}}, \code{\link[=cohort_assert_levels]{cohort_assert_levels()}}: Check the
+levels of a factor, including unused levels.
+\item \code{\link[=cohort_df_diagnose_values]{cohort_df_diagnose_values()}}, \code{\link[=cohort_df_assert_values]{cohort_df_assert_values()}}: Check
+cohort labels in a data frame column, optionally within groups.
+}
+
+Age and period versions
+\itemize{
+\item \code{\link[=age_is_open_right]{age_is_open_right()}}
+\item \code{\link[=period_is_open_left]{period_is_open_left()}}, \code{\link[=period_is_open_right]{period_is_open_right()}}
 }
 }

@@ -1,10 +1,10 @@
 #' Create New Age Group Labels
 #'
 #' Create a new set of age group labels.
+#' `age_labels_life()` creates the age groups used in an
+#' [abridged life table][life_table_ages].
 #'
 #' @inheritSection age_standard Rules for formatting output
-#'
-#' @inheritSection age_diagnose_levels Abridged and complete life tables
 #'
 #' @param breaks Boundaries between age groups.
 #' A numeric vector.
@@ -22,10 +22,16 @@
 #' @return Character vector.
 #'
 #' @seealso
-#' - [age_standard()] Clean existing labels
-#' - [age_coarsen_to()] Map labels onto an existing set of labels
-#' - [period_labels()] Period equivalent of `age_labels()`
-#' - [cohort_labels()] Cohort equivalent of `age_labels()`
+#' Related age functions
+#' - [age_labels_tree()]: Create labels for a reporting tree.
+#' - [age_extend()]: Add age groups to the end of a set.
+#' - [age_standard()]: Convert labels to the standard format.
+#'
+#' Period and cohort versions
+#' - [period_labels()], [period_labels_one()], [period_labels_five()],
+#'   [period_labels_ten()]
+#' - [cohort_labels()], [cohort_labels_one()], [cohort_labels_five()],
+#'   [cohort_labels_ten()]
 #'
 #' @examples
 #' ## single-year age groups, with an open age group of 90+

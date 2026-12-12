@@ -73,13 +73,19 @@
 #' )
 #'
 #' @seealso
-#' - [cohort_coarsen_to()] Coarsen to an existing set of labels
-#' - [cohort_coarsen_five()] Coarsen to 5-year cohorts
-#' - [cohort_coarsen_ten()] Coarsen to 10-year cohorts
-#' - [age_coarsen()] Age group equivalent of `cohort_coarsen()`
-#' - [period_coarsen()] Period equivalent of `cohort_coarsen()`
+#' Related cohort functions
+#' - [cohort_coarsen_five()], [cohort_coarsen_ten()]: Coarsen to five-
+#'   or ten-year cohorts.
+#' - [cohort_coarsen_to()]: Coarsen to an existing set of labels.
+#' - [cohort_df_coarsen_to()]: Coarsen a cohort column in a data frame,
+#'   using target labels that can differ between groups.
+#' - [cohort_set_open_left()], [cohort_set_open_right()]: Create an open
+#'   cohort, merging cohorts where needed.
+#'
+#' Age and period versions
+#' - [age_coarsen()]
+#' - [period_coarsen()]
 #' @export
-#' @template x-arg-call
 
 cohort_coarsen <- function(labels,
                           breaks,
@@ -139,6 +145,8 @@ cohort_coarsen <- function(labels,
 #' @param interpret_fail Action if an element of `labels` or `to`
 #' cannot be interpreted. Choices are `"error"` (the default),
 #' `"warn"`, and `"silent"`.
+#' Labels that can't be interpreted become `NA`, which other
+#' \pkg{agetime} functions read as missing.
 #' @return Factor with the same length as `labels`.
 #'
 #' @examples
@@ -149,16 +157,20 @@ cohort_coarsen <- function(labels,
 #' ## unused labels in `to` are kept as levels
 #' cohort_coarsen_to(c("2020", "2021"), to)
 #' @seealso
-#' - [cohort_coarsen()] Coarsen using break points
-#' - [cohort_mapping()] Inspect the relationship between two sets of labels
-#' - [cohort_assert_coarsen()], [cohort_diagnose_coarsen()] Check complete aggregation
-#'   to a target classification
-#' - [cohort_labels()] Create cohort labels
-#' - [cohort_standard()] Clean existing labels
-#' - [age_coarsen_to()] Age equivalent of `cohort_coarsen_to()`
-#' - [period_coarsen_to()] Period equivalent of `cohort_coarsen_to()`
+#' Related cohort functions
+#' - [cohort_coarsen()]: Coarsen to cohorts defined by break points.
+#' - [cohort_df_coarsen_to()]: Coarsen a cohort column in a data frame,
+#'   using target labels that can differ between groups.
+#' - [cohort_mapping()]: Show how two sets of labels relate.
+#' - [cohort_set_levels()]: Use an existing set of labels as levels, without
+#'   changing cohorts.
+#' - [cohort_standard()]: Convert labels to the standard format.
+#'
+#' Age and period versions
+#' - [age_coarsen_to()]
+#' - [period_coarsen_to()]
+#' @inheritParams age_coarsen_to
 #' @export
-#' @template x-arg-call-to
 
 cohort_coarsen_to <- function(labels,
                               to,
@@ -217,13 +229,13 @@ cohort_coarsen_to <- function(labels,
 #' @return Factor with the same length as `labels`.
 #'
 #' @seealso
-#' - [cohort_coarsen()] Coarsen to general cohorts
-#' - [cohort_coarsen_to()] Coarsen to an existing set of labels
-#' - [age_coarsen_five()] Age equivalent of `cohort_coarsen_five()`
-#' - [age_coarsen_ten()] Age equivalent of `cohort_coarsen_ten()`
-#' - [period_coarsen_five()] Period equivalent of `cohort_coarsen_five()`
-#' - [period_coarsen_ten()] Period equivalent of `cohort_coarsen_ten()`
-#' - [cohort_fill()] Add levels for intermediate cohorts
+#' Related cohort functions
+#' - [cohort_coarsen()]: Coarsen to cohorts defined by break points.
+#' - [cohort_coarsen_to()]: Coarsen to an existing set of labels.
+#'
+#' Age and period versions
+#' - [age_coarsen_five()], [age_coarsen_ten()], [age_coarsen_life()]
+#' - [period_coarsen_five()], [period_coarsen_ten()]
 #'
 #' @examples
 #' labels <- c("2002-2004", "1987-1989", "2000", "Total")
@@ -242,7 +254,6 @@ cohort_coarsen_to <- function(labels,
 #' @inheritSection cohort_coarsen The `open_left` argument
 #' @inheritSection cohort_coarsen The `open_right` argument
 #' @export
-#' @template x-arg-call
 
 cohort_coarsen_five <- function(labels,
                                offset = 0,

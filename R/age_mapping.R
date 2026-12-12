@@ -45,9 +45,12 @@
 #' depending on the value of `format`.
 #'
 #' @seealso
-#' - [age_coarsen_to()] Recode labels into another classification
-#' - [period_mapping()] Period equivalent of `age_mapping()`
-#' - [cohort_mapping()] Cohort equivalent of `age_mapping()`
+#' Related age functions
+#' - [age_coarsen_to()]: Coarsen to an existing set of labels.
+#'
+#' Period and cohort versions
+#' - [period_mapping()]
+#' - [cohort_mapping()]
 #'
 #' @examples
 #' x <- c("0-4", "10", "5-7")
@@ -68,7 +71,10 @@
 #' x <- c("0--4", "0-4", "5+")
 #' age_mapping(x)
 #' @export
-#' @template x-arg-call-mapping
+#' @param x_arg For developers. Name of `labels_x` to use in error and warning
+#' messages. Defaults to the expression supplied for `labels_x`.
+#' @param y_arg For developers. Name of `labels_y` to use in error and warning
+#' messages. Defaults to the expression supplied for `labels_y`.
 # When labels_x or labels_y is character(0), or a factor with no levels, returns
 # an empty mapping (zero-row tibble or zero-by-zero matrix, per format).
 age_mapping <- function(labels_x,

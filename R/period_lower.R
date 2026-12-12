@@ -1,7 +1,7 @@
 ## HAS_TESTS
 #' Limits, Widths, Midpoints, and Intervals from Period Labels
 #'
-#' Calculate lower limits, upper limits,
+#' Derive lower limits, upper limits,
 #' widths, midpoints, and intervals from period labels.
 #'
 #' Lower and upper limits can be used
@@ -9,11 +9,12 @@
 #' See below for examples.
 #'
 #' `period_mid()` assigns open periods (e.g., `"2025+"`)
-#' honorary midpoints, which are useful for plotting.
-#' An interval that is open on the right gets a midpoint
-#' half the width of the closed period with the highest lower limit,
-#' and an interval that is open on the left gets a midpoint
-#' half the width of the closed period with the lowest upper limit.
+#' honorary midpoints.
+#' An interval that is open on the right is treated as having
+#' the same width as the closed period with the highest lower limit,
+#' and an interval that is open on the left is treated as having
+#' the same width as the closed period with the lowest upper limit.
+#' Honorary midpoints are useful for plotting.
 #'
 #' `period_interval()` describes each period using
 #' interval notation. For instance, `"[2020, 2025)"`
@@ -96,22 +97,22 @@
 #' @param interpret_fail Action if element of `labels`
 #' cannot be interpreted. Choices are `"error"` (the default),
 #' `"warn"`, and `"silent"`.
+#' Labels that can't be interpreted become `NA`, which other
+#' \pkg{agetime} functions read as missing.
 #' @return `period_interval()` returns a character vector,
 #' and the other functions return a numeric vector.
 #' The result has the same length as `labels`.
 #' If `labels` has names, the result has the same names.
 #'
 #' @seealso
-#' - [age_lower()] Age equivalent of `period_lower()`
-#' - [age_upper()] Age equivalent of `period_upper()`
-#' - [age_mid()] Age equivalent of `period_mid()`
-#' - [age_width()] Age equivalent of `period_width()`
-#' - [age_interval()] Age equivalent of `period_interval()`
-#' - [cohort_lower()] Cohort equivalent of `period_lower()`
-#' - [cohort_upper()] Cohort equivalent of `period_upper()`
-#' - [cohort_mid()] Cohort equivalent of `period_mid()`
-#' - [cohort_width()] Cohort equivalent of `period_width()`
-#' - [cohort_interval()] Cohort equivalent of `period_interval()`
+#' Related period functions
+#' - [period_set_order()]: Order periods by lower limit.
+#'
+#' Age and cohort versions
+#' - [age_lower()], [age_mid()], [age_upper()], [age_width()],
+#'   [age_interval()]
+#' - [cohort_lower()], [cohort_mid()], [cohort_upper()],
+#'   [cohort_width()], [cohort_interval()]
 #'
 #' @examples
 #' labels <- c("2025-2030", "2020-2025", "2030-2035")
@@ -168,8 +169,8 @@
 #' ## names of 'labels' are kept
 #' periods <- c(base = "2020", forecast = "2025-2030")
 #' period_lower(periods)
+#' @inheritParams age_lower
 #' @export
-#' @template x-arg-call
 
 # When length(labels) == 0, returns numeric(0).
 period_lower <- function(labels,
