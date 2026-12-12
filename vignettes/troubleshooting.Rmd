@@ -68,7 +68,7 @@ age_standard(x_clean)
 Case, spaces, and leading zeros are ignored.
 
 
-## Labels that can't be interpreted end up as "Missing"
+## Labels that can't be interpreted end up as "Missing" {#unparsed-missing}
 
 ### Problem
 

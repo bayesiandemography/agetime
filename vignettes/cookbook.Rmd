@@ -564,14 +564,14 @@ cohort_interval(
 
 In interval notation, a square bracket means that the interval includes the limit, and a round bracket means that the interval excludes it. Age `"5-9"`, for instance, is `"[5, 10)"`, which includes people who have reached their 5th birthday but not their 10th. The limit of an open interval is written `-Inf` or `Inf`, as in `"[100, Inf)"`.
 
-`agetime` functions can read labels written in interval notation, including the output of the `interval` functions. When reading labels, `agetime` ignores brackets, so that `"(5, 10]"` is read as `"[5, 10)"`, with a message: see [Labels created by `cut()`](troubleshooting.html#cut-labels) in Troubleshooting.
+`agetime` functions can also read labels written in interval notation.
 
 ### See Also
 
 - `?age_interval`, `?period_interval`, and `?cohort_interval`
 - The `lower`, `upper`, `width`, and `mid` functions (e.g. `period_lower()`) return the limits, widths, and midpoints of intervals as numbers
 - [Check for gaps, overlaps, and other problems](#validate-labels)
-
+- Troubleshooting: [Labels created by `cut()`](troubleshooting.html#cut-labels)
 
 # Analyse data
 
@@ -595,10 +595,14 @@ df <- tribble(
 )
 
 df |>
-  filter(age_lower(age) >= 15)
+  filter(
+    age_lower(age) >= 15
+  )
 
 df |>
-  filter(period_upper(period) <= 2030)
+  filter(
+    period_upper(period) <= 2030
+  )
 ```
 
 ### See Also
@@ -636,7 +640,9 @@ df <- tribble(
 )
 
 df |>
-  filter(!age_is_total(age))
+  filter(
+    !age_is_total(age)
+  )
 ```
 
 ### Discussion
@@ -668,7 +674,9 @@ df <- tribble(
 )
 
 df |>
-  filter(!period_is_missing(time))
+  filter(
+    !period_is_missing(time)
+  )
 ```
 
 ### Discussion
@@ -678,6 +686,7 @@ df |>
 ### See Also
 
 - [Drop totals from a dataset](#drop-totals)
+- Troubleshooting: [Labels that can't be interpreted end up as "Missing"](troubleshooting.html#unparsed-missing)
 
 
 ## Order by age when working interactively {#sort-age-interactive}
