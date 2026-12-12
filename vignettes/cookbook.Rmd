@@ -503,25 +503,28 @@ Your labels are a factor, and you want to check the levels, including levels tha
 
 ### Solution
 
-Use the `diagnose_levels` and `assert_levels` functions.
+Use the `diagnose_levels` or `assert_levels` functions.
 
 ```{r validate-levels}
-age <- factor(
-  c("0-4", "0-4", "5-9"),
-  levels = c("0-4", "5-9", "10+")
+cohort <- factor(
+  c("2000-2005", "2005-2010"),
+  levels = c("<2000", "2000-2005", "2005-2010")
 )
 
-age_diagnose_levels(age, no_overlap = TRUE, has_open_right = TRUE)
-age_df_diagnose_values(tibble(age = age), age = age,
-                       no_overlap = TRUE, has_open_right = TRUE)
+cohort_diagnose_levels(
+  cohort,
+  no_overlap = TRUE,
+  has_open_left = TRUE
+)
 ```
 
 ### Discussion
 
-The `levels` functions throw an error if `labels` is not a factor. Factor-level diagnostics retain their list result with `ok` and `details`, while data-frame diagnostics return a flat table directly.
+The `diagnose_levels` and `assert_levels` functions throw an error if `labels` is not a factor.
 
 ### See Also
 
+- [Check for gaps, overlaps, and other problems](#validate-labels)
 - [Ensure that all age groups appear in a table](#all-levels)
 
 
