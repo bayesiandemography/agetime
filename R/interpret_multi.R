@@ -38,7 +38,9 @@ resolve_interpret_multi <- function(interpret_multi,
   )
   m <- get_m(intervals)
   width <- m[, 2L] - m[, 1L]
-  is_suspect <- is.finite(width) & (width > 1) & ((width + 1) %% 5 == 0)
+  ## labels in interval notation give their limits explicitly
+  is_range <- !is_interval_label(get_labels_unique_norm_unique(intervals))
+  is_suspect <- is_range & is.finite(width) & (width > 1) & ((width + 1) %% 5 == 0)
   i_xun_to_xunu <- get_i_xun_to_xunu(intervals)
   i_suspect <- match(TRUE, is_suspect[i_xun_to_xunu])
   if (!is.na(i_suspect)) {

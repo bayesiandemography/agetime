@@ -38,6 +38,13 @@ make_label_parsers <- function(interpret_single,
   if (allow_openright) {
     ans <- append(ans, label_parser_openright)
   }
+  label_parser_interval_inner <- function(label) {
+    label_parser_interval(
+      label = label,
+      allow_openleft = allow_openleft
+    )
+  }
+  ans <- append(ans, label_parser_interval_inner)
   ans
 }
 #' Make Label Parsers Age
@@ -134,11 +141,13 @@ x_label <- function(label,
         } else {
           msg <- c("Label {.val {label_orig}} is invalid.")
           if (l == u) {
-            msg <- c(msg, x = "Lower limit equals upper limit.") # nocov
+            msg <- c(msg, x = "Lower limit equals upper limit.")
           } else {
             msg <- c(msg, x = "Lower limit greater than upper limit.")
           }
-          msg <- c(msg, "*" = parsed_i)
+          if (!is_interval_label(label)) {
+            msg <- c(msg, "*" = parsed_i)
+          }
         }
         return(x_label_fail(msg = msg, label_orig = label_orig))
       }
