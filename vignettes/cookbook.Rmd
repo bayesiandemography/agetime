@@ -731,7 +731,7 @@ If you want to make the sorting behavior permanent, or if you need more careful 
 
 ### Problem
 
-You are building a table, and you want it to show every age group, including age groups with no observations.
+You are building a table. You want the table to show every age group, including age groups with no observations.
 
 ```{r all-levels-problem}
 df <- tribble(
@@ -741,21 +741,31 @@ df <- tribble(
     "0-4",            5
 )
 
-## misses "5-9" and "15-19"
+## omits "5-9" and "15-19"
 df |>
   count(age, wt = respondents)
 ```
 
 ### Solution
 
-Create the full set of age groups with a `labels` function, such as `age_labels_five()`, and make it the levels of the age variable with `age_set_levels()`. Then use `.drop = FALSE` in `count()`, so that empty age groups are kept.
+Create the full set of age groups with a `labels` function, such as `age_labels_five()`, and supply these labels to `age_set_levels()`.
 
 ```{r all-levels-solution}
-all_ages <- age_labels_five(lower_first = 0, lower_last = 15, open_right = FALSE)
+all_ages <- age_labels_five(
+  lower_first = 0,
+  lower_last = 15,
+  open_right = FALSE
+)
 
 df |>
-  mutate(age = age_set_levels(age, to = all_ages)) |>
-  count(age, wt = respondents, .drop = FALSE)
+  mutate(
+    age = age_set_levels(age, to = all_ages)
+  ) |>
+  count(
+    age,
+    wt = respondents,
+    .drop = FALSE
+  )
 ```
 
 If your data already have one row per age group, use `complete()` from the `tidyr` package to add rows for the missing age groups.
@@ -770,29 +780,39 @@ totals <- tribble(
 )
 
 totals |>
-  mutate(age = age_set_levels(age, to = all_ages)) |>
-  complete(age, fill = list(respondents = 0))
-```
-
-### Discussion
-
-`age_set_levels()` changes the levels of the age variable, not the age groups. If the data contain an age group that is not in `to`, such as `"1-4"` when `to` has five-year age groups, `age_set_levels()` gives an error. To merge age groups, use `age_coarsen_to()`.
-
-Tidyverse functions such as `count()` and `summarise()` drop unused levels by default. Without `.drop = FALSE`, the new levels don't appear:
-
-```{r all-levels-no-drop}
-df |>
-  mutate(age = age_set_levels(age, to = all_ages)) |>
-  count(age, wt = respondents)
+  mutate(
+    age = age_set_levels(age, to = all_ages)
+  ) |>
+  complete(
+    age,
+    fill = list(respondents = 0)
+  )
 ```
 
 By default, `complete()` puts `NA` in the new rows. Supply zeros through `fill` only when a missing row really means zero.
 
-`to` can also be a column from another dataset, such as a population table where each age group appears once for each sex. Repeated labels in `to` are ignored.
+### Discussion
+
+Tidyverse functions such as `count()` and `summarise()` drop unused levels by default.
+
+```{r all-levels-no-drop}
+df |>
+  mutate(
+    age = age_set_levels(age, to = all_ages)
+  ) |>
+  count(
+    age,
+    wt = respondents
+  )
+```
+
+To keep them, use `.drop = FALSE`, as in the Solution, or, with `summarise()`, `group_by(.drop = FALSE)`.
+
+The `to` argument in `age_set_levels()` can be a column from another dataset. Repeated labels in `to` are ignored.
 
 ### See Also
 
-- `period_set_levels()` and `cohort_set_levels()` do the same for periods and cohorts.
+- `period_set_levels()` and `cohort_set_levels()` do the same for periods and cohorts
 - [Create labels from scratch](#create-labels)
 - [Adopt coarser age groups from another age variable](#recode-into-classification)
 
