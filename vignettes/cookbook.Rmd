@@ -328,6 +328,9 @@ pop |>
     age = age,
     has_zero = TRUE,
     no_gap = TRUE
+  ) |>
+  mutate(
+    exposure = 5 * count
   )
 ```
 
@@ -335,11 +338,9 @@ pop |>
 
 `age_df_diagnose_values()`, `period_df_diagnose_values()`, and `cohort_df_diagnose_values()` return tibbles reporting on successes and failures. Use `filter(!passed)` to find the failures.
 
-`age_df_assert_values()`, `period_df_assert_values()`, and `cohort_df_assert_values()` return the original input data frame invisibly when all checks pass. This allows these functions to be used in pipelines.
+`age_df_assert_values()`, `period_df_assert_values()`, and `cohort_df_assert_values()` invisibly return the original data frame, making them suitable for pipelines.
 
 Both sets of functions only check values or levels that appear in the data. Any factor levels that do not appear in the data are ignored.
-
-Values that appear more than once count as overlapping. This may or may not be what you want: see [Check labels within groups of a data frame](#validate-labels-groups).
 
 ### See Also
 
@@ -352,37 +353,56 @@ Values that appear more than once count as overlapping. This may or may not be w
 
 ### Problem
 
-Your data frame has one row for each combination of age group and another variable, such as sex, and you want to check the age groups for each sex. Checking the whole column fails, because each age group appears more than once.
+You have data classified by age and sex, and you want to check age group labels separately for each sex. Some checks fail if you check all age group labels together.
 
-```{r validate-groups-problem, error = TRUE}
-df <- tibble(
-  age = c("0-4", "5-9", "0-4", "5-9"),
-  sex = c("F", "F", "M", "M"),
-  count = c(51, 49, 53, 50)
+```{r validate-groups-problem}
+df <- tribble(
+   ~age, ~sex, ~count,
+  "0-4",  "F",     51,
+  "5-9",  "F",     49,
+  "0-4",  "M",     53,
+  "5-9",  "M",     50
 )
 
 df |>
-  age_df_assert_values(age = age, no_overlap = TRUE)
+  age_df_diagnose_values(
+    age = age,
+    no_overlap = TRUE,
+    has_zero = TRUE
+  )
 ```
 
 ### Solution
 
-Group the data first, for instance using `group_by()`.
+Group the data using `group_by()`, and then
+call `age_df_diagnose_values()`:
 
-```{r validate-groups-solution}
+```{r validate-groups-group_by}
 df |>
   group_by(sex) |>
-  age_df_assert_values(age = age, no_overlap = TRUE, has_zero = TRUE)
+  age_df_diagnose_values(
+    age = age,
+    no_overlap = TRUE,
+    has_zero = TRUE
+  )
+```
+
+Alternatively, group data using the `by` argument to
+`age_df_diagnose_values()`:
+
+```{r validate-groups-by}
+df |>
+  age_df_diagnose_values(
+    age = age,
+    by = sex,
+    no_overlap = TRUE,
+    has_zero = TRUE
+  )
 ```
 
 ### Discussion
 
-Every check is applied separately to each group. For instance, `has_zero = TRUE` checks that each sex has an age group starting at zero. You can also specify grouping columns directly:
-
-```{r validate-groups-explicit}
-df |>
-  age_df_diagnose_values(age = age, by = sex, no_overlap = TRUE, has_zero = TRUE)
-```
+Supplying `by` overrides existing groups. Explicit `by = NULL` checks all rows together, even for a grouped data frame.
 
 The label and grouping columns use tidyselect: use bare names such as `age`, combinations such as `c(country, year, sex)`, or helpers such as `starts_with()`. For names stored in character vectors, use `all_of()`:
 
@@ -391,17 +411,16 @@ label_column <- "age"
 group_columns <- "sex"
 df |>
   age_df_diagnose_values(
-    age = all_of(label_column), by = all_of(group_columns), no_overlap = TRUE
+    age = all_of(label_column),
+    by = all_of(group_columns),
+    no_overlap = TRUE
   )
 ```
-
-Column renaming is not supported. The `*_df_coarsen_to()` functions continue to use character-vector mappings between their two data frames.
-
-Omitting `by` uses existing groups, or the whole dataset for ungrouped input. Supplying `by` overrides existing groups. Explicit `by = NULL` checks all rows together, even for a grouped data frame. Assertions always preserve the input's original grouping.
 
 ### See Also
 
 - [Check for gaps, overlaps, and other problems](#validate-labels)
+- Troubleshooting: [Overlaps in a data frame with repeated age groups](troubleshooting.html#overlap-df)
 
 
 ## Check labels that mix levels of detail {#validate-labels-tree}
