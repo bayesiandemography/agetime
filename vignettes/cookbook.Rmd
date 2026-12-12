@@ -212,14 +212,14 @@ period_extend(recent, n = 2, width = 10)
 
 ### Problem
 
-You want an open interval at one end of your labels, with a limit specified by you. The labels might already have an open interval with a different limit, or they might not have one at all.
+You want an open interval at one end of your labels. The current intervals are all closed, or the open interval starts in the wrong place.
 
-An open interval is one that has no lower limit (e.g. `"<2000"`) or no upper limit (e.g. `"85+"`).
+An open interval is an interval with no lower limit (e.g. `"<2000"`) or no upper limit (e.g. `"85+"`).
 
 ### Solution
 
-Use 
- 
+Use
+
  - `age_set_open_right()`,
  - `period_set_open_left()`,
  - `period_set_open_right()`,
@@ -248,7 +248,7 @@ labels_age |>
   - `period_is_open_right()`,
   - `cohort_is_open_left()`, or
   - `cohort_is_open_right()`
-  
+
   to identify open intervals.
 - The `coarsen`, `fill`, and `set_order` functions, like the `set_open` functions, always return factors
 
@@ -269,7 +269,7 @@ df |>
   arrange(age) ## "10-14" comes before "5-9"!!
 ```
 
-You want an age variable that sorts in age order.
+You want an age variable that sorts properly.
 
 ### Solution
 
@@ -284,11 +284,13 @@ age_set_order(labels_unordered)
 
 If `labels` is not a factor, `age_set_order()` turns it into one.
 
+`age_set_order()` orders age labels by lower limits. If two intervals have the same lower limit, the narrower one comes first. Missing values come next, then totals.
+
 ### See Also
 
+- Use `age_is_missing()` and `age_is_total()` to identify missing values and totals in age labels.
 - Use `period_set_order()` and `cohort_set_order()` to make period and cohort labels sort in the right order.
 - [Order by age when working interactively](#sort-age-interactive)
-- The `set_open`, `coarsen`, and `fill` functions, like the `set_order` functions, always return factors
 
 
 ## Ensure that all age groups appear in a table
@@ -630,7 +632,7 @@ df |>
   - `cohort_is_missing()`
 
   to filter out not-stated or missing values.
-  
+
 
 ## Drop totals from a dataset {#drop-totals}
 
@@ -640,7 +642,7 @@ Your dataset includes rows for totals, such as `"All ages"`, which you want to r
 
 ### Solution
 
-Use `age_is_total()`, `period_is_total()`, or `cohort_is_total()` to identify rows with totals, and then filter. 
+Use `age_is_total()`, `period_is_total()`, or `cohort_is_total()` to identify rows with totals, and then filter.
 
 ```{r drop-totals}
 df <- tibble(
@@ -669,7 +671,7 @@ Your dataset includes rows where age, period, or cohort is not stated or missing
 
 ### Solution
 
-Use `age_is_missing()`, `period_is_missing()`, or `cohort_is_missing()` to identify rows with not stated or missing and then filter. 
+Use `age_is_missing()`, `period_is_missing()`, or `cohort_is_missing()` to identify rows with not stated or missing and then filter.
 
 ```{r drop-missing}
 df <- tibble(
