@@ -547,13 +547,17 @@ period_interval(c("2018", "2019", "2020-2025"))
 To see how the interpretation changes, vary `interpret_single` and `interpret_multi`.
 
 ```{r see-intervals-interpret}
-## years running from 1 July to 30 June, with
-## labels giving the year in which they end
-period_interval(c("2019", "2020"), interpret_single = "upper")
+## "2020" is the year ending in 2020
+period_interval(
+  c("2019", "2020"),
+  interpret_single = "upper"
+)
 
-## second number in "2020-2024" is the last year
-## in the interval, rather than the upper limit
-cohort_interval(c("2015-2019", "2020-2024"), interpret_multi = "below_upper")
+## "2020-2024" includes 2024
+cohort_interval(
+  c("2015-2019", "2020-2024"),
+  interpret_multi = "below_upper"
+)
 ```
 
 ### Discussion
