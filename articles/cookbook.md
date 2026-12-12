@@ -96,9 +96,12 @@ or
 
 ``` r
 
-df <- tibble(
-  age = c("5to9", "10--14", "100plus", "infants"),
-  count = c(11, 9, 2, 22)
+df <- tribble(
+       ~age, ~count,
+     "5to9",     11,
+   "10--14",      9,
+  "100plus",      2,
+  "infants",     22
 )
 
 df |>
@@ -345,9 +348,11 @@ Raw age group labels sort in alphabetical order:
 
 ``` r
 
-df <- tibble(
-  age = c("10-14", "0-4", "5-9"),
-  count = c(33, 7, 15)
+df <- tribble(
+     ~age, ~count,
+  "10-14",     33,
+    "0-4",      7,
+    "5-9",     15
 )
 
 df |>
@@ -407,8 +412,8 @@ totals.
 
 #### Problem
 
-You want to check that a set of labels meets your expectations, such as
-having no gaps, and either report any problems or stop a pipeline.
+You want to check that a set of labels fulfills conditions such as
+having no gaps.
 
 #### Solution
 
@@ -418,37 +423,66 @@ pipeline when a condition is violated.
 
 ``` r
 
-dat <- tibble(period = c("2020-2025", "2025-2030", "2030-2035"))
-period_df_diagnose_values(dat, period = period, no_gap = TRUE, no_overlap = TRUE)
+dat <- tribble(
+      ~period,
+  "2020-2025",
+  "2025-2030",
+  "2030-2035"
+)
+period_df_diagnose_values(
+  dat,
+  period = period,
+  no_gap = TRUE,
+  no_overlap = TRUE
+)
 #> # A tibble: 2 × 3
 #>   condition  passed comment
 #>   <chr>      <lgl>  <chr>  
 #> 1 no_overlap TRUE   NA     
 #> 2 no_gap     TRUE   NA
 
-pop <- tibble(
-  age = c("0-4", "5-9", "10-14"),
-  count = c(100, 110, 105)
+pop <- tribble(
+     ~age, ~count,
+    "0-4",    100,
+    "5-9",    110,
+  "10-14",    105
 )
 
 pop |>
-  age_df_assert_values(age = age, has_zero = TRUE, no_gap = TRUE)
+  age_df_assert_values(
+    age = age,
+    has_zero = TRUE,
+    no_gap = TRUE
+  ) |>
+  mutate(
+    exposure = 5 * count
+  )
+#> # A tibble: 3 × 3
+#>   age   count exposure
+#>   <chr> <dbl>    <dbl>
+#> 1 0-4     100      500
+#> 2 5-9     110      550
+#> 3 10-14   105      525
 ```
 
 #### Discussion
 
-The data-frame diagnostic functions return an ungrouped tibble with
-grouping keys, `condition`, `passed`, and `comment`. It includes
-successful checks as well as failures; use `filter(!passed)` to inspect
-failures.
+[`age_df_diagnose_values()`](https://bayesiandemography.github.io/agetime/reference/age_df_diagnose_values.md),
+[`period_df_diagnose_values()`](https://bayesiandemography.github.io/agetime/reference/period_df_diagnose_values.md),
+and
+[`cohort_df_diagnose_values()`](https://bayesiandemography.github.io/agetime/reference/cohort_df_diagnose_values.md)
+return tibbles reporting on successes and failures. Use
+`filter(!passed)` to find the failures.
 
-The data-frame assertion functions return the entire input data frame
-invisibly and unchanged when checks pass. They fit directly into
+[`age_df_assert_values()`](https://bayesiandemography.github.io/agetime/reference/age_df_diagnose_values.md),
+[`period_df_assert_values()`](https://bayesiandemography.github.io/agetime/reference/period_df_diagnose_values.md),
+and
+[`cohort_df_assert_values()`](https://bayesiandemography.github.io/agetime/reference/cohort_df_diagnose_values.md)
+invisibly return the original data frame, making them suitable for
 pipelines.
 
-The `values` functions check observed labels. Repeated interval labels
-within a group count as overlapping; repeats across groups do not
-interact. Unused factor levels are ignored.
+Both sets of functions only check values or levels that appear in the
+data. Any factor levels that do not appear in the data are ignored.
 
 #### See Also
 
@@ -464,49 +498,49 @@ interact. Unused factor levels are ignored.
 
 #### Problem
 
-Your data frame has one row for each combination of age group and
-another variable, such as sex, and you want to check the age groups for
-each sex. Checking the whole column fails, because each age group
-appears more than once.
+You have data classified by age and sex, and you want to check age group
+labels separately for each sex. Some checks fail if you check all age
+group labels together.
 
 ``` r
 
-df <- tibble(
-  age = c("0-4", "5-9", "0-4", "5-9"),
-  sex = c("F", "F", "M", "M"),
-  count = c(51, 49, 53, 50)
+df <- tribble(
+   ~age, ~sex, ~count,
+  "0-4",  "F",     51,
+  "5-9",  "F",     49,
+  "0-4",  "M",     53,
+  "5-9",  "M",     50
 )
 
 df |>
-  age_df_assert_values(age = age, no_overlap = TRUE)
-#> Error in `age_df_assert_values()`:
-#> ! Age group labels in `df$age` fail check `no_overlap`.
-#> ✖ `no_overlap`: Example of overlap among values: "0-4" appears 2 times.
-#> ℹ Use `age_df_diagnose_values()` to report checks for every group?
+  age_df_diagnose_values(
+    age = age,
+    no_overlap = TRUE,
+    has_zero = TRUE
+  )
+#> # A tibble: 2 × 3
+#>   condition  passed comment                                                    
+#>   <chr>      <lgl>  <chr>                                                      
+#> 1 no_overlap FALSE  "Example of overlap among values: \"0-4\" appears 2 times."
+#> 2 has_zero   TRUE    NA
 ```
 
 #### Solution
 
-Group the data first, for instance using
-[`group_by()`](https://dplyr.tidyverse.org/reference/group_by.html).
+Group the data using
+[`group_by()`](https://dplyr.tidyverse.org/reference/group_by.html), and
+then call
+[`age_df_diagnose_values()`](https://bayesiandemography.github.io/agetime/reference/age_df_diagnose_values.md):
 
 ``` r
 
 df |>
   group_by(sex) |>
-  age_df_assert_values(age = age, no_overlap = TRUE, has_zero = TRUE)
-```
-
-#### Discussion
-
-Every check is applied separately to each group. For instance,
-`has_zero = TRUE` checks that each sex has an age group starting at
-zero. You can also specify grouping columns directly:
-
-``` r
-
-df |>
-  age_df_diagnose_values(age = age, by = sex, no_overlap = TRUE, has_zero = TRUE)
+  age_df_diagnose_values(
+    age = age,
+    no_overlap = TRUE,
+    has_zero = TRUE
+  )
 #> # A tibble: 4 × 4
 #>   sex   condition  passed comment
 #>   <chr> <chr>      <lgl>  <chr>  
@@ -515,6 +549,32 @@ df |>
 #> 3 M     no_overlap TRUE   NA     
 #> 4 M     has_zero   TRUE   NA
 ```
+
+Alternatively, group data using the `by` argument to
+[`age_df_diagnose_values()`](https://bayesiandemography.github.io/agetime/reference/age_df_diagnose_values.md):
+
+``` r
+
+df |>
+  age_df_diagnose_values(
+    age = age,
+    by = sex,
+    no_overlap = TRUE,
+    has_zero = TRUE
+  )
+#> # A tibble: 4 × 4
+#>   sex   condition  passed comment
+#>   <chr> <chr>      <lgl>  <chr>  
+#> 1 F     no_overlap TRUE   NA     
+#> 2 F     has_zero   TRUE   NA     
+#> 3 M     no_overlap TRUE   NA     
+#> 4 M     has_zero   TRUE   NA
+```
+
+#### Discussion
+
+Supplying `by` overrides existing groups. Explicit `by = NULL` checks
+all rows together, even for a grouped data frame.
 
 The label and grouping columns use tidyselect: use bare names such as
 `age`, combinations such as `c(country, year, sex)`, or helpers such as
@@ -528,7 +588,9 @@ label_column <- "age"
 group_columns <- "sex"
 df |>
   age_df_diagnose_values(
-    age = all_of(label_column), by = all_of(group_columns), no_overlap = TRUE
+    age = all_of(label_column),
+    by = all_of(group_columns),
+    no_overlap = TRUE
   )
 #> # A tibble: 2 × 4
 #>   sex   condition  passed comment
@@ -537,94 +599,74 @@ df |>
 #> 2 M     no_overlap TRUE   NA
 ```
 
-Column renaming is not supported. The `*_df_coarsen_to()` functions
-continue to use character-vector mappings between their two data frames.
-
-Omitting `by` uses existing groups, or the whole dataset for ungrouped
-input. Supplying `by` overrides existing groups. Explicit `by = NULL`
-checks all rows together, even for a grouped data frame. Assertions
-always preserve the input’s original grouping.
-
 #### See Also
 
 - [Check for gaps, overlaps, and other problems](#validate-labels)
+- Troubleshooting: [Overlaps in a data frame with repeated age
+  groups](https://bayesiandemography.github.io/agetime/articles/troubleshooting.html#overlap-df)
 
-### Check labels that mix levels of detail
+### Check labels with varying levels of detail
 
 #### Problem
 
-Your data mix levels of detail. Some records use 5-year age groups, some
-use broader groups such as `"15-64"`, and some have no age detail.
-Checking for overlaps fails, but you want to check that the labels fit
-together consistently.
+Your data have varying levels of detail. Some records use 5-year age
+groups, some use broader groups such as `"15-64"`, and some have no age
+information at all. You want to check that the labels fit together
+consistently.
 
 ``` r
 
-census <- tibble(
-  age = c("0-4", "5-9", "10-14", "0-14", "15-64", "65+", "15+", "Missing"),
-  count = c(12, 9, 11, 3, 40, 7, 2, 1)
+df <- tribble(
+       ~age, ~count,
+      "0-4",     12,
+      "5-9",      9,
+    "10-14",     11,
+     "0-14",      3,
+    "15-64",     40,
+      "65+",      7,
+      "15+",      2,
+  "Missing",      1
 )
 
-census |>
-  age_df_assert_values(age = age, no_overlap = TRUE)
-#> Error in `age_df_assert_values()`:
-#> ! Age group labels in `census$age` fail check `no_overlap`.
-#> ✖ `no_overlap`: Example of overlap among values: "0-4" and "0-14".
-#> ℹ Use `age_df_diagnose_values()` to report checks for every group?
+df |>
+  age_df_diagnose_values(
+    age = age,
+    no_overlap = TRUE
+  )
+#> # A tibble: 1 × 3
+#>   condition  passed comment                                                
+#>   <chr>      <lgl>  <chr>                                                  
+#> 1 no_overlap FALSE  "Example of overlap among values: \"0-4\" and \"0-14\""
 ```
 
 #### Solution
 
-Check that the labels form a reporting tree, using `valid_tree = TRUE`.
+`agetime` describes varying levels of detail using a *reporting tree*.
+In a reporting tree, broad age groups such as `"0-14"` divide exactly
+into narrower ones, such as `"0-4"`, `"5-9"`, and `"10-14"`: for details
+see
+[`?reporting_trees`](https://bayesiandemography.github.io/agetime/reference/reporting_trees.md).
+
+To check that labels form a reporting tree, use a function such as
+[`age_df_diagnose_values()`](https://bayesiandemography.github.io/agetime/reference/age_df_diagnose_values.md)
+with `valid_tree = TRUE`.
 
 ``` r
 
-census |>
-  age_df_assert_values(age = age, valid_tree = TRUE)
+df |>
+  age_df_diagnose_values(
+    age = age,
+    valid_tree = TRUE
+  )
+#> # A tibble: 1 × 3
+#>   condition  passed comment
+#>   <chr>      <lgl>  <chr>  
+#> 1 valid_tree TRUE   NA
 ```
 
 #### Discussion
 
-In a reporting tree, broad age groups such as `"0-14"` divide exactly
-into narrower ones, such as `"0-4"`, `"5-9"`, and `"10-14"`. Age groups
-that overlap without one containing the other fail:
-
-``` r
-
-df_overlap <- tibble(age = c("0-9", "10-19", "15-24", "25+"))
-df_overlap |>
-  age_df_assert_values(age = age, valid_tree = TRUE)
-#> Error in `age_df_assert_values()`:
-#> ! Age group labels in `df_overlap$age` fail check `valid_tree`.
-#> ✖ `valid_tree`: Example: "10-19" and "15-24" overlap, but neither contains the
-#>   other.
-#> ℹ Use `age_df_diagnose_values()` to report checks for every group?
-```
-
-So do gaps among the most detailed age groups. When you check values,
-this includes age groups with no records:
-
-``` r
-
-df_gap <- tibble(age = c("0-4", "10-14", "0-14", "15+"))
-df_gap |>
-  age_df_assert_values(age = age, valid_tree = TRUE)
-#> Error in `age_df_assert_values()`:
-#> ! Age group labels in `df_gap$age` fail check `valid_tree`.
-#> ✖ `valid_tree`: Example: gap among most detailed age groups between "0-4" and
-#>   "10-14".
-#> ℹ Use `age_df_diagnose_values()` to report checks for every group?
-```
-
-Unlike `no_overlap`, `valid_tree` allows repeated labels, and different
-labels for the same age group:
-
-``` r
-
-df_repeats <- tibble(age = c("0-4", "0-4", "0", "infant", "1-4", "5+"))
-df_repeats |>
-  age_df_assert_values(age = age, valid_tree = TRUE)
-```
+Unlike `no_overlap`, `valid_tree` allows repeated labels.
 
 The `valid_tree` check ignores totals, and does not check where the age
 groups start or end. To check those too, add `no_total`, `has_zero`, or
@@ -632,21 +674,27 @@ groups start or end. To check those too, add `no_total`, `has_zero`, or
 
 ``` r
 
-census |>
-  age_df_assert_values(
+df |>
+  age_df_diagnose_values(
     age = age,
     valid_tree = TRUE,
     no_total = TRUE,
     has_zero = TRUE,
     has_open_right = TRUE
   )
+#> # A tibble: 4 × 3
+#>   condition      passed comment
+#>   <chr>          <lgl>  <chr>  
+#> 1 no_total       TRUE   NA     
+#> 2 has_open_right TRUE   NA     
+#> 3 has_zero       TRUE   NA     
+#> 4 valid_tree     TRUE   NA
 ```
-
-For more on reporting trees, see
-[`?reporting_trees`](https://bayesiandemography.github.io/agetime/reference/reporting_trees.md).
 
 #### See Also
 
+- [`?reporting_trees`](https://bayesiandemography.github.io/agetime/reference/reporting_trees.md)
+  for how reporting trees work
 - [Check for gaps, overlaps, and other problems](#validate-labels)
 - [Drop totals from a dataset](#drop-totals)
 
@@ -659,42 +707,39 @@ levels that do not appear in the data.
 
 #### Solution
 
-Use the `diagnose_levels` and `assert_levels` functions.
+Use the `diagnose_levels` or `assert_levels` functions.
 
 ``` r
 
-age <- factor(
-  c("0-4", "0-4", "5-9"),
-  levels = c("0-4", "5-9", "10+")
+cohort <- factor(
+  c("2000-2005", "2005-2010"),
+  levels = c("<2000", "2000-2005", "2005-2010")
 )
 
-age_diagnose_levels(age, no_overlap = TRUE, has_open_right = TRUE)
+cohort_diagnose_levels(
+  cohort,
+  no_overlap = TRUE,
+  has_open_left = TRUE
+)
 #> $ok
 #> [1] TRUE
 #> 
 #> $details
 #> # A tibble: 2 × 3
-#>   condition      passed comment
-#>   <chr>          <lgl>  <chr>  
-#> 1 no_overlap     TRUE   NA     
-#> 2 has_open_right TRUE   NA
-age_df_diagnose_values(tibble(age = age), age = age,
-                       no_overlap = TRUE, has_open_right = TRUE)
-#> # A tibble: 2 × 3
-#>   condition      passed comment                                                 
-#>   <chr>          <lgl>  <chr>                                                   
-#> 1 no_overlap     FALSE  "Example of overlap among values: \"0-4\" appears 2 tim…
-#> 2 has_open_right FALSE  "Highest interval among values: \"5-9\""
+#>   condition     passed comment
+#>   <chr>         <lgl>  <chr>  
+#> 1 no_overlap    TRUE   NA     
+#> 2 has_open_left TRUE   NA
 ```
 
 #### Discussion
 
-The `levels` functions throw an error if `labels` is not a factor.
-Factor-level diagnostics retain their list result with `ok` and
-`details`, while data-frame diagnostics return a flat table directly.
+The `diagnose_levels` and `assert_levels` functions throw an error if
+`labels` is not a factor.
 
 #### See Also
 
+- [Check for gaps, overlaps, and other problems](#validate-labels)
 - [Ensure that all age groups appear in a table](#all-levels)
 
 ### See the intervals implied by a set of labels
@@ -724,14 +769,18 @@ To see how the interpretation changes, vary `interpret_single` and
 
 ``` r
 
-## years running from 1 July to 30 June, with
-## labels giving the year in which they end
-period_interval(c("2019", "2020"), interpret_single = "upper")
+## "2020" is the year ending in 2020
+period_interval(
+  c("2019", "2020"),
+  interpret_single = "upper"
+)
 #> [1] "[2018, 2019)" "[2019, 2020)"
 
-## second number in "2020-2024" is the last year
-## in the interval, rather than the upper limit
-cohort_interval(c("2015-2019", "2020-2024"), interpret_multi = "below_upper")
+## "2020-2024" includes 2024
+cohort_interval(
+  c("2015-2019", "2020-2024"),
+  interpret_multi = "below_upper"
+)
 #> [1] "[2015, 2020)" "[2020, 2025)"
 ```
 
@@ -743,8 +792,12 @@ the limit, and a round bracket means that the interval excludes it. Age
 reached their 5th birthday but not their 10th. The limit of an open
 interval is written `-Inf` or `Inf`, as in `"[100, Inf)"`.
 
-The `interval` functions return descriptions of labels, not labels, and
-other `agetime` functions cannot read them.
+`agetime` functions can read labels written in interval notation,
+including the output of the `interval` functions. When reading labels,
+`agetime` ignores brackets, so that `"(5, 10]"` is read as `"[5, 10)"`,
+with a message: see [Labels created by
+`cut()`](https://bayesiandemography.github.io/agetime/articles/troubleshooting.html#cut-labels)
+in Troubleshooting.
 
 #### See Also
 
@@ -773,10 +826,12 @@ Filter on lower or upper limits.
 
 ``` r
 
-df <- tibble(
-  age = c("0-14", "15-64", "65+", "Total"),
-  period = c("2017", "2033", "2050+", "2020-2030"),
-  count = c(100, 200, 50, 350)
+df <- tribble(
+     ~age,     ~period, ~count,
+   "0-14",      "2017",    100,
+  "15-64",      "2033",    200,
+    "65+",     "2050+",     50,
+  "Total", "2020-2030",    350
 )
 
 df |>
@@ -830,9 +885,12 @@ to identify rows with totals, and then filter.
 
 ``` r
 
-df <- tibble(
-  age = c("0-14", "15-64", "65+", "All"),
-  count = c(10, 20, 5, 35)
+df <- tribble(
+     ~age, ~count,
+   "0-14",     10,
+  "15-64",     20,
+    "65+",      5,
+    "All",     35
 )
 
 df |>
@@ -876,9 +934,12 @@ to identify rows with not stated or missing and then filter.
 
 ``` r
 
-df <- tibble(
-  time = c("2005", "unknown", "2005-2010", NA),
-  count = c(100, 2, 55, 12)
+df <- tribble(
+        ~time, ~count,
+       "2005",    100,
+    "unknown",      2,
+  "2005-2010",     55,
+           NA,     12
 )
 
 df |>
@@ -912,9 +973,11 @@ but the age labels are sorted in alphabetical order.
 
 ``` r
 
-df <- tibble(
-  age_group = c("5-9", "0-4", "10-14"),
-  count = c(33, 7, 15)
+df <- tribble(
+  ~age_group, ~count,
+       "5-9",     33,
+       "0-4",      7,
+     "10-14",     15
 )
 
 df |>
@@ -933,9 +996,11 @@ Sort on lower or upper limits.
 
 ``` r
 
-df <- tibble(
-  age_group = c("5-9", "0-4", "10-14"),
-  count = c(33, 7, 15)
+df <- tribble(
+  ~age_group, ~count,
+       "5-9",     33,
+       "0-4",      7,
+     "10-14",     15
 )
 
 df |>
@@ -966,9 +1031,11 @@ including age groups with no observations.
 
 ``` r
 
-df <- tibble(
-  age = c("0-4", "10-14", "0-4"),
-  respondents = c(10, 20, 5)
+df <- tribble(
+     ~age, ~respondents,
+    "0-4",           10,
+  "10-14",           20,
+    "0-4",            5
 )
 
 ## misses "5-9" and "15-19"
@@ -1015,9 +1082,10 @@ the `tidyr` package to add rows for the missing age groups.
 
 library(tidyr)
 
-totals <- tibble(
-  age = c("0-4", "10-14"),
-  respondents = c(15, 20)
+totals <- tribble(
+     ~age, ~respondents,
+    "0-4",           15,
+  "10-14",           20
 )
 
 totals |>
@@ -1092,9 +1160,15 @@ Convert to coarser labels, then aggregate.
 
 ``` r
 
-deaths <- tibble(
-  age = c("0", "1", "2", "5", "6", "10", "11"),
-  n = c(3, 1, 2, 4, 5, 6, 7)
+deaths <- tribble(
+  ~age, ~n,
+   "0",  3,
+   "1",  1,
+   "2",  2,
+   "5",  4,
+   "6",  5,
+  "10",  6,
+  "11",  7
 )
 deaths
 #> # A tibble: 7 × 2
@@ -1432,9 +1506,11 @@ Use
 
 ``` r
 
-df <- tibble(
-  period = c("2010-2020", "2020-2023", "2023-2030"),
-  departures = c(2000, 50, 3000)
+df <- tribble(
+      ~period, ~departures,
+  "2010-2020",        2000,
+  "2020-2023",          50,
+  "2023-2030",        3000
 )
 
 df |>
@@ -1501,10 +1577,12 @@ check_deaths <- function(data, age, by) {
   invisible(data)
 }
 
-deaths <- tibble(
-  age = c("0-4", "5-9", "0-4", "5-9"),
-  sex = c("F", "F", "M", "M"),
-  count = c(3, 1, 4, 2)
+deaths <- tribble(
+   ~age, ~sex, ~count,
+  "0-4",  "F",      3,
+  "5-9",  "F",      1,
+  "0-4",  "M",      4,
+  "5-9",  "M",      2
 )
 ```
 

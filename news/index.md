@@ -4,6 +4,19 @@
 
 - Initial CRAN release.
 
+- All functions that read labels now accept interval notation, such as
+  `"[0, 5)"`, `"[85, Inf)"`, or `"(-Inf, 2000)"`, including the output
+  of
+  [`age_interval()`](https://bayesiandemography.github.io/agetime/reference/age_lower.md),
+  [`period_interval()`](https://bayesiandemography.github.io/agetime/reference/period_lower.md),
+  and
+  [`cohort_interval()`](https://bayesiandemography.github.io/agetime/reference/cohort_lower.md).
+  Brackets are ignored, so `"(0,5]"` is read as `[0, 5)`; when brackets
+  differ from `[a, b)`, a message points out that labels for whole
+  numbers, such as those from
+  [`cut()`](https://rdrr.io/r/base/cut.html), may mean something
+  different.
+
 - New functions
   [`age_set_levels()`](https://bayesiandemography.github.io/agetime/reference/age_set_levels.md),
   [`period_set_levels()`](https://bayesiandemography.github.io/agetime/reference/period_set_levels.md),

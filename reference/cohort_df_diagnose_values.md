@@ -284,6 +284,22 @@ Some examples of open cohorts:
 
 Labels starting with `"-"`, such as `"-2000"`, are not accepted.
 
+**Interval notation**
+
+Labels can also be written in interval notation, as in `"[2020, 2025)"`
+or `"(-Inf, 2000)"`, including the output of
+[`cohort_interval()`](https://bayesiandemography.github.io/agetime/reference/cohort_lower.md).
+Labels in interval notation are not affected by `interpret_single` or
+`interpret_multi`.
+
+Brackets are ignored. For instance, `"(2020, 2025)"` is read as
+`[2020, 2025)`, and so are versions closed on the right, since, in
+continuous time, the intervals differ only at their limits. When
+brackets differ from `[a, b)`, agetime emits a message, since labels for
+whole numbers, such as those created by
+[`cut()`](https://rdrr.io/r/base/cut.html), can mean something
+different.
+
 ## See also
 
 Related cohort functions

@@ -67,9 +67,12 @@ can’t interpret. Later, counts for those labels turn up in the
 
 ``` r
 
-df <- tibble(
-  age = c("0-4", "5-9", "10+ (a)", "Not stated"),
-  count = c(10, 20, 15, 5)
+df <- tribble(
+          ~age, ~count,
+         "0-4",     10,
+         "5-9",     20,
+     "10+ (a)",     15,
+  "Not stated",      5
 )
 
 df_std <- df |>
@@ -127,6 +130,73 @@ value.
 
 With `"warn"`, you at least get a warning at the point where the `NA` is
 created. With `"silent"`, nothing tells you.
+
+### Labels created by `cut()`
+
+#### Problem
+
+Your labels were created by [`cut()`](https://rdrr.io/r/base/cut.html),
+and `agetime` gives a message about reading them.
+
+``` r
+
+df <- tribble(
+  ~age_years, ~count,
+           3,     10,
+           5,     20,
+           7,     15
+) |>
+  mutate(age = cut(age_years, breaks = c(0, 5, 10)))
+
+df |>
+  mutate(age = age_standard(age))
+#> Reading "(0,5]" as [0, 5).
+#> • For whole numbers, "(0,5]" covers 1 to 5.
+#> ℹ Use `age_standard()` to convert the labels once, so the message is not
+#>   repeated?
+#> # A tibble: 3 × 3
+#>   age_years count age  
+#>       <dbl> <dbl> <fct>
+#> 1         3    10 0-4  
+#> 2         5    20 0-4  
+#> 3         7    15 5-9
+```
+
+[`cut()`](https://rdrr.io/r/base/cut.html) labels its groups using
+interval notation. By default, the groups include their upper limit, so
+that `"(0,5]"` contains 3 and 5. `agetime` reads `"(0,5]"` as `[0, 5)`,
+and so puts someone aged 5 in `"0-4"`.
+
+#### Solution
+
+Use `right = FALSE` in [`cut()`](https://rdrr.io/r/base/cut.html), so
+that groups include their lower limits.
+
+``` r
+
+df |>
+  mutate(age = cut(age_years, breaks = c(0, 5, 10), right = FALSE)) |>
+  mutate(age = age_standard(age))
+#> # A tibble: 3 × 3
+#>   age_years count age  
+#>       <dbl> <dbl> <fct>
+#> 1         3    10 0-4  
+#> 2         5    20 5-9  
+#> 3         7    15 5-9
+```
+
+#### Discussion
+
+`agetime` treats ages, periods, and cohorts as continuous. In continuous
+time, `"(0,5]"` and `"[0,5)"` differ only at their limits, so `agetime`
+reads all bracket forms as `[a, b)`. With whole numbers, however, the
+bracket forms describe different groups, which is why `agetime` gives a
+message.
+
+#### See Also
+
+- Cookbook: [Convert lower limits to age group
+  labels](https://bayesiandemography.github.io/agetime/articles/cookbook.html#lower-limits)
 
 ### One-year periods written as ranges
 
@@ -303,9 +373,12 @@ appears once for each sex, region, or year.
 
 ``` r
 
-df <- tibble(
-  age = c("0-4", "5-9", "0-4", "5-9"),
-  sex = c("F", "F", "M", "M")
+df <- tribble(
+   ~age, ~sex,
+  "0-4",  "F",
+  "5-9",  "F",
+  "0-4",  "M",
+  "5-9",  "M"
 )
 df |>
   age_df_assert_values(age = age, no_overlap = TRUE)
@@ -342,7 +415,14 @@ others use broad ones.
 
 ``` r
 
-df <- tibble(age = c("0-4", "5-9", "10-14", "0-14", "15+"))
+df <- tribble(
+     ~age,
+    "0-4",
+    "5-9",
+  "10-14",
+   "0-14",
+    "15+"
+)
 df |>
   age_df_assert_values(age = age, no_overlap = TRUE)
 #> Error in `age_df_assert_values()`:
@@ -399,9 +479,12 @@ the associated rows.
 
 ``` r
 
-df <- tibble(
-  age = c("0-4", "5-9", "Total", "Not stated"),
-  count = c(10, 20, 35, 5)
+df <- tribble(
+          ~age, ~count,
+         "0-4",     10,
+         "5-9",     20,
+       "Total",     35,
+  "Not stated",      5
 )
 
 df |>
@@ -492,9 +575,11 @@ drop these levels if they have no observations.
 
 ``` r
 
-df <- tibble(
-  age = c("0-4", "10-14", "0-4"),
-  respondents = c(10, 20, 5)
+df <- tribble(
+     ~age, ~respondents,
+    "0-4",           10,
+  "10-14",           20,
+    "0-4",            5
 ) |>
   mutate(age = age_set_levels(age, to = c("0-4", "5-9", "10-14")))
 
@@ -586,9 +671,11 @@ gives an error for an open age group within a grouped calculation.
 
 ``` r
 
-df <- tibble(
-  sex = c("F", "F", "M"),
-  age = c("80-84", "85+", "85+")
+df <- tribble(
+  ~sex,    ~age,
+   "F", "80-84",
+   "F",   "85+",
+   "M",   "85+"
 )
 
 df |>

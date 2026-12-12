@@ -199,6 +199,17 @@ and a cohort that is open on the right has no upper limit.
 Labels for open cohorts are not affected by <code>interpret_single</code>
 or <code>interpret_multi</code>.</p>
 <p>Some examples of open cohorts:</p><table class="table table"><tr><td><em>Label</em></td><td><em>Interval</em></td></tr><tr><td><code>"&lt;2000"</code>, <code>"before 2000"</code>, <code>"under 2000"</code></td><td><code>(-Inf,2000)</code></td></tr><tr><td><code>"2000 or earlier"</code>, <code>"up to 2000"</code></td><td><code>(-Inf,2001)</code></td></tr><tr><td><code>"2000+"</code>, <code>"2000 or more"</code>, <code>"2000 or later"</code></td><td><code>[2000,Inf)</code></td></tr></table><p>Labels starting with <code>"-"</code>, such as <code>"-2000"</code>, are not accepted.</p>
+<p><strong>Interval notation</strong></p>
+<p>Labels can also be written in interval notation, as in
+<code>"[2020, 2025)"</code> or <code>"(-Inf, 2000)"</code>, including the output of
+<code><a href="cohort_lower.html">cohort_interval()</a></code>. Labels in interval notation are not
+affected by <code>interpret_single</code> or <code>interpret_multi</code>.</p>
+<p>Brackets are ignored. For instance, <code>"(2020, 2025)"</code> is read as
+<code>[2020, 2025)</code>, and so are versions closed on the right, since, in
+continuous time, the intervals differ only at their limits.
+When brackets differ from <code>[a, b)</code>, <span class="pkg">agetime</span> emits a
+message, since labels for whole numbers, such as those created
+by <code><a href="https://rdrr.io/r/base/cut.html" class="external-link">cut()</a></code>, can mean something different.</p>
     </div>
     <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>
