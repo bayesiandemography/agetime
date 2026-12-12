@@ -205,8 +205,6 @@ Related period functions
 \itemize{
 \item \code{\link[=period_coarsen]{period_coarsen()}}: Coarsen to periods defined by break points.
 \item \code{\link[=period_coarsen_to]{period_coarsen_to()}}: Coarsen to an existing set of labels.
-\item \code{\link[=period_fill]{period_fill()}}, \code{\link[=period_fill_one]{period_fill_one()}}, \code{\link[=period_fill_five]{period_fill_five()}},
-\code{\link[=period_fill_ten]{period_fill_ten()}}: Add missing periods inside a set.
 }
 
 Age and cohort versions

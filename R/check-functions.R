@@ -56,76 +56,6 @@ check_open_flag <- function(x, nm_x) {
   check_flag(x = x, nm_x = nm_x)
 }
 
-#' Check In Limits Intervals
-#'
-#' @param x Numeric break points.
-#' @param nm_x Argument name used in error messages.
-#' @param intervals An `agetime_intervals` object.
-#' @param nm_intervals Argument name for the label vector in error messages.
-#' @param label_type Label domain: `"age"`, `"cohort"`, or `"period"`.
-#' @returns Return value used internally.
-#'
-#' @noRd
-check_in_limits_intervals <- function(x,
-                                      nm_x,
-                                      intervals,
-                                      nm_intervals,
-                                      label_type) {
-  m <- get_m(intervals)
-  labels <- get_labels_unique(intervals)
-  lower <- m[, 1L]
-  upper <- m[, 2L]
-  if (all(is.na(lower)) || all(is.na(upper))) {
-    return(invisible(TRUE))
-  }
-  i_lowest <- which.min(lower)
-  i_highest <- which.max(upper)
-  lowest <- lower[[i_lowest]]
-  highest <- upper[[i_highest]]
-  is_in <- (lowest <= x) & (x < highest)
-  i_not_in <- match(FALSE, is_in, nomatch = 0L)
-  if (i_not_in > 0L) {
-    x_not_in <- x[[i_not_in]]
-    label_lowest <- labels[[i_lowest]]
-    label_highest <- labels[[i_highest]]
-    msg_envir <- list2env(
-      list(
-        nm_x = nm_x,
-        x_not_in = x_not_in,
-        label_lowest = label_lowest,
-        label_highest = label_highest
-      ),
-      parent = environment()
-    )
-    x_msg <- cli::format_inline(
-      "{.arg {nm_x}} is {.val {x_not_in}}.",
-      .envir = msg_envir
-    )
-    label_lowest_msg <- cli::format_inline(
-      "Lowest interval: {.val {label_lowest}}.",
-      .envir = msg_envir
-    )
-    label_highest_msg <- cli::format_inline(
-      "Highest interval: {.val {label_highest}}.",
-      .envir = msg_envir
-    )
-    abort_msg(c(
-      paste0(
-        "{.arg {nm_x}} is outside the range covered by ",
-        "{label_name(label_type)}s in {.arg {nm_intervals}}."
-      ),
-      x = x_msg,
-      "*" = label_lowest_msg,
-      "*" = label_highest_msg,
-      "*" = paste0(
-        "Use values within the range covered by ",
-        "{label_name(label_type)}s in {.arg {nm_intervals}}?"
-      )
-    ), call = user_frame())
-  }
-  invisible(TRUE)
-}
-
 #' Check 'x' Consists of Increasing Non-Negative Integers
 #'
 #' @param x Numeric vector of non-negative whole numbers.
@@ -576,61 +506,6 @@ check_diff_divisible <- function(x, y, nm_x, nm_y, divisible_by) {
   invisible(TRUE)
 }
 
-
-#' Check Not In Intervals
-#'
-#' @param x Numeric break points.
-#' @param nm_x Argument name used in error messages.
-#' @param intervals An `agetime_intervals` object.
-#' @param nm_intervals Argument name for the label vector in error messages.
-#' @param label_type Label domain: `"age"`, `"cohort"`, or `"period"`.
-#' @returns Return value used internally.
-#'
-#' @noRd
-check_not_in_intervals <- function(x,
-                                   nm_x,
-                                   intervals,
-                                   nm_intervals,
-                                   label_type) {
-  m <- get_m(intervals)
-  labels <- get_labels_unique(intervals)
-  lower <- m[, 1L]
-  upper <- m[, 2L]
-  for (i in seq_along(lower)) {
-    l <- lower[[i]]
-    u <- upper[[i]]
-    is_finite <- is.finite(l) && is.finite(u)
-    if (is_finite) {
-      is_in <- (l < x) & (x < u)
-      i_in <- match(TRUE, is_in, nomatch = 0L)
-      if (i_in > 0L) {
-        x_in <- x[[i_in]]
-        label <- labels[[i]]
-        msg_envir <- list2env(
-          list(nm_x = nm_x, x_in = x_in, label = label),
-          parent = environment()
-        )
-        value_msg <- cli::format_inline(
-          "Value in {.arg {nm_x}}: {.val {x_in}}.",
-          .envir = msg_envir
-        )
-        interval_msg <- cli::format_inline(
-          "Interval: {.val {label}}.",
-          .envir = msg_envir
-        )
-        abort_msg(c(
-          paste0(
-            "{.arg {nm_x}} lies inside an existing ",
-            "{label_name(label_type)}."
-          ),
-          x = value_msg,
-          x = interval_msg
-        ), call = user_frame())
-      }
-    }
-  }
-  invisible(TRUE)
-}
 
 #' Check X Lt Y
 #'

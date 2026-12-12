@@ -391,16 +391,17 @@ With `age_coarsen_to()`, every label must lie inside one of the labels in
 
 ### Problem
 
-You used a `fill` function to add age, period, or cohort
-levels, but tidyverse functions `count()` or `summarise()`
-drop these levels if they have no observations.
+You used `age_set_levels()`, `period_set_levels()`, or
+`cohort_set_levels()` to add levels, but tidyverse functions
+`count()` or `summarise()` drop these levels if they have no
+observations.
 
 ```{r unused-problem}
 df <- tibble(
   age = c("0-4", "10-14", "0-4"),
   respondents = c(10, 20, 5)
 ) |>
-  mutate(age = age_fill(age))
+  mutate(age = age_set_levels(age, to = c("0-4", "5-9", "10-14")))
 
 levels(df$age)
 
@@ -431,7 +432,7 @@ df |>
 
 ### Problem
 
-`age_coarsen()`, `age_fill()`, `age_set_open_right()`, and `age_set_order()`
+`age_coarsen()`, `age_set_levels()`, `age_set_open_right()`, and `age_set_order()`
 return factors. They do this because factor levels can contain
 useful information, such as labels that do not appear in the data.
 But sometimes the task calls for a character vector, not a factor.

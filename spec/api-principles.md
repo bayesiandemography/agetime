@@ -15,7 +15,7 @@ Some operations exist only in some domains:
 
 - Open-left intervals (`is_open_left`, `set_open_left`, `open_left`) exist
   for periods and cohorts only.
-- Life-table helpers (`labels_life`, `coarsen_life`, `fill_life`,
+- Life-table helpers (`labels_life`, `coarsen_life`,
   `valid_life`) exist for ages only.
 
 ## Return types
@@ -26,7 +26,7 @@ Some operations exist only in some domains:
 | `is_*` | Logical, same length as `labels` |
 | `standard`, `extend` | Same type as `labels` (character or factor) |
 | `labels` | Character |
-| `coarsen`, `coarsen_to`, `fill`, `set_open_*`, `set_order` | Factor |
+| `coarsen`, `coarsen_to`, `set_levels`, `set_open_*`, `set_order` | Factor |
 | `diagnose_levels` | List with `ok` and a `details` tibble |
 | `df_diagnose_values` | Ungrouped tibble with group keys and condition results |
 | `assert_levels` | `labels`, invisibly, or an error |

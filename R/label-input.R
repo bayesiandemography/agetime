@@ -47,18 +47,6 @@ is_life_complete <- function(intervals) {
 }
 
 
-#' Find First Label Not Usable in an Abridged Life Table
-#'
-#' @inheritParams is_life_abridged
-#' @returns First such label, or `NULL` if all can be used.
-#'
-#' @noRd
-label_non_abridged <- function(intervals) {
-  i <- match(FALSE, is_life_abridged(intervals))
-  if (is.na(i)) NULL else label_for_m_row(intervals, i)
-}
-
-
 #' Name for a Label Type
 #'
 #' @param label_type `"age"`, `"period"`, or `"cohort"`.

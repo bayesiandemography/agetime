@@ -233,8 +233,6 @@ period_coarsen_to <- function(labels,
 #' Related period functions
 #' - [period_coarsen()]: Coarsen to periods defined by break points.
 #' - [period_coarsen_to()]: Coarsen to an existing set of labels.
-#' - [period_fill()], [period_fill_one()], [period_fill_five()],
-#'   [period_fill_ten()]: Add missing periods inside a set.
 #'
 #' Age and cohort versions
 #' - [age_coarsen_five()], [age_coarsen_ten()], [age_coarsen_life()]

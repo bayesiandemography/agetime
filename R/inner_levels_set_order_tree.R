@@ -18,22 +18,15 @@ inner_levels_set_order_tree <- function(labels,
                                         interpret_single,
                                         interpret_multi,
                                         interpret_fail) {
-  prep <- inner_levels_fill_prep(
+  prep <- inner_levels_prep(
     labels = labels,
-    breaks = NULL,
     nm_labels = "labels"
   )
-  empty <- inner_levels_fill_empty(
-    levels = prep$levels,
-    breaks = NULL,
-    is_ordered = prep$is_ordered,
-    format_single = interpret_single,
-    format_multi = interpret_multi
-  )
-  if (!is.null(empty)) {
-    return(empty)
+  is_ordered <- prep[["is_ordered"]]
+  if (length(prep[["levels"]]) == 0L) {
+    return(inner_levels_empty(is_ordered = is_ordered))
   }
-  labels <- prep$labels
+  labels <- prep[["labels"]]
   intervals <- intervals(
     labels = labels,
     label_type = label_type,
@@ -78,10 +71,10 @@ inner_levels_set_order_tree <- function(labels,
   i_xun <- seq_along(i_xun_to_xunu)
   ord_unique <- order(i_rank, i_xun)
   levels_new <- labels_unique[ord_unique]
-  inner_levels_fill_factor(
+  inner_levels_factor(
     labels = labels,
     levels = levels_new,
-    is_ordered = prep$is_ordered
+    is_ordered = is_ordered
   )
 }
 

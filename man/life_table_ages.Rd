@@ -43,7 +43,6 @@ that know how abridged life tables handle
 age groups \code{"0"} and \code{"1-4"}.\tabular{ll}{
    Complete life table \tab Abridged life table \cr
    \code{\link[=age_labels_one]{age_labels_one()}} \tab \code{\link[=age_labels_life]{age_labels_life()}} \cr
-   \code{\link[=age_fill_one]{age_fill_one()}} \tab \code{\link[=age_fill_life]{age_fill_life()}} \cr
    (Not needed) \tab \code{\link[=age_coarsen_life]{age_coarsen_life()}} \cr
 }
 
@@ -60,9 +59,6 @@ They reject other age groups such as \code{"0-4"}.
 \examples{
 ## create labels
 age_labels_life(lower_last = 20)
-
-## add missing age groups
-age_fill_life(c("0", "10-14", "20+"))
 
 ## merge into life-table age groups
 age_coarsen_life(c("0", "2", "7", "13", "17", "22+"))

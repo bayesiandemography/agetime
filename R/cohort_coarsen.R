@@ -232,8 +232,6 @@ cohort_coarsen_to <- function(labels,
 #' Related cohort functions
 #' - [cohort_coarsen()]: Coarsen to cohorts defined by break points.
 #' - [cohort_coarsen_to()]: Coarsen to an existing set of labels.
-#' - [cohort_fill()], [cohort_fill_one()], [cohort_fill_five()],
-#'   [cohort_fill_ten()]: Add missing cohorts inside a set.
 #'
 #' Age and period versions
 #' - [age_coarsen_five()], [age_coarsen_ten()], [age_coarsen_life()]

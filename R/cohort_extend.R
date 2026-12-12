@@ -28,8 +28,8 @@
 #'
 #' @seealso
 #' Related cohort functions
-#' - [cohort_fill()], [cohort_fill_one()], [cohort_fill_five()],
-#'   [cohort_fill_ten()]: Add missing cohorts inside a set.
+#' - [cohort_set_levels()]: Use an existing set of labels as levels, without
+#'   changing cohorts.
 #' - [cohort_labels()], [cohort_labels_one()], [cohort_labels_five()],
 #'   [cohort_labels_ten()]: Create cohort labels.
 #'

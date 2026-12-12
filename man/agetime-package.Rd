@@ -64,16 +64,6 @@ For age groups in life tables, see \link{life_table_ages}.
 }
 
 
-\strong{Fill in gaps in levels}\tabular{lll}{
-    \tab  \tab  \cr
-   \code{\link[=age_fill]{age_fill()}} \tab \code{\link[=period_fill]{period_fill()}} \tab \code{\link[=cohort_fill]{cohort_fill()}} \cr
-   \code{\link[=age_fill_one]{age_fill_one()}} \tab \code{\link[=period_fill_one]{period_fill_one()}} \tab \code{\link[=cohort_fill_one]{cohort_fill_one()}} \cr
-   \code{\link[=age_fill_five]{age_fill_five()}} \tab \code{\link[=period_fill_five]{period_fill_five()}} \tab \code{\link[=cohort_fill_five]{cohort_fill_five()}} \cr
-   \code{\link[=age_fill_ten]{age_fill_ten()}} \tab \code{\link[=period_fill_ten]{period_fill_ten()}} \tab \code{\link[=cohort_fill_ten]{cohort_fill_ten()}} \cr
-   \code{\link[=age_fill_life]{age_fill_life()}} \tab  \tab  \cr
-}
-
-
 \strong{Define open intervals}\tabular{lll}{
     \tab  \tab  \cr
     \tab \code{\link[=period_set_open_left]{period_set_open_left()}} \tab \code{\link[=cohort_set_open_left]{cohort_set_open_left()}} \cr

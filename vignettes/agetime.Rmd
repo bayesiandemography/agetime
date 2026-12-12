@@ -98,12 +98,14 @@ age_coarsen_ten(x)
 age_coarsen_to(x, to = c("0-14", "15-64", "65+"))
 ```
 
-Use the `age_fill` functions to add intermediate levels:
+`age_set_levels()` makes an existing set of labels the levels, so that tables show age groups with no observations:
 
-```{r fill}
+```{r set-levels}
+all_ages <- age_labels_ten(lower_last = 50, open_right = FALSE)
 x |>
   age_coarsen_ten() |>
-  age_fill_ten()
+  age_set_levels(to = all_ages) |>
+  table()
 ```
 
 Use functions such as `age_coarsen_life()` to work with age groups used in abridged life tables (`"0"`, `"1-4"`, `"5-9"`, ...).
@@ -221,16 +223,6 @@ age_mapping(
 | Age | Period | Cohort |
 |-----|--------|--------|
 | `age_extend()` | `period_extend()` | `cohort_extend()` |
-
-**Fill in gaps in levels**
-
-| Age | Period | Cohort |
-|-----|--------|--------|
-| `age_fill()` | `period_fill()` | `cohort_fill()` |
-| `age_fill_one()` | `period_fill_one()` | `cohort_fill_one()` |
-| `age_fill_five()` | `period_fill_five()` | `cohort_fill_five()` |
-| `age_fill_ten()` | `period_fill_ten()` | `cohort_fill_ten()` |
-| `age_fill_life()` |  |  |
 
 **Define open intervals**
 

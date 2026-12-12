@@ -90,7 +90,6 @@ than" clauses, which make readers work out the comparison.
 | `age_diagnose_levels()` | Check the levels of a factor, including unused levels. |
 | `age_df_diagnose_values()` | Check age labels in a data frame column, optionally within groups. |
 | `age_extend()` | Add age groups to the end of a set. |
-| `age_fill()` | Add missing age groups inside a set. |
 | `age_is_missing()` | Find labels for missing values. |
 | `age_is_open_right()` | Find age groups with no upper limit. |
 | `age_is_subtotal()` | Find labels for subtotals. |

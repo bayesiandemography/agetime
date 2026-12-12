@@ -144,8 +144,8 @@ period_extend(labels, n = 2, include_labels = FALSE)
 \seealso{
 Related period functions
 \itemize{
-\item \code{\link[=period_fill]{period_fill()}}, \code{\link[=period_fill_one]{period_fill_one()}}, \code{\link[=period_fill_five]{period_fill_five()}},
-\code{\link[=period_fill_ten]{period_fill_ten()}}: Add missing periods inside a set.
+\item \code{\link[=period_set_levels]{period_set_levels()}}: Use an existing set of labels as levels, without
+changing periods.
 \item \code{\link[=period_labels]{period_labels()}}, \code{\link[=period_labels_one]{period_labels_one()}}, \code{\link[=period_labels_five]{period_labels_five()}},
 \code{\link[=period_labels_ten]{period_labels_ten()}}: Create period labels.
 }

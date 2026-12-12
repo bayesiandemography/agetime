@@ -102,9 +102,6 @@ Related age functions
 \itemize{
 \item \code{\link[=age_coarsen]{age_coarsen()}}: Coarsen to age groups defined by break points.
 \item \code{\link[=age_coarsen_to]{age_coarsen_to()}}: Coarsen to an existing set of labels.
-\item \code{\link[=age_fill]{age_fill()}}, \code{\link[=age_fill_one]{age_fill_one()}}, \code{\link[=age_fill_five]{age_fill_five()}},
-\code{\link[=age_fill_ten]{age_fill_ten()}}, \code{\link[=age_fill_life]{age_fill_life()}}: Add missing age groups inside
-a set.
 }
 
 Period and cohort versions

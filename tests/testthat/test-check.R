@@ -26,50 +26,6 @@ test_that("check_flag passes for valid logical flags", {
   expect_invisible(check_flag(x = 0L, nm_x = "open"))
 })
 
-test_that("check_in_limits_intervals passes for all NA", {
-  x <- "0-4"
-  nm_x <- "x"
-  intervals <- intervals(
-    labels = NA,
-    label_type = "age",
-    interpret_single = "lower",
-    interpret_multi = "below_upper",
-    interpret_fail = "error"
-  )
-  nm_intervals <- "int"
-  expect_true(check_in_limits_intervals(
-    x = x,
-    nm_x = nm_x,
-    intervals = intervals,
-    nm_intervals = nm_intervals,
-    label_type = "age"
-  ))
-})
-
-test_that("check_in_limits_intervals errors when outside interval", {
-  x <- "0-4"
-  nm_x <- "x"
-  intervals <- intervals(
-    labels = "5-9",
-    label_type = "age",
-    interpret_single = "lower",
-    interpret_multi = "below_upper",
-    interpret_fail = "error"
-  )
-  nm_intervals <- "int"
-  expect_error(
-    check_in_limits_intervals(
-      x = x,
-      nm_x = nm_x,
-      intervals = intervals,
-      nm_intervals = nm_intervals,
-      label_type = "age"
-    ),
-    "`x` is outside the range covered by age groups in `int`."
-  )
-})
-
-
 expect_diagnose_result <- function(val, condition, passed, ok = NULL) {
   if (is.null(ok)) {
     ok <- isTRUE(passed)

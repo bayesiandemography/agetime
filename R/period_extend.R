@@ -28,8 +28,8 @@
 #'
 #' @seealso
 #' Related period functions
-#' - [period_fill()], [period_fill_one()], [period_fill_five()],
-#'   [period_fill_ten()]: Add missing periods inside a set.
+#' - [period_set_levels()]: Use an existing set of labels as levels, without
+#'   changing periods.
 #' - [period_labels()], [period_labels_one()], [period_labels_five()],
 #'   [period_labels_ten()]: Create period labels.
 #'

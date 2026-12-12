@@ -6,6 +6,12 @@
   `cohort_set_levels()` make an existing set of labels the levels of a
   factor, without changing the age groups, periods, or cohorts, so
   that tables show categories with no observations.
+- The `fill` functions (`age_fill()`, `age_fill_one()`, `age_fill_five()`,
+  `age_fill_ten()`, `age_fill_life()`, and their period and cohort
+  versions) have been removed. They took the range of levels from the
+  data, so they could not add categories beyond the highest or lowest
+  observed one. Use the `set_levels` functions with a `labels`
+  function, as in `age_set_levels(age, age_labels_five(0, 85))`.
 - `age_coarsen_to()`, `period_coarsen_to()`, and `cohort_coarsen_to()`
   read `NA` in `to` as a missing value, and give it the level
   `"Missing"` (previously the level was `NA`). `to` can no longer
@@ -33,7 +39,7 @@
   including errors from parsing labels, name that function instead.
   agetime now imports rlang (previously an indirect dependency).
 - All functions that take labels (for instance `age_lower()`,
-  `age_coarsen_to()`, `age_fill()`, and `period_set_open_left()`)
+  `age_coarsen_to()`, `age_set_order()`, and `period_set_open_left()`)
   now have arguments `x_arg` and `call`, like the assert functions,
   so that they can be used inside other functions. `x_arg` names the
   labels in error and warning messages, and defaults to the

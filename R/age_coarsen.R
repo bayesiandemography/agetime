@@ -185,9 +185,6 @@ age_coarsen_to <- function(labels,
 #' Related age functions
 #' - [age_coarsen()]: Coarsen to age groups defined by break points.
 #' - [age_coarsen_to()]: Coarsen to an existing set of labels.
-#' - [age_fill()], [age_fill_one()], [age_fill_five()],
-#'   [age_fill_ten()], [age_fill_life()]: Add missing age groups inside
-#'   a set.
 #'
 #' Period and cohort versions
 #' - [period_coarsen_five()], [period_coarsen_ten()]

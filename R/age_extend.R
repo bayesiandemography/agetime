@@ -26,9 +26,8 @@
 #'
 #' @seealso
 #' Related age functions
-#' - [age_fill()], [age_fill_one()], [age_fill_five()],
-#'   [age_fill_ten()], [age_fill_life()]: Add missing age groups inside
-#'   a set.
+#' - [age_set_levels()]: Use an existing set of labels as levels, without
+#'   changing age groups.
 #' - [age_labels()], [age_labels_one()], [age_labels_five()],
 #'   [age_labels_ten()], [age_labels_life()]: Create age group labels.
 #'

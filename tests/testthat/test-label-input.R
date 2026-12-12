@@ -42,13 +42,6 @@ test_that("is_life_complete() accepts complete age groups only", {
   )
 })
 
-test_that("label_non_abridged() returns first unusable label, or NULL", {
-  intervals <- intervals_with_bounds("10-13", lower = 10, upper = 14)
-  expect_identical(agetime:::label_non_abridged(intervals), "10-13")
-  intervals <- intervals_with_bounds("Total", lower = NA_real_, upper = NA_real_)
-  expect_null(agetime:::label_non_abridged(intervals))
-})
-
 test_that("label_name() errors for an invalid label_type", {
   expect_error(
     agetime:::label_name("bogus"),

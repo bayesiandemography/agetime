@@ -38,7 +38,6 @@
 #' | Complete life table | Abridged life table  |
 #' |---------------------|----------------------|
 #' | [age_labels_one()]  | [age_labels_life()]  |
-#' | [age_fill_one()]    | [age_fill_life()]    |
 #' | (Not needed)        | [age_coarsen_life()] |
 #'
 #' Checking functions [age_diagnose_levels()],
@@ -52,9 +51,6 @@
 #' @examples
 #' ## create labels
 #' age_labels_life(lower_last = 20)
-#'
-#' ## add missing age groups
-#' age_fill_life(c("0", "10-14", "20+"))
 #'
 #' ## merge into life-table age groups
 #' age_coarsen_life(c("0", "2", "7", "13", "17", "22+"))

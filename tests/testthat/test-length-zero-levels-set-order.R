@@ -1,4 +1,4 @@
-# *_set_order(): same length-0 behaviour as *_fill() (without breaks).
+# *_set_order(): length-0 input gives an empty factor.
 
 test_that("age_set_order() with length-0 input returns empty factor", {
   expect_identical(age_set_order(character(0)), factor())

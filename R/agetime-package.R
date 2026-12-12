@@ -56,16 +56,6 @@
 #' |-----------------|-------------------|-------------------|
 #' | [age_extend()]  | [period_extend()] | [cohort_extend()] |
 #'
-#' **Fill in gaps in levels**
-#'
-#' |                          |                           |                           |
-#' |--------------------------|---------------------------|---------------------------|
-#' | [age_fill()]      | [period_fill()]    | [cohort_fill()]    |
-#' | [age_fill_one()]  | [period_fill_one()] | [cohort_fill_one()] |
-#' | [age_fill_five()] | [period_fill_five()] | [cohort_fill_five()] |
-#' | [age_fill_ten()]  | [period_fill_ten()] | [cohort_fill_ten()] |
-#' | [age_fill_life()] |                           |                           |
-#'
 #' **Define open intervals**
 #'
 #' |                     |                       |                       |

@@ -1,6 +1,6 @@
 # Specification: replace `fill` with `set_levels`
 
-Status: approved. Implemented: `NA` and two-label rules for `to`, `set_levels` functions. Not yet done: removing `fill`, cookbook recipes.
+Status: approved and implemented.
 Date: 12 December 2026.
 
 ## Purpose

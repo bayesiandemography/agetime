@@ -41,54 +41,6 @@ test_that("check_incr_nonneg_integers() errors for invalid input", {
   )
 })
 
-test_that("check_in_limits_intervals() passes for in-bound breaks", {
-  intervals <- intervals(
-    labels = c("5-9", "10-14"),
-    label_type = "age",
-    interpret_single = "lower",
-    interpret_multi = "below_upper",
-    interpret_fail = "error"
-  )
-  expect_invisible(agetime:::check_in_limits_intervals(
-    7,
-    "breaks",
-    intervals,
-    "x",
-    "age"
-  ))
-})
-
-test_that("check_not_in_intervals() passes for out-of-interval breaks", {
-  intervals <- intervals(
-    labels = c("0-4", "20-24"),
-    label_type = "age",
-    interpret_single = "lower",
-    interpret_multi = "below_upper",
-    interpret_fail = "error"
-  )
-  expect_invisible(agetime:::check_not_in_intervals(
-    7,
-    "breaks",
-    intervals,
-    "x",
-    "age"
-  ))
-})
-
-test_that("check_not_in_intervals() errors for internal breaks", {
-  intervals <- intervals(
-    labels = c("0-4", "20-24"),
-    label_type = "age",
-    interpret_single = "lower",
-    interpret_multi = "below_upper",
-    interpret_fail = "error"
-  )
-  expect_error(
-    agetime:::check_not_in_intervals(3, "breaks", intervals, "x", "age"),
-    "`breaks` lies inside an existing age group"
-  )
-})
-
 test_that("check_m_contains() passes when old labels map uniquely", {
   m_contains <- matrix(
     c(1L, 0L, 0L, 1L),
