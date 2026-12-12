@@ -100,6 +100,7 @@ than" clauses, which make readers work out the comparison.
 | `age_lower()` | Extract limits, midpoints, widths, and intervals. |
 | `age_mapping()` | Show how two sets of labels relate. |
 | `age_set_open_right()` | Create an open age group, merging age groups where needed. |
+| `age_set_levels()` | Use an existing set of labels as levels, without changing age groups. |
 | `age_set_order()` | Order age groups by lower limit. |
 | `age_set_order_tree()` | Order labels as a reporting tree. |
 | `age_standard()` | Convert labels to the standard format. |

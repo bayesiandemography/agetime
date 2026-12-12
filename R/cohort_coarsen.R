@@ -162,6 +162,8 @@ cohort_coarsen <- function(labels,
 #' - [cohort_df_coarsen_to()]: Coarsen a cohort column in a data frame,
 #'   using target labels that can differ between groups.
 #' - [cohort_mapping()]: Show how two sets of labels relate.
+#' - [cohort_set_levels()]: Use an existing set of labels as levels, without
+#'   changing cohorts.
 #' - [cohort_standard()]: Convert labels to the standard format.
 #'
 #' Age and period versions

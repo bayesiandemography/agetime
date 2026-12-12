@@ -135,6 +135,8 @@ cohort_set_order(labels)
 \seealso{
 Related cohort functions
 \itemize{
+\item \code{\link[=cohort_set_levels]{cohort_set_levels()}}: Use an existing set of labels as levels, without
+changing cohorts.
 \item \code{\link[=cohort_set_order_tree]{cohort_set_order_tree()}}: Order labels as a reporting tree.
 \item \code{\link[=cohort_lower]{cohort_lower()}}, \code{\link[=cohort_mid]{cohort_mid()}}, \code{\link[=cohort_upper]{cohort_upper()}},
 \code{\link[=cohort_width]{cohort_width()}}, \code{\link[=cohort_interval]{cohort_interval()}}: Extract limits, midpoints,

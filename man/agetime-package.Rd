@@ -81,6 +81,12 @@ For age groups in life tables, see \link{life_table_ages}.
 }
 
 
+\strong{Use an existing set of labels as levels}\tabular{lll}{
+    \tab  \tab  \cr
+   \code{\link[=age_set_levels]{age_set_levels()}} \tab \code{\link[=period_set_levels]{period_set_levels()}} \tab \code{\link[=cohort_set_levels]{cohort_set_levels()}} \cr
+}
+
+
 \strong{Put levels in order}\tabular{lll}{
     \tab  \tab  \cr
    \code{\link[=age_set_order]{age_set_order()}} \tab \code{\link[=period_set_order]{period_set_order()}} \tab \code{\link[=cohort_set_order]{cohort_set_order()}} \cr

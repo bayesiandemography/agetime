@@ -67,6 +67,8 @@ Related age functions
 \item \code{\link[=age_df_coarsen_to]{age_df_coarsen_to()}}: Coarsen an age column in a data frame, using
 target labels that can differ between groups.
 \item \code{\link[=age_mapping]{age_mapping()}}: Show how two sets of labels relate.
+\item \code{\link[=age_set_levels]{age_set_levels()}}: Use an existing set of labels as levels, without
+changing age groups.
 \item \code{\link[=age_standard]{age_standard()}}: Convert labels to the standard format.
 }
 

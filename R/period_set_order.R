@@ -25,6 +25,8 @@
 #'
 #' @seealso
 #' Related period functions
+#' - [period_set_levels()]: Use an existing set of labels as levels, without
+#'   changing periods.
 #' - [period_set_order_tree()]: Order labels as a reporting tree.
 #' - [period_lower()], [period_mid()], [period_upper()],
 #'   [period_width()], [period_interval()]: Extract limits, midpoints,

@@ -144,6 +144,8 @@ Related period functions
 \item \code{\link[=period_df_coarsen_to]{period_df_coarsen_to()}}: Coarsen a period column in a data frame,
 using target labels that can differ between groups.
 \item \code{\link[=period_mapping]{period_mapping()}}: Show how two sets of labels relate.
+\item \code{\link[=period_set_levels]{period_set_levels()}}: Use an existing set of labels as levels, without
+changing periods.
 \item \code{\link[=period_standard]{period_standard()}}: Convert labels to the standard format.
 }
 

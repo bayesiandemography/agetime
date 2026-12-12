@@ -135,6 +135,8 @@ period_set_order(labels)
 \seealso{
 Related period functions
 \itemize{
+\item \code{\link[=period_set_levels]{period_set_levels()}}: Use an existing set of labels as levels, without
+changing periods.
 \item \code{\link[=period_set_order_tree]{period_set_order_tree()}}: Order labels as a reporting tree.
 \item \code{\link[=period_lower]{period_lower()}}, \code{\link[=period_mid]{period_mid()}}, \code{\link[=period_upper]{period_upper()}},
 \code{\link[=period_width]{period_width()}}, \code{\link[=period_interval]{period_interval()}}: Extract limits, midpoints,

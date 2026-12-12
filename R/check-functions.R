@@ -244,7 +244,8 @@ check_coarsen_open_flags <- function(is_open_left,
 #' column of `m_contains`.
 #' @param label_type Label domain: `"age"`, `"cohort"`, or `"period"`.
 #' @param source Where the new intervals come from: `"breaks"`
-#' (`*_coarsen()` and variants) or `"to"` (`*_coarsen_to()`).
+#' (`*_coarsen()` and variants), `"to"` (`*_coarsen_to()`),
+#' or `"set_levels"` (`*_set_levels()`, which also takes `to`).
 #' @returns `TRUE`, invisibly, or an error.
 #'
 #' @noRd
@@ -252,7 +253,7 @@ check_m_contains <- function(m_contains,
                              m_new,
                              m_old,
                              label_type,
-                             source = c("breaks", "to")) {
+                             source = c("breaks", "to", "set_levels")) {
   source <- match.arg(source)
   is_not_fit <- colSums(m_contains) != 1L
   if (!any(is_not_fit)) {
@@ -271,7 +272,18 @@ check_m_contains <- function(m_contains,
   new_desc <- if (source == "breaks") paste0("the new ", nm, "s") else "the labels in {.arg {arg_nm('to')}}"
   env <- new.env(parent = environment())
   bullets <- character()
-  if (any(is_split)) {
+  if (source == "set_levels") {
+    bullets <- bullets_set_levels_not_in_to(
+      labels_old = labels_old,
+      labels_new = labels_new,
+      is_split = is_split,
+      is_outside = is_outside,
+      overlaps = overlaps,
+      nm_cap = nm_cap,
+      env = env
+    )
+  }
+  if (source != "set_levels" && any(is_split)) {
     i_first <- which(is_split)[[1L]]
     env$split_labels <- describe_labels_shown(labels_old[is_split])
     env$split_n <- sum(is_split)
@@ -285,7 +297,7 @@ check_m_contains <- function(m_contains,
       x = "{.val {split_first}} overlaps {.val {split_over}}."
     )
   }
-  if (any(is_outside)) {
+  if (source != "set_levels" && any(is_outside)) {
     env$outside_labels <- describe_labels_shown(labels_old[is_outside])
     env$outside_n <- sum(is_outside)
     env$outside_more <- describe_labels_more(labels_old[is_outside])
@@ -331,10 +343,69 @@ check_m_contains <- function(m_contains,
     )
   }
   abort_msg(
-    c(paste0("Can't coarsen ", nm, "s in {.arg {arg_nm('labels')}}."), bullets),
+    c(paste0("Can't ", verb_coarsen_to(source), " ", nm, "s in {.arg {arg_nm('labels')}}."), bullets),
     .envir = env,
     call = user_frame()
   )
+}
+
+
+#' Verb for Error Messages About Matching Labels to Targets
+#'
+#' @param source `"breaks"`, `"to"`, or `"set_levels"`.
+#' @returns `"coarsen"` or `"set levels of"`.
+#'
+#' @noRd
+verb_coarsen_to <- function(source) {
+  if (source == "set_levels") "set levels of" else "coarsen"
+}
+
+
+#' Bullets for Labels That Are Not in `to`, for `*_set_levels()`
+#'
+#' `*_set_levels()` does not merge or split labels, so any label
+#' without a target, whether it falls outside `to` or overlaps
+#' several labels in `to`, is simply not in `to`.
+#'
+#' @param labels_old,labels_new Unique labels in `labels` and `to`.
+#' @param is_split,is_outside Logical, one per element of `labels_old`.
+#' @param overlaps Logical matrix: does each label in `to` (rows)
+#' overlap each label in `labels` (columns)?
+#' @param nm_cap Capitalised label name, e.g. `"Age group"`.
+#' @param env Environment in which the message is evaluated.
+#' Values are assigned to it.
+#' @returns Character vector of bullets.
+#'
+#' @noRd
+bullets_set_levels_not_in_to <- function(labels_old,
+                                         labels_new,
+                                         is_split,
+                                         is_outside,
+                                         overlaps,
+                                         nm_cap,
+                                         env) {
+  is_not_in <- is_split | is_outside
+  if (!any(is_not_in)) {
+    return(character())
+  }
+  env$not_in_labels <- describe_labels_shown(labels_old[is_not_in])
+  env$not_in_n <- sum(is_not_in)
+  env$not_in_more <- describe_labels_more(labels_old[is_not_in])
+  ans <- c(x = paste0(
+    "{cli::qty(not_in_n)}", nm_cap, "{?s} {.val {not_in_labels}}{not_in_more} ",
+    "{cli::qty(not_in_n)}{?is/are} not in {.arg {arg_nm('to')}}."
+  ))
+  if (any(is_split)) {
+    i_first <- which(is_split)[[1L]]
+    env$split_first <- labels_old[[i_first]]
+    env$split_over <- labels_new[overlaps[, i_first]]
+    ans <- c(ans, "*" = "{.val {split_first}} overlaps {.val {split_over}}.")
+  }
+  if (any(is_outside)) {
+    env$outside_n <- sum(is_outside)
+    ans <- c(ans, "*" = "Add {cli::qty(outside_n)}{?it/them} to {.arg {arg_nm('to')}}?")
+  }
+  ans
 }
 
 

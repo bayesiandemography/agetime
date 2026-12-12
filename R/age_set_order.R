@@ -31,6 +31,8 @@
 #'
 #' @seealso
 #' Related age functions
+#' - [age_set_levels()]: Use an existing set of labels as levels, without
+#'   changing age groups.
 #' - [age_set_order_tree()]: Order labels as a reporting tree.
 #' - [age_lower()], [age_mid()], [age_upper()], [age_width()],
 #'   [age_interval()]: Extract limits, midpoints, widths, and intervals.

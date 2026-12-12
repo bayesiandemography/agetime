@@ -1,6 +1,6 @@
 # Specification: replace `fill` with `set_levels`
 
-Status: approved, not implemented.
+Status: approved. Implemented: `NA` and two-label rules for `to`, `set_levels` functions. Not yet done: removing `fill`, cookbook recipes.
 Date: 12 December 2026.
 
 ## Purpose
@@ -129,7 +129,9 @@ match. Since `NA` and `"Missing"` then have the same spelling, both in
   `to`, or be a total or `"Missing"` that is in `to`. Otherwise, error.
 - `NA` in `labels` is read as missing, as in `coarsen_to`: it needs a
   missing category in `to`, and otherwise is an error.
-- Unused levels of a factor `labels` are ignored, as in `coarsen_to`.
+- Unused levels of a factor `labels` are checked like values, as in
+  `coarsen_to` (where they are coarsened along with the values): an
+  unused level that is not in `to` is an error.
 - An ordered factor stays ordered, as in `coarsen_to`.
 - Names are dropped (names rule: functions that return new labels drop
   names).
@@ -150,16 +152,24 @@ Value lies inside a label in `to` without matching it:
 ```
 Can't set levels of age groups in `x`.
 ✖ Age group "1-4" is not in `to`.
-* It lies inside "0-4".
+* "1-4" lies inside "0-4".
 ℹ Use `age_coarsen_to()` to merge age groups?
 ```
 
 The `i` hint is dropped when `call` is supplied. The message still makes
 sense without it.
 
-Value not covered by `to` at all: the same as `coarsen_to`
-("is not fully covered by the labels in `to`"), with the
-`set_levels` header.
+Value outside `to`, or overlapping several labels in `to`:
+
+```
+Can't set levels of age groups in `x`.
+✖ Age groups "20-24" and "3-7" are not in `to`.
+* "3-7" overlaps "0-4" and "5-9".
+* Add them to `to`?
+```
+
+`coarsen_to` keeps its own wording ("would be split by", "is not fully
+covered by"), which describes coarsening.
 
 ## Implementation
 

@@ -124,6 +124,8 @@ age_coarsen <- function(labels,
 #' - [age_df_coarsen_to()]: Coarsen an age column in a data frame, using
 #'   target labels that can differ between groups.
 #' - [age_mapping()]: Show how two sets of labels relate.
+#' - [age_set_levels()]: Use an existing set of labels as levels, without
+#'   changing age groups.
 #' - [age_standard()]: Convert labels to the standard format.
 #'
 #' Period and cohort versions

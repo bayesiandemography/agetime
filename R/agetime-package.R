@@ -73,6 +73,12 @@
 #' |  | [period_set_open_left()] | [cohort_set_open_left()] |
 #' | [age_set_open_right()] | [period_set_open_right()] | [cohort_set_open_right()] |
 #'
+#' **Use an existing set of labels as levels**
+#'
+#' |                     |                         |                         |
+#' |---------------------|-------------------------|-------------------------|
+#' | [age_set_levels()] | [period_set_levels()] | [cohort_set_levels()] |
+#'
 #' **Put levels in order**
 #'
 #' |                     |                         |                         |

@@ -144,6 +144,8 @@ Related cohort functions
 \item \code{\link[=cohort_df_coarsen_to]{cohort_df_coarsen_to()}}: Coarsen a cohort column in a data frame,
 using target labels that can differ between groups.
 \item \code{\link[=cohort_mapping]{cohort_mapping()}}: Show how two sets of labels relate.
+\item \code{\link[=cohort_set_levels]{cohort_set_levels()}}: Use an existing set of labels as levels, without
+changing cohorts.
 \item \code{\link[=cohort_standard]{cohort_standard()}}: Convert labels to the standard format.
 }
 

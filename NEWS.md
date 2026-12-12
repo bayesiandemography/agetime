@@ -2,6 +2,10 @@
 
 - Initial CRAN release.
 
+- New functions `age_set_levels()`, `period_set_levels()`, and
+  `cohort_set_levels()` make an existing set of labels the levels of a
+  factor, without changing the age groups, periods, or cohorts, so
+  that tables show categories with no observations.
 - `age_coarsen_to()`, `period_coarsen_to()`, and `cohort_coarsen_to()`
   read `NA` in `to` as a missing value, and give it the level
   `"Missing"` (previously the level was `NA`). `to` can no longer

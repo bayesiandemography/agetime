@@ -162,6 +162,8 @@ period_coarsen <- function(labels,
 #' - [period_df_coarsen_to()]: Coarsen a period column in a data frame,
 #'   using target labels that can differ between groups.
 #' - [period_mapping()]: Show how two sets of labels relate.
+#' - [period_set_levels()]: Use an existing set of labels as levels, without
+#'   changing periods.
 #' - [period_standard()]: Convert labels to the standard format.
 #'
 #' Age and cohort versions

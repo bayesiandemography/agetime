@@ -25,6 +25,8 @@
 #'
 #' @seealso
 #' Related cohort functions
+#' - [cohort_set_levels()]: Use an existing set of labels as levels, without
+#'   changing cohorts.
 #' - [cohort_set_order_tree()]: Order labels as a reporting tree.
 #' - [cohort_lower()], [cohort_mid()], [cohort_upper()],
 #'   [cohort_width()], [cohort_interval()]: Extract limits, midpoints,
