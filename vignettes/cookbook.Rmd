@@ -299,32 +299,47 @@ If `labels` is not a factor, `age_set_order()` turns it into one.
 
 ### Problem
 
-You want to check that a set of labels meets your expectations, such as having no gaps, and either report any problems or stop a pipeline.
+You want to check that a set of labels fulfills conditions such as having no gaps.
 
 ### Solution
 
 Use the `df_diagnose_values` functions to report checks on observed labels in a data frame. Use the `df_assert_values` functions to stop a pipeline when a condition is violated.
 
 ```{r validate}
-dat <- tibble(period = c("2020-2025", "2025-2030", "2030-2035"))
-period_df_diagnose_values(dat, period = period, no_gap = TRUE, no_overlap = TRUE)
+dat <- tibble(
+  period = c("2020-2025", "2025-2030", "2030-2035")
+)
+period_df_diagnose_values(
+  dat,
+  period = period,
+  no_gap = TRUE,
+  no_overlap = TRUE
+)
 
-pop <- tibble(
-  age = c("0-4", "5-9", "10-14"),
-  count = c(100, 110, 105)
+pop <- tribble(
+     ~age, ~count,
+    "0-4",    100,
+    "5-9",    110,
+  "10-14",    105
 )
 
 pop |>
-  age_df_assert_values(age = age, has_zero = TRUE, no_gap = TRUE)
+  age_df_assert_values(
+    age = age,
+    has_zero = TRUE,
+    no_gap = TRUE
+  )
 ```
 
 ### Discussion
 
-The data-frame diagnostic functions return an ungrouped tibble with grouping keys, `condition`, `passed`, and `comment`. It includes successful checks as well as failures; use `filter(!passed)` to inspect failures.
+`age_df_diagnose_values()`, `period_df_diagnose_values()`, and `cohort_df_diagnose_values()` return tibbles reporting on successes and failures. Use `filter(!passed)` to find the failures.
 
-The data-frame assertion functions return the entire input data frame invisibly and unchanged when checks pass. They fit directly into pipelines.
+`age_df_assert_values()`, `period_df_assert_values()`, and `cohort_df_assert_values()` return the original input data frame invisibly when all checks pass. This allows these functions to be used in pipelines.
 
-The `values` functions check observed labels. Repeated interval labels within a group count as overlapping; repeats across groups do not interact. Unused factor levels are ignored.
+Both sets of functions only check values or levels that appear in the data. Any factor levels that do not appear in the data are ignored.
+
+Values that appear more than once count as overlapping. This may or may not be what you want: see [Check labels within groups of a data frame](#validate-labels-groups).
 
 ### See Also
 
