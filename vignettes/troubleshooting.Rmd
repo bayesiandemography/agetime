@@ -469,8 +469,20 @@ A check fails, or a function such as `age_extend()` or
 or a missing value.
 
 ```{r totals-problem, error = TRUE}
-x <- c("0-4", "5-9", "Total")
-age_df_assert_values(tibble(age = x), age = age, no_total = TRUE)
+df <- tribble(
+          ~age, ~count,
+         "0-4",     10,
+         "5-9",     20,
+       "Total",     35,
+  "Not stated",      5
+)
+
+age_df_assert_values(
+  df,
+  age = age,
+  no_total = TRUE,
+  no_missing = TRUE
+)
 ```
 
 ### Solution
@@ -480,23 +492,29 @@ labels for totals or missing values. If appropriate,
 remove the associated rows.
 
 ```{r totals-solution}
-df <- tribble(
-          ~age, ~count,
-         "0-4",     10,
-         "5-9",     20,
-       "Total",     35,
-  "Not stated",      5
-)
-
 df |>
-  filter(!age_is_total(age), !age_is_missing(age))
+  filter(
+    !age_is_total(age),
+    !age_is_missing(age)
+  )
 ```
 
 ### Discussion
 
-`age_coarsen()`, `age_coarsen_five()`, and similar functions keep
-totals and missing values as separate categories, so they do not need
-to be removed first.
+Most `agetime` functions accept totals and missing values. For
+instance, in the case of age:
+
+- `age_standard()` and the coarsening functions `age_coarsen()`,
+  `age_coarsen_five()`, `age_coarsen_ten()`, and `age_coarsen_life()`
+  keep them as categories of their own;
+- `age_coarsen_to()` and `age_set_levels()` accept them if `to`
+  has a category for them, such as `"Total"`, or `NA` for missing
+  values; and
+- `age_lower()`, `age_upper()`, `age_mid()`, and `age_width()` return
+  `NA` for them.
+
+The exception is `age_extend()`, which can't add age groups to labels
+that include a total or a missing value.
 
 ### See Also
 
