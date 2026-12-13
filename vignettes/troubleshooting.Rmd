@@ -533,7 +533,10 @@ error.
 
 ```{r coarsen-problem, error = TRUE}
 x <- c("0-4", "5-9", "12")
-age_coarsen(x, breaks = c(0, 7, 10))
+age_coarsen(
+  labels = x,
+  breaks = c(0, 7, 10)
+)
 ```
 
 ### Solution
@@ -550,7 +553,11 @@ The error message distinguishes two problems:
   `age_coarsen()`, set `open_right = TRUE`.
 
 ```{r coarsen-solution}
-age_coarsen(x, breaks = c(0, 10), open_right = TRUE)
+age_coarsen(
+  labels = x,
+  breaks = c(0, 10),
+  open_right = TRUE
+)
 ```
 
 With `age_coarsen_to()`, every label must lie inside one of the labels in
