@@ -1,7 +1,5 @@
 # agetime
 
-[![](reference/figures/sticker/agetime_sticker.png)](https://github.com/bayesiandemography/agetime)
-
 Work with age, period, and cohort labels.
 
 ## Installation
