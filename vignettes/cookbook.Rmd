@@ -931,8 +931,18 @@ You have two age classifications, and you want a lookup table showing how the ag
 Use `age_mapping()`.
 
 ```{r mapping}
-classif_fine <- age_labels_ten(lower_last = 60)
-classif_broad <- age_labels(breaks = c(0, 20, 60), open_right = TRUE)
+classif_fine <- age_labels_ten(
+  lower_last = 60
+)
+classif_broad <- age_labels(
+  breaks = c(0, 20, 60),
+  open_right = TRUE
+)
+
+classif_fine
+
+classif_broad
+
 age_mapping(
   labels_x = classif_fine,
   labels_y = classif_broad,
@@ -942,10 +952,9 @@ age_mapping(
 
 ### Discussion
 
-Other possible values for `relation` are `"equals"`, `"contains"`, and
-`"overlaps_with"`.
+Other possible values for `relation` are `"equals"`, `"contains"`, and `"overlaps_with"`.
 
-To represent the mapping as a matrix rather than a data frame, set `format` to `"matrix"`,
+To represent the mapping as a matrix rather than a data frame, set `format` to `"matrix"`.
 
 ```{r mapping-matrix}
 age_mapping(
@@ -966,12 +975,12 @@ age_mapping(
 )
 ```
 
-
 ### See Also
 
 - [Adopt coarser age groups from another age variable](#recode-into-classification)
 - [Aggregate to broader age groups](#aggregate-to-broader-age-groups)
-- `age_coarsen_to()`, `period_mapping()`, `cohort_mapping()`
+- `period_mapping()`, `cohort_mapping()`
+- `age_coarsen_to()` converts labels to a coarser classification
 
 
 ## Use age, period, or cohort on the x-axis of a plot {#plot-nicer}
