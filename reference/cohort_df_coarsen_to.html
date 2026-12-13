@@ -124,10 +124,15 @@ selected column recoded as a factor.</p>
     </div>
     <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
-    <p>If the target column is a factor, levels of the result follow its
-order; otherwise they follow order of first appearance. Target labels
-not used by <code>data</code> are dropped. Grouping from <code><a href="https://dplyr.tidyverse.org/reference/group_by.html" class="external-link">dplyr::group_by()</a></code> is
-kept in the output but is not used to match groups: only <code>by</code> is.</p>
+    <p>Within each group, labels are matched as in <code><a href="age_coarsen_to.html">age_coarsen_to()</a></code>,
+<code><a href="period_coarsen_to.html">period_coarsen_to()</a></code>, and <code><a href="cohort_coarsen_to.html">cohort_coarsen_to()</a></code>. In addition, each
+target label that receives labels from <code>data</code> must be fully covered
+by them, so that totals are not silently incomplete.</p>
+<p>The levels of the result are the target labels for the groups in
+<code>data</code>. If the target column is a factor, levels follow its
+order; otherwise they follow order of first appearance. Grouping from
+<code><a href="https://dplyr.tidyverse.org/reference/group_by.html" class="external-link">dplyr::group_by()</a></code> is kept in the output but is not used to match
+groups: only <code>by</code> is.</p>
     </div>
     <div class="section level2">
     <h2 id="source-to-target-mappings">Source-to-target mappings<a class="anchor" aria-label="anchor" href="#source-to-target-mappings"></a></h2>

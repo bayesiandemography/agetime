@@ -82,8 +82,7 @@ try(
   )
 )
 #> Error in age_assert_levels(factor(c("0-4", "5-9", "10+")), valid_life = TRUE) : 
-#>   Age group labels in `factor(c("0-4", "5-9", "10+"))` fail check
-#> `valid_life`.
-#> ✖ `valid_life`: Not valid for a complete or abridged life table among levels:
-#>   "0-4".
+#>   Age group labels in `factor(c("0-4", "5-9", "10+"))` are not valid for a
+#> life table.
+#> ✖ Not valid for a complete or abridged life table among levels: "0-4".
 ```

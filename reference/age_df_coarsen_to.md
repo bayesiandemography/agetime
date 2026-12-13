@@ -63,9 +63,17 @@ column recoded as a factor.
 
 ## Details
 
-If the target column is a factor, levels of the result follow its order;
-otherwise they follow order of first appearance. Target labels not used
-by `data` are dropped. Grouping from
+Within each group, labels are matched as in
+[`age_coarsen_to()`](https://bayesiandemography.github.io/agetime/reference/age_coarsen_to.md),
+[`period_coarsen_to()`](https://bayesiandemography.github.io/agetime/reference/period_coarsen_to.md),
+and
+[`cohort_coarsen_to()`](https://bayesiandemography.github.io/agetime/reference/cohort_coarsen_to.md).
+In addition, each target label that receives labels from `data` must be
+fully covered by them, so that totals are not silently incomplete.
+
+The levels of the result are the target labels for the groups in `data`.
+If the target column is a factor, levels follow its order; otherwise
+they follow order of first appearance. Grouping from
 [`dplyr::group_by()`](https://dplyr.tidyverse.org/reference/group_by.html)
 is kept in the output but is not used to match groups: only `by` is.
 
@@ -144,6 +152,8 @@ try(age_df_coarsen_to(
 #>   Can't coarsen `deaths[-2, ]$age` to `target$age_group`.
 #> • In group: country = A.
 #> Caused by error in `age_df_coarsen_to()`:
-#> ! Target "0-9" in `target$age_group` is not fully covered.
-#> ✖ Source ages "5-9" are missing from `deaths[-2, ]$age`.
+#> ! Age group "0-9" in `target$age_group` is not fully covered by
+#>   `deaths[-2, ]$age`.
+#> ✖ "5-9" is missing from `deaths[-2, ]$age`.
+#> • Are rows missing from `deaths[-2, ]`?
 ```

@@ -66,11 +66,11 @@
 
     
     
+<p>This vignette describes errors and difficulties you might encounter
+when using <code>agetime</code>, and suggests solutions.</p>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://bayesiandemography.github.io/agetime/">agetime</a></span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://dplyr.tidyverse.org" class="external-link">dplyr</a></span>, warn.conflicts <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span></code></pre></div>
-<p>This vignette describes errors and difficulties you might encounter
-when using <code>agetime</code>, and suggests solutions.</p>
 <div class="section level2">
 <h2 id="reading-labels">Reading labels<a class="anchor" aria-label="anchor" href="#reading-labels"></a>
 </h2>
@@ -93,7 +93,7 @@ recognize.</p>
 <h4 id="solution">Solution<a class="anchor" aria-label="anchor" href="#solution"></a>
 </h4>
 <p>The error message lists the labels that cannot be interpreted. Clean
-these labels before passing them to <code>agetime</code>.</p>
+these labels before passing them to <code><a href="../reference/age_standard.html">age_standard()</a></code>.</p>
 <div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">x_clean</span> <span class="op">&lt;-</span> <span class="va">x</span></span>
 <span><span class="va">x_clean</span><span class="op">[</span><span class="va">x_clean</span> <span class="op">==</span> <span class="st">"Everything"</span><span class="op">]</span> <span class="op">&lt;-</span> <span class="st">"Total"</span></span>
@@ -118,7 +118,9 @@ these labels before passing them to <code>agetime</code>.</p>
 <li>ages from 0 up to and including a stated age, such as
 <code>"5 or younger"</code> and <code>"5 and younger"</code>, which
 become <code>"0-5"</code>;</li>
-<li>totals such as <code>"Total"</code> and <code>"All ages"</code>,
+<li>interval notation such as <code>"[0,5)"</code> and
+<code>"[85,Inf)"</code>;</li>
+<li>totals such as <code>"Total"</code> and <code>"All ages"</code>;
 and</li>
 <li>missing values such as <code>"Not stated"</code>,
 <code>"Unknown"</code>, and <code>"Age not stated"</code>.</li>
@@ -127,7 +129,7 @@ and</li>
 </div>
 </div>
 <div class="section level3">
-<h3 id="labels-that-cant-be-interpreted-end-up-as-missing">Labels that can’t be interpreted end up as “Missing”<a class="anchor" aria-label="anchor" href="#labels-that-cant-be-interpreted-end-up-as-missing"></a>
+<h3 id="unparsed-missing">Labels that can’t be interpreted end up as “Missing”<a class="anchor" aria-label="anchor" href="#unparsed-missing"></a>
 </h3>
 <div class="section level4">
 <h4 id="problem-1">Problem<a class="anchor" aria-label="anchor" href="#problem-1"></a>
@@ -145,7 +147,12 @@ those labels turn up in the <code>"Missing"</code> category.</p>
 <span><span class="op">)</span></span>
 <span></span>
 <span><span class="va">df_std</span> <span class="op">&lt;-</span> <span class="va">df</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html" class="external-link">mutate</a></span><span class="op">(</span>age <span class="op">=</span> <span class="fu"><a href="../reference/age_standard.html">age_standard</a></span><span class="op">(</span><span class="va">age</span>, interpret_fail <span class="op">=</span> <span class="st">"silent"</span><span class="op">)</span><span class="op">)</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html" class="external-link">mutate</a></span><span class="op">(</span></span>
+<span>    age <span class="op">=</span> <span class="fu"><a href="../reference/age_standard.html">age_standard</a></span><span class="op">(</span></span>
+<span>      labels <span class="op">=</span> <span class="va">age</span>,</span>
+<span>      interpret_fail <span class="op">=</span> <span class="st">"silent"</span></span>
+<span>    <span class="op">)</span></span>
+<span>  <span class="op">)</span></span>
 <span><span class="va">df_std</span></span>
 <span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 4 × 2</span></span></span>
 <span><span class="co">#&gt;   age     count</span></span>
@@ -157,7 +164,12 @@ those labels turn up in the <code>"Missing"</code> category.</p>
 <span></span>
 <span><span class="co">## the 15 people aged "10+ (a)" are counted as missing</span></span>
 <span><span class="va">df_std</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html" class="external-link">mutate</a></span><span class="op">(</span>age <span class="op">=</span> <span class="fu"><a href="../reference/age_coarsen.html">age_coarsen</a></span><span class="op">(</span><span class="va">age</span>, breaks <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">10</span><span class="op">)</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html" class="external-link">mutate</a></span><span class="op">(</span></span>
+<span>    age <span class="op">=</span> <span class="fu"><a href="../reference/age_coarsen.html">age_coarsen</a></span><span class="op">(</span></span>
+<span>      labels <span class="op">=</span> <span class="va">age</span>,</span>
+<span>      breaks <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">10</span><span class="op">)</span></span>
+<span>    <span class="op">)</span></span>
+<span>  <span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/count.html" class="external-link">count</a></span><span class="op">(</span><span class="va">age</span>, wt <span class="op">=</span> <span class="va">count</span><span class="op">)</span></span>
 <span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 2 × 2</span></span></span>
 <span><span class="co">#&gt;   age         n</span></span>
@@ -176,7 +188,12 @@ the labels before passing them to <code>agetime</code>, as described in
 <span><span class="va">df_clean</span><span class="op">$</span><span class="va">age</span><span class="op">[</span><span class="va">df_clean</span><span class="op">$</span><span class="va">age</span> <span class="op">==</span> <span class="st">"10+ (a)"</span><span class="op">]</span> <span class="op">&lt;-</span> <span class="st">"10+"</span></span>
 <span></span>
 <span><span class="va">df_clean</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html" class="external-link">mutate</a></span><span class="op">(</span>age <span class="op">=</span> <span class="fu"><a href="../reference/age_coarsen.html">age_coarsen</a></span><span class="op">(</span><span class="va">age</span>, breaks <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">10</span><span class="op">)</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html" class="external-link">mutate</a></span><span class="op">(</span></span>
+<span>    age <span class="op">=</span> <span class="fu"><a href="../reference/age_coarsen.html">age_coarsen</a></span><span class="op">(</span></span>
+<span>      labels <span class="op">=</span> <span class="va">age</span>,</span>
+<span>      breaks <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">10</span><span class="op">)</span></span>
+<span>    <span class="op">)</span></span>
+<span>  <span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/count.html" class="external-link">count</a></span><span class="op">(</span><span class="va">age</span>, wt <span class="op">=</span> <span class="va">count</span><span class="op">)</span></span>
 <span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 3 × 2</span></span></span>
 <span><span class="co">#&gt;   age         n</span></span>
@@ -190,14 +207,11 @@ the labels before passing them to <code>agetime</code>, as described in
 </h4>
 <p>When <code>interpret_fail</code> is <code>"warn"</code> or
 <code>"silent"</code>, labels that can’t be interpreted become
-<code>NA</code>. But <code>agetime</code> functions also read
-<code>NA</code> in their inputs as a missing value, since that is how
-empty cells arrive from files. Once an <code>NA</code> from a label that
-couldn’t be interpreted is passed to another function, it can’t be told
-apart from a genuine missing value.</p>
-<p>With <code>"warn"</code>, you at least get a warning at the point
-where the <code>NA</code> is created. With <code>"silent"</code>,
-nothing tells you.</p>
+<code>NA</code>. However, a label can also be <code>NA</code> because
+the original data never supplied one. After the call, the two can’t be
+told apart. In production code, keep the default,
+<code>interpret_fail = "error"</code>, and clean any labels that can’t
+be interpreted.</p>
 </div>
 </div>
 <div class="section level3">
@@ -215,7 +229,12 @@ nothing tells you.</p>
 <span>           <span class="fl">5</span>,     <span class="fl">20</span>,</span>
 <span>           <span class="fl">7</span>,     <span class="fl">15</span></span>
 <span><span class="op">)</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html" class="external-link">mutate</a></span><span class="op">(</span>age <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/cut.html" class="external-link">cut</a></span><span class="op">(</span><span class="va">age_years</span>, breaks <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">5</span>, <span class="fl">10</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html" class="external-link">mutate</a></span><span class="op">(</span></span>
+<span>    age <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/cut.html" class="external-link">cut</a></span><span class="op">(</span></span>
+<span>      x <span class="op">=</span> <span class="va">age_years</span>,</span>
+<span>      breaks <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">5</span>, <span class="fl">10</span><span class="op">)</span></span>
+<span>    <span class="op">)</span></span>
+<span>  <span class="op">)</span></span>
 <span></span>
 <span><span class="va">df</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html" class="external-link">mutate</a></span><span class="op">(</span>age <span class="op">=</span> <span class="fu"><a href="../reference/age_standard.html">age_standard</a></span><span class="op">(</span><span class="va">age</span><span class="op">)</span><span class="op">)</span></span>
@@ -238,12 +257,33 @@ in <code>"0-4"</code>.</p>
 <div class="section level4">
 <h4 id="solution-2">Solution<a class="anchor" aria-label="anchor" href="#solution-2"></a>
 </h4>
-<p>Use <code>right = FALSE</code> in <code><a href="https://rdrr.io/r/base/cut.html" class="external-link">cut()</a></code>, so that groups
-include their lower limits.</p>
+<p>If you must use <code><a href="https://rdrr.io/r/base/cut.html" class="external-link">cut()</a></code>, set <code>right = FALSE</code>,
+so that groups include their lower limits.</p>
 <div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">df</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html" class="external-link">mutate</a></span><span class="op">(</span>age <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/cut.html" class="external-link">cut</a></span><span class="op">(</span><span class="va">age_years</span>, breaks <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">5</span>, <span class="fl">10</span><span class="op">)</span>, right <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html" class="external-link">mutate</a></span><span class="op">(</span></span>
+<span>    age <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/cut.html" class="external-link">cut</a></span><span class="op">(</span></span>
+<span>      x <span class="op">=</span> <span class="va">age_years</span>,</span>
+<span>      breaks <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">5</span>, <span class="fl">10</span><span class="op">)</span>,</span>
+<span>      right <span class="op">=</span> <span class="cn">FALSE</span></span>
+<span>    <span class="op">)</span></span>
+<span>  <span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html" class="external-link">mutate</a></span><span class="op">(</span>age <span class="op">=</span> <span class="fu"><a href="../reference/age_standard.html">age_standard</a></span><span class="op">(</span><span class="va">age</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 3 × 3</span></span></span>
+<span><span class="co">#&gt;   age_years count age  </span></span>
+<span><span class="co">#&gt;       <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;fct&gt;</span></span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span>         3    10 0-4  </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">2</span>         5    20 5-9  </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">3</span>         7    15 5-9</span></span></code></pre></div>
+<p>Alternatively, use an <code>agetime</code> function such as
+<code><a href="../reference/age_coarsen_five.html">age_coarsen_five()</a></code>.</p>
+<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">df</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html" class="external-link">mutate</a></span><span class="op">(</span></span>
+<span>    age <span class="op">=</span> <span class="fu"><a href="../reference/age_coarsen_five.html">age_coarsen_five</a></span><span class="op">(</span></span>
+<span>      labels <span class="op">=</span> <span class="va">age_years</span></span>
+<span>    <span class="op">)</span></span>
+<span>  <span class="op">)</span></span>
 <span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 3 × 3</span></span></span>
 <span><span class="co">#&gt;   age_years count age  </span></span>
 <span><span class="co">#&gt;       <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;fct&gt;</span></span></span>
@@ -258,8 +298,9 @@ include their lower limits.</p>
 In continuous time, <code>"(0,5]"</code> and <code>"[0,5)"</code> differ
 only at their limits, so <code>agetime</code> reads all bracket forms as
 <code>[a, b)</code>. With whole numbers, however, the bracket forms
-describe different groups, which is why <code>agetime</code> gives a
-message.</p>
+describe different groups. <code>agetime</code> functions give a message
+when they read interval labels whose brackets differ from
+<code>[a,b)</code>.</p>
 </div>
 <div class="section level4">
 <h4 id="see-also">See Also<a class="anchor" aria-label="anchor" href="#see-also"></a>
@@ -278,7 +319,7 @@ to age group labels</a>
 <h4 id="problem-3">Problem<a class="anchor" aria-label="anchor" href="#problem-3"></a>
 </h4>
 <p>A period label such as <code>"2020-2021"</code> gives an error.</p>
-<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/period_standard.html">period_standard</a></span><span class="op">(</span><span class="st">"2020-2021"</span><span class="op">)</span></span>
 <span><span class="co">#&gt; <span style="color: #BBBB00; font-weight: bold;">Error</span><span style="font-weight: bold;"> in `period_standard()`:</span></span></span>
 <span><span class="co">#&gt; <span style="color: #BBBB00;">!</span> Can't interpret labels in `"2020-2021"`.</span></span>
@@ -295,10 +336,10 @@ to age group labels</a>
 <p>By default, period and cohort functions read <code>"2020-2021"</code>
 as the interval from the start of 2020 to the start of 2021, which is a
 single year. <code>agetime</code> expects single years to be written as
-<code>"2020"</code>. If <code>"2020-2021"</code> denotes the two-year
-period consisting of the years 2020 and 2021, then set
-<code>interpret_multi</code> to <code>"below_upper"</code>.</p>
-<div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
+one number, such as <code>"2020"</code>. If <code>"2020-2021"</code>
+denotes the two-year period consisting of the years 2020 and 2021, then
+set <code>interpret_multi</code> to <code>"below_upper"</code>.</p>
+<div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/period_standard.html">period_standard</a></span><span class="op">(</span><span class="st">"2020-2021"</span>, interpret_multi <span class="op">=</span> <span class="st">"below_upper"</span><span class="op">)</span></span>
 <span><span class="co">#&gt; [1] "2020-2022"</span></span></code></pre></div>
 </div>
@@ -321,11 +362,11 @@ limit”<a class="anchor" aria-label="anchor" href="#financial-and-academic-year
 </h4>
 <p>Financial and academic years that start part way through the calendar
 year are sometimes described using labels such as <code>"2019/20"</code>
-or <code>"2019-20"</code>. <code>agetime</code> currently does not know
+or <code>"2019-20"</code>. <code>agetime</code> does not currently know
 how to interpret these labels. For instance, it interprets
 <code>"2019/20"</code> as describing a period that starts in the year
 2019 and ends in the year 20.</p>
-<div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/period_standard.html">period_standard</a></span><span class="op">(</span><span class="st">"2019/20"</span><span class="op">)</span></span>
 <span><span class="co">#&gt; <span style="color: #BBBB00; font-weight: bold;">Error</span><span style="font-weight: bold;"> in `period_standard()`:</span></span></span>
 <span><span class="co">#&gt; <span style="color: #BBBB00;">!</span> Can't interpret labels in `"2019/20"`.</span></span>
@@ -338,7 +379,7 @@ how to interpret these labels. For instance, it interprets
 </h4>
 <p>Calculate the end year and pass it to <code>agetime</code> with
 <code>interpret_single</code> set to <code>"upper"</code>.</p>
-<div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">fy</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"2019/20"</span>, <span class="st">"2020-21"</span>, <span class="st">"1999/00"</span><span class="op">)</span></span>
 <span><span class="va">fy_end</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/integer.html" class="external-link">as.integer</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/substr.html" class="external-link">substr</a></span><span class="op">(</span><span class="va">fy</span>, <span class="fl">1L</span>, <span class="fl">4L</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span> <span class="fl">1</span></span>
 <span><span class="va">fy_end</span></span>
@@ -375,10 +416,10 @@ the series <code>"2019", "2020", "2020+"</code>, for instance, the label
 <h4 id="solution-5">Solution<a class="anchor" aria-label="anchor" href="#solution-5"></a>
 </h4>
 <p>Although they look strange, series such as
-<code>"2019", "2020", "2020+"</code> are in fact valid, if they use the
-upper-limit convention. To see what is going on, use
+<code>"2019", "2020", "2020+"</code> are in fact valid, provided they
+are using the upper-limit convention. To see what is going on, use
 <code><a href="../reference/period_lower.html">period_interval()</a></code>.</p>
-<div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/period_lower.html">period_interval</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"2019"</span>, <span class="st">"2020"</span>, <span class="st">"2020+"</span><span class="op">)</span>, interpret_single <span class="op">=</span> <span class="st">"upper"</span><span class="op">)</span></span>
 <span><span class="co">#&gt; [1] "[2018, 2019)" "[2019, 2020)" "[2020, Inf)"</span></span></code></pre></div>
 <p>The <code>"2020"</code> label might refer, for instance, to the
@@ -389,8 +430,9 @@ that starts at midnight on 1 July 2020.</p>
 <div class="section level4">
 <h4 id="discussion-3">Discussion<a class="anchor" aria-label="anchor" href="#discussion-3"></a>
 </h4>
-<p>Series that use the upper-limit labelling convention and that have
-open periods or cohorts are rare.</p>
+<p>The problem of single-year periods that appear to overlap with open
+intervals is rare in practice, since most data that use the upper-limit
+labelling convention do not have open intervals.</p>
 </div>
 <div class="section level4">
 <h4 id="see-also-3">See Also<a class="anchor" aria-label="anchor" href="#see-also-3"></a>
@@ -420,14 +462,23 @@ and academic years</a></li>
 </h4>
 <p><code><a href="../reference/age_df_diagnose_values.html">age_df_assert_values()</a></code> or
 <code><a href="../reference/age_df_diagnose_values.html">age_df_diagnose_values()</a></code> reports an overlap, even though
-the age groups look distinct.</p>
-<div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">x</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"0"</span>, <span class="st">"infant"</span>, <span class="st">"1-4"</span>, <span class="st">"5+"</span><span class="op">)</span></span>
-<span><span class="fu"><a href="../reference/age_df_diagnose_values.html">age_df_assert_values</a></span><span class="op">(</span><span class="fu"><a href="https://tibble.tidyverse.org/reference/tibble.html" class="external-link">tibble</a></span><span class="op">(</span>age <span class="op">=</span> <span class="va">x</span><span class="op">)</span>, age <span class="op">=</span> <span class="va">age</span>, no_overlap <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
+the labels are different.</p>
+<div class="sourceCode" id="cb14"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">df</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://tibble.tidyverse.org/reference/tribble.html" class="external-link">tribble</a></span><span class="op">(</span></span>
+<span>      <span class="op">~</span><span class="va">age</span>, <span class="op">~</span><span class="va">count</span>,</span>
+<span>       <span class="st">"0"</span>,      <span class="fl">5</span>,</span>
+<span>  <span class="st">"infant"</span>,      <span class="fl">3</span>,</span>
+<span>     <span class="st">"1-4"</span>,      <span class="fl">2</span>,</span>
+<span>      <span class="st">"5+"</span>,      <span class="fl">6</span></span>
+<span><span class="op">)</span></span>
+<span><span class="fu"><a href="../reference/age_df_diagnose_values.html">age_df_assert_values</a></span><span class="op">(</span></span>
+<span>  <span class="va">df</span>,</span>
+<span>  age <span class="op">=</span> <span class="va">age</span>,</span>
+<span>  no_overlap <span class="op">=</span> <span class="cn">TRUE</span></span>
+<span><span class="op">)</span></span>
 <span><span class="co">#&gt; <span style="color: #BBBB00; font-weight: bold;">Error</span><span style="font-weight: bold;"> in `age_df_assert_values()`:</span></span></span>
-<span><span class="co">#&gt; <span style="color: #BBBB00;">!</span> Age group labels in `tibble(age = x)$age` fail check `no_overlap`.</span></span>
-<span><span class="co">#&gt; <span style="color: #BB0000;">✖</span> `no_overlap`: Example of overlap among values: "0" and "infant" describe the</span></span>
-<span><span class="co">#&gt;   same interval.</span></span>
+<span><span class="co">#&gt; <span style="color: #BBBB00;">!</span> Age group labels in `df$age` overlap.</span></span>
+<span><span class="co">#&gt; <span style="color: #BB0000;">✖</span> Example of overlap among values: "0" and "infant" describe the same interval.</span></span>
 <span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> Use `age_df_diagnose_values()` to report checks for every group?</span></span></code></pre></div>
 </div>
 <div class="section level4">
@@ -436,12 +487,36 @@ the age groups look distinct.</p>
 <p>Two different labels, <code>"0"</code> and <code>"infant"</code>,
 describe the same age group. Standardizing the labels makes this
 visible.</p>
-<div class="sourceCode" id="cb14"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="../reference/age_standard.html">age_standard</a></span><span class="op">(</span><span class="va">x</span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1] "0"   "0"   "1-4" "5+"</span></span></code></pre></div>
-<p>You will then need to decide what to do about the repeated values.
-See <a href="#overlap-df">Overlaps in a data frame with repeated age
-groups</a> for one possible approach.</p>
+<div class="sourceCode" id="cb15"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">df</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html" class="external-link">mutate</a></span><span class="op">(</span>age <span class="op">=</span> <span class="fu"><a href="../reference/age_standard.html">age_standard</a></span><span class="op">(</span><span class="va">age</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 4 × 2</span></span></span>
+<span><span class="co">#&gt;   age   count</span></span>
+<span><span class="co">#&gt;   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span></span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span> 0         5</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">2</span> 0         3</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">3</span> 1-4       2</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">4</span> 5+        6</span></span></code></pre></div>
+<p>To satisfy the <code>no_overlap</code> check, combine the rows that
+now share a label.</p>
+<div class="sourceCode" id="cb16"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">df</span> <span class="op">&lt;-</span> <span class="va">df</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html" class="external-link">mutate</a></span><span class="op">(</span>age <span class="op">=</span> <span class="fu"><a href="../reference/age_standard.html">age_standard</a></span><span class="op">(</span><span class="va">age</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/count.html" class="external-link">count</a></span><span class="op">(</span></span>
+<span>    <span class="va">age</span>,</span>
+<span>    wt <span class="op">=</span> <span class="va">count</span>,</span>
+<span>    name <span class="op">=</span> <span class="st">"count"</span></span>
+<span>  <span class="op">)</span></span>
+<span></span>
+<span><span class="fu"><a href="../reference/age_df_diagnose_values.html">age_df_diagnose_values</a></span><span class="op">(</span></span>
+<span>  <span class="va">df</span>,</span>
+<span>  age <span class="op">=</span> <span class="va">age</span>,</span>
+<span>  no_overlap <span class="op">=</span> <span class="cn">TRUE</span></span>
+<span><span class="op">)</span></span>
+<span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 1 × 3</span></span></span>
+<span><span class="co">#&gt;   condition  passed comment</span></span>
+<span><span class="co">#&gt;   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>      <span style="color: #949494; font-style: italic;">&lt;lgl&gt;</span>  <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>  </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span> no_overlap TRUE   <span style="color: #BB0000;">NA</span></span></span></code></pre></div>
 </div>
 </div>
 <div class="section level3">
@@ -451,9 +526,9 @@ groups</a> for one possible approach.</p>
 <h4 id="problem-7">Problem<a class="anchor" aria-label="anchor" href="#problem-7"></a>
 </h4>
 <p><code><a href="../reference/age_df_diagnose_values.html">age_df_assert_values()</a></code> reports an overlap in a column of
-a data frame where each age group appears once for each sex, region, or
-year.</p>
-<div class="sourceCode" id="cb15"><pre class="downlit sourceCode r">
+a data frame where each age group appears once for each value of another
+variable, such as sex or region.</p>
+<div class="sourceCode" id="cb17"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">df</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://tibble.tidyverse.org/reference/tribble.html" class="external-link">tribble</a></span><span class="op">(</span></span>
 <span>   <span class="op">~</span><span class="va">age</span>, <span class="op">~</span><span class="va">sex</span>,</span>
 <span>  <span class="st">"0-4"</span>,  <span class="st">"F"</span>,</span>
@@ -462,20 +537,44 @@ year.</p>
 <span>  <span class="st">"5-9"</span>,  <span class="st">"M"</span></span>
 <span><span class="op">)</span></span>
 <span><span class="va">df</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu"><a href="../reference/age_df_diagnose_values.html">age_df_assert_values</a></span><span class="op">(</span>age <span class="op">=</span> <span class="va">age</span>, no_overlap <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
+<span>  <span class="fu"><a href="../reference/age_df_diagnose_values.html">age_df_assert_values</a></span><span class="op">(</span></span>
+<span>    age <span class="op">=</span> <span class="va">age</span>,</span>
+<span>    no_overlap <span class="op">=</span> <span class="cn">TRUE</span></span>
+<span>  <span class="op">)</span></span>
 <span><span class="co">#&gt; <span style="color: #BBBB00; font-weight: bold;">Error</span><span style="font-weight: bold;"> in `age_df_assert_values()`:</span></span></span>
-<span><span class="co">#&gt; <span style="color: #BBBB00;">!</span> Age group labels in `df$age` fail check `no_overlap`.</span></span>
-<span><span class="co">#&gt; <span style="color: #BB0000;">✖</span> `no_overlap`: Example of overlap among values: "0-4" appears 2 times.</span></span>
+<span><span class="co">#&gt; <span style="color: #BBBB00;">!</span> Age group labels in `df$age` overlap.</span></span>
+<span><span class="co">#&gt; <span style="color: #BB0000;">✖</span> Example of overlap among values: "0-4" appears 2 times.</span></span>
 <span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> Use `age_df_diagnose_values()` to report checks for every group?</span></span></code></pre></div>
 </div>
 <div class="section level4">
 <h4 id="solution-7">Solution<a class="anchor" aria-label="anchor" href="#solution-7"></a>
 </h4>
-<p>Check within groups.</p>
-<div class="sourceCode" id="cb16"><pre class="downlit sourceCode r">
+<p>Check within groups, using <code><a href="https://dplyr.tidyverse.org/reference/group_by.html" class="external-link">group_by()</a></code>.</p>
+<div class="sourceCode" id="cb18"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">df</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/group_by.html" class="external-link">group_by</a></span><span class="op">(</span><span class="va">sex</span><span class="op">)</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu"><a href="../reference/age_df_diagnose_values.html">age_df_assert_values</a></span><span class="op">(</span>age <span class="op">=</span> <span class="va">age</span>, no_overlap <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></code></pre></div>
+<span>  <span class="fu"><a href="../reference/age_df_diagnose_values.html">age_df_diagnose_values</a></span><span class="op">(</span></span>
+<span>    age <span class="op">=</span> <span class="va">age</span>,</span>
+<span>    no_overlap <span class="op">=</span> <span class="cn">TRUE</span></span>
+<span>  <span class="op">)</span></span>
+<span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 2 × 4</span></span></span>
+<span><span class="co">#&gt;   sex   condition  passed comment</span></span>
+<span><span class="co">#&gt;   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>      <span style="color: #949494; font-style: italic;">&lt;lgl&gt;</span>  <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>  </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span> F     no_overlap TRUE   <span style="color: #BB0000;">NA</span>     </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">2</span> M     no_overlap TRUE   <span style="color: #BB0000;">NA</span></span></span></code></pre></div>
+<p>Alternatively, use the <code>by</code> argument.</p>
+<div class="sourceCode" id="cb19"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">df</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="../reference/age_df_diagnose_values.html">age_df_diagnose_values</a></span><span class="op">(</span></span>
+<span>    age <span class="op">=</span> <span class="va">age</span>,</span>
+<span>    by <span class="op">=</span> <span class="va">sex</span>,</span>
+<span>    no_overlap <span class="op">=</span> <span class="cn">TRUE</span></span>
+<span>  <span class="op">)</span></span>
+<span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 2 × 4</span></span></span>
+<span><span class="co">#&gt;   sex   condition  passed comment</span></span>
+<span><span class="co">#&gt;   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>      <span style="color: #949494; font-style: italic;">&lt;lgl&gt;</span>  <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>  </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span> F     no_overlap TRUE   <span style="color: #BB0000;">NA</span>     </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">2</span> M     no_overlap TRUE   <span style="color: #BB0000;">NA</span></span></span></code></pre></div>
 </div>
 <div class="section level4">
 <h4 id="see-also-4">See Also<a class="anchor" aria-label="anchor" href="#see-also-4"></a>
@@ -497,7 +596,7 @@ labels within groups of a data frame</a>
 </h4>
 <p><code><a href="../reference/age_df_diagnose_values.html">age_df_assert_values()</a></code> reports an overlap in data where
 some records use narrow age groups and others use broad ones.</p>
-<div class="sourceCode" id="cb17"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb20"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">df</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://tibble.tidyverse.org/reference/tribble.html" class="external-link">tribble</a></span><span class="op">(</span></span>
 <span>     <span class="op">~</span><span class="va">age</span>,</span>
 <span>    <span class="st">"0-4"</span>,</span>
@@ -507,20 +606,33 @@ some records use narrow age groups and others use broad ones.</p>
 <span>    <span class="st">"15+"</span></span>
 <span><span class="op">)</span></span>
 <span><span class="va">df</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu"><a href="../reference/age_df_diagnose_values.html">age_df_assert_values</a></span><span class="op">(</span>age <span class="op">=</span> <span class="va">age</span>, no_overlap <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
+<span>  <span class="fu"><a href="../reference/age_df_diagnose_values.html">age_df_assert_values</a></span><span class="op">(</span></span>
+<span>    age <span class="op">=</span> <span class="va">age</span>,</span>
+<span>    no_overlap <span class="op">=</span> <span class="cn">TRUE</span></span>
+<span>  <span class="op">)</span></span>
 <span><span class="co">#&gt; <span style="color: #BBBB00; font-weight: bold;">Error</span><span style="font-weight: bold;"> in `age_df_assert_values()`:</span></span></span>
-<span><span class="co">#&gt; <span style="color: #BBBB00;">!</span> Age group labels in `df$age` fail check `no_overlap`.</span></span>
-<span><span class="co">#&gt; <span style="color: #BB0000;">✖</span> `no_overlap`: Example of overlap among values: "0-4" and "0-14".</span></span>
+<span><span class="co">#&gt; <span style="color: #BBBB00;">!</span> Age group labels in `df$age` overlap.</span></span>
+<span><span class="co">#&gt; <span style="color: #BB0000;">✖</span> Example of overlap among values: "0-4" and "0-14".</span></span>
 <span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> Use `age_df_diagnose_values()` to report checks for every group?</span></span></code></pre></div>
 </div>
 <div class="section level4">
 <h4 id="solution-8">Solution<a class="anchor" aria-label="anchor" href="#solution-8"></a>
 </h4>
-<p>Check that the labels form a reporting tree, instead of checking for
-overlaps.</p>
-<div class="sourceCode" id="cb18"><pre class="downlit sourceCode r">
+<p>The labels might form a <em>reporting tree</em> in which broad age
+groups such as <code>"0-14"</code> exist alongside narrower ones such as
+<code>"0-4"</code>, <code>"5-9"</code>, and <code>"10-14"</code>. To
+check labels that form a reporting tree, use the <code>valid_tree</code>
+argument.</p>
+<div class="sourceCode" id="cb21"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">df</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu"><a href="../reference/age_df_diagnose_values.html">age_df_assert_values</a></span><span class="op">(</span>age <span class="op">=</span> <span class="va">age</span>, valid_tree <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></code></pre></div>
+<span>  <span class="fu"><a href="../reference/age_df_diagnose_values.html">age_df_diagnose_values</a></span><span class="op">(</span></span>
+<span>    age <span class="op">=</span> <span class="va">age</span>,</span>
+<span>    valid_tree <span class="op">=</span> <span class="cn">TRUE</span></span>
+<span>  <span class="op">)</span></span>
+<span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 1 × 3</span></span></span>
+<span><span class="co">#&gt;   condition  passed comment</span></span>
+<span><span class="co">#&gt;   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>      <span style="color: #949494; font-style: italic;">&lt;lgl&gt;</span>  <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>  </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span> valid_tree TRUE   <span style="color: #BB0000;">NA</span></span></span></code></pre></div>
 </div>
 <div class="section level4">
 <h4 id="see-also-5">See Also<a class="anchor" aria-label="anchor" href="#see-also-5"></a>
@@ -531,6 +643,8 @@ groups</a></li>
 <li>Cookbook: <a href="cookbook.html#validate-labels-tree">Check labels
 that mix levels of detail</a>
 </li>
+<li>
+<code><a href="../reference/reporting_trees.html">?reporting_trees</a></code> for how reporting trees work</li>
 </ul>
 </div>
 </div>
@@ -543,21 +657,7 @@ that mix levels of detail</a>
 <p>A check fails, or a function such as <code><a href="../reference/age_extend.html">age_extend()</a></code> or
 <code><a href="../reference/age_coarsen_to.html">age_coarsen_to()</a></code> gives an error, because the labels include
 a total or a missing value.</p>
-<div class="sourceCode" id="cb19"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">x</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"0-4"</span>, <span class="st">"5-9"</span>, <span class="st">"Total"</span><span class="op">)</span></span>
-<span><span class="fu"><a href="../reference/age_df_diagnose_values.html">age_df_assert_values</a></span><span class="op">(</span><span class="fu"><a href="https://tibble.tidyverse.org/reference/tibble.html" class="external-link">tibble</a></span><span class="op">(</span>age <span class="op">=</span> <span class="va">x</span><span class="op">)</span>, age <span class="op">=</span> <span class="va">age</span>, no_total <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
-<span><span class="co">#&gt; <span style="color: #BBBB00; font-weight: bold;">Error</span><span style="font-weight: bold;"> in `age_df_assert_values()`:</span></span></span>
-<span><span class="co">#&gt; <span style="color: #BBBB00;">!</span> Age group labels in `tibble(age = x)$age` fail check `no_total`.</span></span>
-<span><span class="co">#&gt; <span style="color: #BB0000;">✖</span> `no_total`: Example among values: "Total".</span></span>
-<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> Use `age_df_diagnose_values()` to report checks for every group?</span></span></code></pre></div>
-</div>
-<div class="section level4">
-<h4 id="solution-9">Solution<a class="anchor" aria-label="anchor" href="#solution-9"></a>
-</h4>
-<p>Use <code><a href="../reference/age_is_total.html">age_is_total()</a></code> and <code><a href="../reference/age_is_missing.html">age_is_missing()</a></code> to
-find the labels for totals or missing values. If appropriate, remove the
-associated rows.</p>
-<div class="sourceCode" id="cb20"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb22"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">df</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://tibble.tidyverse.org/reference/tribble.html" class="external-link">tribble</a></span><span class="op">(</span></span>
 <span>          <span class="op">~</span><span class="va">age</span>, <span class="op">~</span><span class="va">count</span>,</span>
 <span>         <span class="st">"0-4"</span>,     <span class="fl">10</span>,</span>
@@ -566,8 +666,30 @@ associated rows.</p>
 <span>  <span class="st">"Not stated"</span>,      <span class="fl">5</span></span>
 <span><span class="op">)</span></span>
 <span></span>
-<span><span class="va">df</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html" class="external-link">filter</a></span><span class="op">(</span><span class="op">!</span><span class="fu"><a href="../reference/age_is_total.html">age_is_total</a></span><span class="op">(</span><span class="va">age</span><span class="op">)</span>, <span class="op">!</span><span class="fu"><a href="../reference/age_is_missing.html">age_is_missing</a></span><span class="op">(</span><span class="va">age</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="fu"><a href="../reference/age_df_diagnose_values.html">age_df_assert_values</a></span><span class="op">(</span></span>
+<span>  <span class="va">df</span>,</span>
+<span>  age <span class="op">=</span> <span class="va">age</span>,</span>
+<span>  no_total <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>  no_missing <span class="op">=</span> <span class="cn">TRUE</span></span>
+<span><span class="op">)</span></span>
+<span><span class="co">#&gt; <span style="color: #BBBB00; font-weight: bold;">Error</span><span style="font-weight: bold;"> in `age_df_assert_values()`:</span></span></span>
+<span><span class="co">#&gt; <span style="color: #BBBB00;">!</span> Age group labels in `df$age` fail 2 checks.</span></span>
+<span><span class="co">#&gt; <span style="color: #BB0000;">✖</span> Labels include a total. Example among values: "Total".</span></span>
+<span><span class="co">#&gt; <span style="color: #BB0000;">✖</span> Labels include a missing value. Values include missing value: "Not stated".</span></span>
+<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> Use `age_df_diagnose_values()` to report checks for every group?</span></span></code></pre></div>
+</div>
+<div class="section level4">
+<h4 id="solution-9">Solution<a class="anchor" aria-label="anchor" href="#solution-9"></a>
+</h4>
+<p>Use <code><a href="../reference/age_is_total.html">age_is_total()</a></code> and <code><a href="../reference/age_is_missing.html">age_is_missing()</a></code> to
+find the labels for totals or missing values. If appropriate, remove the
+associated rows.</p>
+<div class="sourceCode" id="cb23"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">df</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html" class="external-link">filter</a></span><span class="op">(</span></span>
+<span>    <span class="op">!</span><span class="fu"><a href="../reference/age_is_total.html">age_is_total</a></span><span class="op">(</span><span class="va">age</span><span class="op">)</span>,</span>
+<span>    <span class="op">!</span><span class="fu"><a href="../reference/age_is_missing.html">age_is_missing</a></span><span class="op">(</span><span class="va">age</span><span class="op">)</span></span>
+<span>  <span class="op">)</span></span>
 <span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 2 × 2</span></span></span>
 <span><span class="co">#&gt;   age   count</span></span>
 <span><span class="co">#&gt;   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span></span></span>
@@ -577,9 +699,25 @@ associated rows.</p>
 <div class="section level4">
 <h4 id="discussion-4">Discussion<a class="anchor" aria-label="anchor" href="#discussion-4"></a>
 </h4>
-<p><code><a href="../reference/age_coarsen.html">age_coarsen()</a></code>, <code><a href="../reference/age_coarsen_five.html">age_coarsen_five()</a></code>, and
-similar functions keep totals and missing values as separate categories,
-so they do not need to be removed first.</p>
+<p>Most <code>agetime</code> functions accept totals and missing values.
+For instance, in the case of age:</p>
+<ul>
+<li>
+<code><a href="../reference/age_standard.html">age_standard()</a></code> and the coarsening functions
+<code><a href="../reference/age_coarsen.html">age_coarsen()</a></code>, <code><a href="../reference/age_coarsen_five.html">age_coarsen_five()</a></code>,
+<code><a href="../reference/age_coarsen_five.html">age_coarsen_ten()</a></code>, and <code><a href="../reference/age_coarsen_five.html">age_coarsen_life()</a></code> keep
+them as categories of their own;</li>
+<li>
+<code><a href="../reference/age_coarsen_to.html">age_coarsen_to()</a></code> and <code><a href="../reference/age_set_levels.html">age_set_levels()</a></code>
+accept them if <code>to</code> has a category for them, such as
+<code>"Total"</code>, or <code>NA</code> for missing values; and</li>
+<li>
+<code><a href="../reference/age_lower.html">age_lower()</a></code>, <code><a href="../reference/age_lower.html">age_upper()</a></code>,
+<code><a href="../reference/age_lower.html">age_mid()</a></code>, and <code><a href="../reference/age_lower.html">age_width()</a></code> return
+<code>NA</code> for them.</li>
+</ul>
+<p>The exception is <code><a href="../reference/age_extend.html">age_extend()</a></code>, which can’t add age
+groups to labels that include a total or a missing value.</p>
 </div>
 <div class="section level4">
 <h4 id="see-also-6">See Also<a class="anchor" aria-label="anchor" href="#see-also-6"></a>
@@ -604,9 +742,12 @@ categories from a dataset</a>
 </h4>
 <p><code><a href="../reference/age_coarsen.html">age_coarsen()</a></code>, <code><a href="../reference/age_coarsen_to.html">age_coarsen_to()</a></code>, or one of
 their variants gives an error.</p>
-<div class="sourceCode" id="cb21"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb24"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">x</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"0-4"</span>, <span class="st">"5-9"</span>, <span class="st">"12"</span><span class="op">)</span></span>
-<span><span class="fu"><a href="../reference/age_coarsen.html">age_coarsen</a></span><span class="op">(</span><span class="va">x</span>, breaks <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">7</span>, <span class="fl">10</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="fu"><a href="../reference/age_coarsen.html">age_coarsen</a></span><span class="op">(</span></span>
+<span>  labels <span class="op">=</span> <span class="va">x</span>,</span>
+<span>  breaks <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">7</span>, <span class="fl">10</span><span class="op">)</span></span>
+<span><span class="op">)</span></span>
 <span><span class="co">#&gt; <span style="color: #BBBB00; font-weight: bold;">Error</span><span style="font-weight: bold;"> in `age_coarsen()`:</span></span></span>
 <span><span class="co">#&gt; <span style="color: #BBBB00;">!</span> Can't coarsen age groups in `x`.</span></span>
 <span><span class="co">#&gt; <span style="color: #BB0000;">✖</span> Age group <span style="color: #0000BB;">"5-9"</span> would be split by the new age groups.</span></span>
@@ -629,8 +770,12 @@ outside the new age groups. In the case above, <code>"12"</code> lies
 above 10. When a label is not fully covered, add breaks, or, for
 <code><a href="../reference/age_coarsen.html">age_coarsen()</a></code>, set <code>open_right = TRUE</code>.</li>
 </ul>
-<div class="sourceCode" id="cb22"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="../reference/age_coarsen.html">age_coarsen</a></span><span class="op">(</span><span class="va">x</span>, breaks <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">10</span><span class="op">)</span>, open_right <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
+<div class="sourceCode" id="cb25"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="../reference/age_coarsen.html">age_coarsen</a></span><span class="op">(</span></span>
+<span>  labels <span class="op">=</span> <span class="va">x</span>,</span>
+<span>  breaks <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">10</span><span class="op">)</span>,</span>
+<span>  open_right <span class="op">=</span> <span class="cn">TRUE</span></span>
+<span><span class="op">)</span></span>
 <span><span class="co">#&gt; [1] 0-9 0-9 10+</span></span>
 <span><span class="co">#&gt; Levels: 0-9 10+</span></span></code></pre></div>
 <p>With <code><a href="../reference/age_coarsen_to.html">age_coarsen_to()</a></code>, every label must lie inside one
@@ -649,7 +794,7 @@ remove labels that should not be included.</p>
 add levels, but tidyverse functions <code><a href="https://dplyr.tidyverse.org/reference/count.html" class="external-link">count()</a></code> or
 <code><a href="https://dplyr.tidyverse.org/reference/summarise.html" class="external-link">summarise()</a></code> drop these levels if they have no
 observations.</p>
-<div class="sourceCode" id="cb23"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb26"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">df</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://tibble.tidyverse.org/reference/tribble.html" class="external-link">tribble</a></span><span class="op">(</span></span>
 <span>     <span class="op">~</span><span class="va">age</span>, <span class="op">~</span><span class="va">respondents</span>,</span>
 <span>    <span class="st">"0-4"</span>,           <span class="fl">10</span>,</span>
@@ -674,7 +819,7 @@ observations.</p>
 </h4>
 <p>Tidyverse functions drop unused factor levels by default. Use
 <code>.drop = FALSE</code> to retain the unused levels.</p>
-<div class="sourceCode" id="cb24"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb27"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">df</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/count.html" class="external-link">count</a></span><span class="op">(</span><span class="va">age</span>, .drop <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span>
 <span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 3 × 2</span></span></span>
@@ -715,7 +860,7 @@ groups appear in a table</a>
 return factors. They do this because factor levels can contain useful
 information, such as labels that do not appear in the data. But
 sometimes the task calls for a character vector, not a factor.</p>
-<div class="sourceCode" id="cb25"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb28"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">x</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"0"</span>, <span class="st">"1-4"</span>, <span class="st">"5-9"</span><span class="op">)</span></span>
 <span><span class="va">x</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="../reference/age_coarsen_five.html">age_coarsen_five</a></span><span class="op">(</span><span class="op">)</span></span>
@@ -726,7 +871,7 @@ sometimes the task calls for a character vector, not a factor.</p>
 <h4 id="solution-12">Solution<a class="anchor" aria-label="anchor" href="#solution-12"></a>
 </h4>
 <p>Call <code><a href="https://rdrr.io/r/base/character.html" class="external-link">as.character()</a></code> on the result.</p>
-<div class="sourceCode" id="cb26"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb29"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">x</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="../reference/age_coarsen_five.html">age_coarsen_five</a></span><span class="op">(</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://rdrr.io/r/base/character.html" class="external-link">as.character</a></span><span class="op">(</span><span class="op">)</span></span>
@@ -741,7 +886,7 @@ sometimes the task calls for a character vector, not a factor.</p>
 </h4>
 <p><code><a href="../reference/age_lower.html">age_mid()</a></code> gives an error for an open age group within a
 grouped calculation.</p>
-<div class="sourceCode" id="cb27"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb30"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">df</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://tibble.tidyverse.org/reference/tribble.html" class="external-link">tribble</a></span><span class="op">(</span></span>
 <span>  <span class="op">~</span><span class="va">sex</span>,    <span class="op">~</span><span class="va">age</span>,</span>
 <span>   <span class="st">"F"</span>, <span class="st">"80-84"</span>,</span>
@@ -766,27 +911,28 @@ grouped calculation.</p>
 the width of the nearest closed age group. In the group
 <code>sex = "M"</code>, there is no closed age group. Calculate
 midpoints before grouping.</p>
-<div class="sourceCode" id="cb28"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb31"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">df</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html" class="external-link">mutate</a></span><span class="op">(</span>mid <span class="op">=</span> <span class="fu"><a href="../reference/age_lower.html">age_mid</a></span><span class="op">(</span><span class="va">age</span><span class="op">)</span><span class="op">)</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html" class="external-link">mutate</a></span><span class="op">(</span>mid <span class="op">=</span> <span class="fu"><a href="../reference/age_lower.html">age_mid</a></span><span class="op">(</span><span class="va">age</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/group_by.html" class="external-link">group_by</a></span><span class="op">(</span><span class="va">sex</span><span class="op">)</span></span>
 <span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 3 × 3</span></span></span>
+<span><span class="co">#&gt; <span style="color: #949494;"># Groups:   sex [2]</span></span></span>
 <span><span class="co">#&gt;   sex   age     mid</span></span>
 <span><span class="co">#&gt;   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span></span></span>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span> F     80-84  82.5</span></span>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;">2</span> F     85+    87.5</span></span>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;">3</span> M     85+    87.5</span></span></code></pre></div>
 </div>
+<div class="section level4">
+<h4 id="discussion-5">Discussion<a class="anchor" aria-label="anchor" href="#discussion-5"></a>
+</h4>
+<p>When midpoints are calculated before grouping, the midpoint for
+<code>"85+"</code> among males is based on the width of
+<code>"80-84"</code> among females, the nearest closed age group in the
+whole column. This is usually what you want, since age groups are
+normally the same for males and females.</p>
 </div>
 </div>
-<div class="section level2">
-<h2 id="more-information">More information<a class="anchor" aria-label="anchor" href="#more-information"></a>
-</h2>
-<ul>
-<li>
-<a href="agetime.html">Get started</a> for a quick start</li>
-<li>
-<a href="cookbook.html">Cookbook</a> for task-oriented recipes</li>
-</ul>
 </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside>
