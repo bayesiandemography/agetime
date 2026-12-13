@@ -19,8 +19,6 @@ knitr::opts_chunk$set(
 
 This vignette shows how to use `agetime` to carry out tasks involving age, period, and cohort labels. It consists of a set of recipes, each with a problem and a solution.
 
-For an overview of the `agetime` package, see [Get started](agetime.html). For solutions to common problems, see [Troubleshooting](troubleshooting.html).
-
 ```{r libs}
 library(agetime)
 library(dplyr, warn.conflicts = FALSE)

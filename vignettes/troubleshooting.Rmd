@@ -17,18 +17,12 @@ knitr::opts_chunk$set(
 )
 ```
 
-This vignette describes common problems with age, period, and cohort labels, and how to solve them.
-
-For an overview of the `agetime` package, see [Get started](agetime.html). For task-oriented recipes, see the [Cookbook](cookbook.html).
+This vignette describes errors and difficulties you might encounter when using `agetime`, and suggests solutions.
 
 ```{r libs}
 library(agetime)
 library(dplyr, warn.conflicts = FALSE)
 ```
-
-This vignette describes errors and difficulties you might
-encounter when using `agetime`, and suggests solutions.
-
 
 # Reading labels
 
