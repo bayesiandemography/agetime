@@ -1,11 +1,7 @@
 
 <!-- README.md is generated from README.Rmd. Please edit that file -->
 
-<a href="https://github.com/bayesiandemography/agetime">
-<img src="man/figures/sticker/agetime_sticker.png"
-       style="float:right; height:138px;" /> </a>
-
-# agetime
+# agetime <a href="https://bayesiandemography.github.io/agetime/"><img src="man/figures/logo.png" align="right" height="138" alt="agetime website" /></a>
 
 <!-- badges: start -->
 
