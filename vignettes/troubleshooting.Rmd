@@ -432,23 +432,32 @@ df <- tribble(
     "15+"
 )
 df |>
-  age_df_assert_values(age = age, no_overlap = TRUE)
+  age_df_assert_values(
+    age = age,
+    no_overlap = TRUE
+  )
 ```
 
 ### Solution
 
-Check that the labels form a reporting tree, instead of checking for
-overlaps.
+The labels might form a *reporting tree* in which broad age groups such
+as `"0-14"` exist alongside narrower ones such as `"0-4"`, `"5-9"`, and
+`"10-14"`. To check labels that form a reporting tree, use the
+`valid_tree` argument.
 
 ```{r tree-solution}
 df |>
-  age_df_assert_values(age = age, valid_tree = TRUE)
+  age_df_diagnose_values(
+    age = age,
+    valid_tree = TRUE
+  )
 ```
 
 ### See Also
 
 - [Overlaps in a data frame with repeated age groups](#overlap-df)
 - Cookbook: [Check labels that mix levels of detail](cookbook.html#validate-labels-tree)
+- `?reporting_trees` for how reporting trees work
 
 
 ## Totals and missing values
