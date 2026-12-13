@@ -13,5 +13,7 @@
 ^dev$
 ^doc$
 ^docs$
+^man/figures/sticker/agetime_sticker\.svg$
+^man/figures/sticker/sticker\.R$
 ^pkgdown$
 ^spec$
