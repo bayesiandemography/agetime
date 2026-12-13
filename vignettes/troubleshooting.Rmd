@@ -17,7 +17,8 @@ knitr::opts_chunk$set(
 )
 ```
 
-This vignette describes errors and difficulties you might encounter when using `agetime`, and suggests solutions.
+This vignette describes errors and difficulties you might encounter
+when using `agetime`, and suggests solutions.
 
 ```{r libs}
 library(agetime)
@@ -40,7 +41,7 @@ age_standard(x)
 ### Solution
 
 The error message lists the labels that cannot be interpreted. Clean
-these labels before passing them to `agetime`.
+these labels before passing them to `age_standard()`.
 
 ```{r unparsed-clean}
 x_clean <- x
@@ -60,7 +61,8 @@ age_standard(x_clean)
   and `"Infant"`;
 - ages from 0 up to and including a stated age, such as `"5 or younger"`
   and `"5 and younger"`, which become `"0-5"`;
-- totals such as `"Total"` and `"All ages"`, and
+- interval notation such as `"[0,5)"` and `"[85,Inf)"`;
+- totals such as `"Total"` and `"All ages"`; and
 - missing values such as `"Not stated"`, `"Unknown"`, and `"Age not stated"`.
 
 Case, spaces, and leading zeros are ignored.
@@ -84,12 +86,22 @@ df <- tribble(
 )
 
 df_std <- df |>
-  mutate(age = age_standard(age, interpret_fail = "silent"))
+  mutate(
+    age = age_standard(
+      labels = age,
+      interpret_fail = "silent"
+    )
+  )
 df_std
 
 ## the 15 people aged "10+ (a)" are counted as missing
 df_std |>
-  mutate(age = age_coarsen(age, breaks = c(0, 10))) |>
+  mutate(
+    age = age_coarsen(
+      labels = age,
+      breaks = c(0, 10)
+    )
+  ) |>
   count(age, wt = count)
 ```
 
@@ -104,22 +116,22 @@ df_clean <- df
 df_clean$age[df_clean$age == "10+ (a)"] <- "10+"
 
 df_clean |>
-  mutate(age = age_coarsen(age, breaks = c(0, 10))) |>
+  mutate(
+    age = age_coarsen(
+      labels = age,
+      breaks = c(0, 10)
+    )
+  ) |>
   count(age, wt = count)
 ```
 
 ### Discussion
 
 When `interpret_fail` is `"warn"` or `"silent"`, labels that can't be
-interpreted become `NA`. But `agetime` functions also read `NA` in their
-inputs as a missing value, since that is how empty cells arrive from
-files. Once an `NA` from a label that couldn't be interpreted is passed
-to another function, it can't be told apart from a genuine missing
-value.
-
-With `"warn"`, you at least get a warning at the point where the `NA`
-is created. With `"silent"`, nothing tells you.
-
+interpreted become `NA`. However, a label can also be `NA` because the
+original data never supplied one. After the call, the two can't be told
+apart. In production code, keep the default, `interpret_fail = "error"`,
+and clean any labels that can't be interpreted.
 
 ## Labels created by `cut()` {#cut-labels}
 
@@ -135,7 +147,12 @@ df <- tribble(
            5,     20,
            7,     15
 ) |>
-  mutate(age = cut(age_years, breaks = c(0, 5, 10)))
+  mutate(
+    age = cut(
+      x = age_years,
+      breaks = c(0, 5, 10)
+    )
+  )
 
 df |>
   mutate(age = age_standard(age))
@@ -148,13 +165,30 @@ groups include their upper limit, so that `"(0,5]"` contains 3 and 5.
 
 ### Solution
 
-Use `right = FALSE` in `cut()`, so that groups include their lower
-limits.
+If you must use `cut()`, set `right = FALSE`, so that groups include
+their lower limits.
 
 ```{r cut-solution}
 df |>
-  mutate(age = cut(age_years, breaks = c(0, 5, 10), right = FALSE)) |>
+  mutate(
+    age = cut(
+      x = age_years,
+      breaks = c(0, 5, 10),
+      right = FALSE
+    )
+  ) |>
   mutate(age = age_standard(age))
+```
+
+Alternatively, use an `agetime` function such as `age_coarsen_five()`.
+
+```{r cut-agetime-alternative}
+df |>
+  mutate(
+    age = age_coarsen_five(
+      labels = age_years
+    )
+  )
 ```
 
 ### Discussion
@@ -162,8 +196,9 @@ df |>
 `agetime` treats ages, periods, and cohorts as continuous. In continuous
 time, `"(0,5]"` and `"[0,5)"` differ only at their limits, so `agetime`
 reads all bracket forms as `[a, b)`. With whole numbers, however, the
-bracket forms describe different groups, which is why `agetime` gives a
-message.
+bracket forms describe different groups. `agetime` functions give a
+message when they read interval labels whose brackets differ from
+`[a,b)`.
 
 ### See Also
 
