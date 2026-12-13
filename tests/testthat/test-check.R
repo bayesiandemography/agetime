@@ -208,15 +208,15 @@ test_that("no_open_right checks levels, and no_open_right in _values() checks va
 test_that("age_df_assert_values() reports a failed no_open_right check", {
   expect_error(
     age_df_assert_values(data.frame(age = c("0-4", "5+")), age = "age", no_open_right = TRUE),
-    "no_open_right"
+    "include an age group open on the right"
   )
   expect_error(
     period_df_assert_values(data.frame(period = c("2020-2025", "2025+")), period = "period", no_open_right = TRUE),
-    "no_open_right"
+    "include a period open on the right"
   )
   expect_error(
     cohort_df_assert_values(data.frame(cohort = c("<2000", "2000-2005")), cohort = "cohort", no_open_left = TRUE),
-    "no_open_left"
+    "include a cohort open on the left"
   )
 })
 
@@ -305,14 +305,14 @@ test_that("cohort no_gap check fails when there is a gap", {
 test_that("age_df_assert_values succeeds and fails as expected", {
   expect_invisible(age_df_assert_values(data.frame(age = age_closed), age = "age", no_overlap = TRUE))
   expect_error(age_df_assert_values(data.frame(age = age_overlap), age = "age", no_overlap = TRUE),
-               "fail check `no_overlap`")
+               "overlap")
   expect_error(age_df_assert_values(data.frame(age = age_life_gap), age = "age", valid_life = TRUE),
-               "fail check `valid_life`")
+               "are not valid for a life table")
   expect_error(age_df_assert_values(data.frame(age = age_life_gap), age = "age", no_gap = TRUE),
-               "fail check `no_gap`")
+               "have a gap")
 })
 
-test_that("assert error messages name each failed condition and give comments", {
+test_that("assert error messages describe each failed check and give comments", {
   expect_snapshot(
     age_df_assert_values(data.frame(age = c("0-4", "3-7", "10-14")), age = "age", no_overlap = TRUE, no_gap = TRUE),
     error = TRUE
@@ -354,4 +354,48 @@ test_that("has_* comments name an interval, not a total", {
     diagnostic_details(val)$comment,
     'Highest interval among values: "5-9"'
   )
+})
+
+test_that("assert errors never name the check argument", {
+  checks <- c("no_overlap", "no_gap", "no_total", "no_subtotal", "no_missing",
+              "no_open_right", "has_total", "has_subtotal", "has_missing",
+              "has_zero", "has_open_right", "valid_life", "valid_tree")
+  labels <- factor(c("0-4", "3-7", "10+", "Total", "Missing", "20-24"))
+  for (check in checks) {
+    args <- list(labels)
+    args[[check]] <- TRUE
+    err <- tryCatch(do.call(age_assert_levels, args), error = function(e) e)
+    if (inherits(err, "error")) {
+      expect_false(grepl(check, conditionMessage(err), fixed = TRUE))
+    }
+  }
+})
+
+test_that("describe_check() covers every check and label type", {
+  checks <- c("no_overlap", "no_gap", "no_total", "no_subtotal", "no_missing",
+              "no_open_left", "no_open_right", "has_total", "has_subtotal",
+              "has_missing", "has_zero", "has_open_left", "has_open_right",
+              "valid_life", "valid_tree")
+  for (label_type in c("age", "period", "cohort")) {
+    for (check in checks) {
+      expect_type(describe_check(check, label_type), "character")
+      expect_match(describe_check(check, label_type, form = "sentence"), "^Labels .*\\.$")
+    }
+  }
+  expect_identical(describe_check("no_open_right", "age"),
+                   "include an age group open on the right")
+  expect_identical(describe_check("no_open_left", "period"),
+                   "include a period open on the left")
+  expect_error(describe_check("wrong", "age"), "not a valid check")
+})
+
+test_that("assert errors with one failed check put the description in the header", {
+  err <- tryCatch(
+    age_df_assert_values(data.frame(age = c("0", "5-9", "85+")), age = "age",
+                         valid_life = TRUE),
+    error = function(e) e
+  )
+  msg <- cli::ansi_strip(conditionMessage(err))
+  expect_match(msg, "are not valid for a life table.", fixed = TRUE)
+  expect_match(msg, "Example: gap among values below \"5-9\".", fixed = TRUE)
 })

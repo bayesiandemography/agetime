@@ -85,22 +85,22 @@ inner_df_diagnose_values <- function(data, column, by, by_missing, label_type,
     }
     if (assert && !result$ok) {
       failed <- result$details[!result$details$passed, , drop = FALSE]
-      conditions <- failed$condition
-      comments <- failed$comment
-      needs_stop <- !is.na(comments) & !grepl("\\.$", comments)
-      comments[needs_stop] <- paste0(comments[needs_stop], ".")
-      label <- label_name(label_type)
-      label <- paste0(toupper(substr(label, 1L, 1L)), substring(label, 2L))
-      bullets <- paste0("{.arg {conditions[[", seq_along(conditions),
-                        "]]}}: {comments[[", seq_along(conditions), "]]}")
-      names(bullets) <- rep("x", length(bullets))
+      env <- new.env(parent = environment())
+      msg <- assert_message(
+        conditions = failed$condition,
+        comments = failed$comment,
+        label_type = label_type,
+        x_arg = column_arg,
+        env = env
+      )
       group <- df_values_group(groups, i, rowwise)
+      env$group <- group
       abort_msg(c(
-        "{label} labels in {.arg {column_arg}} fail {cli::qty(length(conditions))}check{?s} {.arg {conditions}}.",
+        msg[[1L]],
         group_bullet(group),
-        bullets,
+        msg[-1L],
         i = "Use {.fn {label_type}_df_diagnose_values} to report checks for every group?"
-      ), call = user_frame())
+      ), .envir = env, call = user_frame())
     }
     if (!assert) {
       details <- result$details

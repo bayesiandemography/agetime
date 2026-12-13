@@ -152,16 +152,8 @@ inner_diagnose <- function(labels,
     nm_labels = "labels",
     length_zero_ok = TRUE
   )
-  labels_for_intervals <- labels
-  if (identical(on, "values") && is.factor(labels)) {
-    labels_for_intervals <- droplevels(labels)
-    ## Retain missing values, which need not be listed as factor levels.
-    if (anyNA(labels)) {
-      labels_for_intervals <- addNA(labels_for_intervals)
-    }
-  }
   intervals <- intervals(
-    labels = labels_for_intervals,
+    labels = labels,
     label_type = label_type,
     interpret_single = interpret_single,
     interpret_multi = interpret_multi,
@@ -847,19 +839,101 @@ on_sentence_start <- function(on) {
 throw_assert_error <- function(val, label_type, x_arg, call) {
   if (!val$ok) {
     details <- val$details[!val$details$passed, , drop = FALSE]
-    conditions <- details$condition
-    comments <- details$comment
-    is_no_stop <- !is.na(comments) & !grepl("\\.$", comments)
-    comments[is_no_stop] <- paste0(comments[is_no_stop], ".")
-    label <- label_name(label_type)
-    label <- paste0(toupper(substr(label, 1L, 1L)), substring(label, 2L))
-    n <- length(conditions)
-    msg <- paste0(label, " labels in {.arg {x_arg}} fail {cli::qty(n)}check{?s} {.arg {conditions}}.")
-    bullets <- paste0("{.arg {conditions[[", seq_len(n), "]]}}: {comments[[", seq_len(n), "]]}")
-    names(bullets) <- rep("x", times = n)
-    abort_msg(c(msg, bullets), call = call)
+    env <- new.env(parent = environment())
+    msg <- assert_message(
+      conditions = details$condition,
+      comments = details$comment,
+      label_type = label_type,
+      x_arg = x_arg,
+      env = env
+    )
+    abort_msg(msg, .envir = env, call = call)
   }
   invisible(NULL)
+}
+
+
+#' Header and Bullets for an Assertion Error
+#'
+#' Describes each failed check in words, without naming the check
+#' argument, so that the message makes sense to the end user of a
+#' function that calls an assert function. See spec/assert-messages.md.
+#'
+#' @param conditions Names of the failed checks, eg `"no_gap"`.
+#' @param comments Comments from the diagnose functions, one per check.
+#' @param label_type Label domain: `"age"`, `"cohort"`, or `"period"`.
+#' @param x_arg Name of the labels, used in the header.
+#' @param env Environment in which the message is evaluated.
+#' Values are assigned to it.
+#' @returns Character vector: header, then one `x` bullet per check.
+#'
+#' @noRd
+assert_message <- function(conditions, comments, label_type, x_arg, env) {
+  n <- length(conditions)
+  needs_stop <- !is.na(comments) & !grepl("\\.$", comments)
+  comments[needs_stop] <- paste0(comments[needs_stop], ".")
+  comments[is.na(comments)] <- ""
+  nm <- label_name(label_type)
+  nm_cap <- paste0(toupper(substr(nm, 1L, 1L)), substring(nm, 2L))
+  env$x_arg <- x_arg
+  env$comments <- comments
+  i <- seq_len(n)
+  if (n == 1L) {
+    env$description <- describe_check(conditions, label_type)
+    header <- paste0(nm_cap, " labels in {.arg {x_arg}} {description}.")
+    bullets <- if (nzchar(comments)) c(x = "{comments[[1L]]}") else character()
+  } else {
+    env$n_failed <- n
+    env$sentences <- vapply(conditions, describe_check, "",
+                            label_type = label_type, form = "sentence",
+                            USE.NAMES = FALSE)
+    header <- paste0(nm_cap, " labels in {.arg {x_arg}} fail {n_failed} checks.")
+    bullets <- paste0("{sentences[[", i, "L]]} {comments[[", i, "L]]}")
+    bullets <- sub(" $", "", bullets)
+    names(bullets) <- rep("x", n)
+  }
+  c(header, bullets)
+}
+
+
+#' Describe a Check in Words
+#'
+#' @param condition Name of the check, eg `"no_gap"`.
+#' @param label_type Label domain: `"age"`, `"cohort"`, or `"period"`.
+#' @param form `"header"`, to follow "... labels in `x`", or
+#' `"sentence"`, a sentence starting "Labels".
+#' @returns A string.
+#'
+#' @noRd
+describe_check <- function(condition, label_type, form = c("header", "sentence")) {
+  form <- match.arg(form)
+  nm <- label_name(label_type)
+  a_nm <- paste(if (grepl("^[aeiou]", nm)) "an" else "a", nm)
+  ans <- switch(condition,
+    no_overlap = "overlap",
+    no_gap = "have a gap",
+    no_total = "include a total",
+    no_subtotal = "include a subtotal",
+    no_missing = "include a missing value",
+    no_open_left = paste("include", a_nm, "open on the left"),
+    no_open_right = paste("include", a_nm, "open on the right"),
+    has_total = "have no total",
+    has_subtotal = "have no subtotal",
+    has_missing = "have no missing value",
+    has_zero = "do not start at 0",
+    has_open_left = paste("have no", nm, "open on the left"),
+    has_open_right = paste("have no", nm, "open on the right"),
+    valid_life = "are not valid for a life table",
+    valid_tree = "do not form a reporting tree",
+    NULL
+  )
+  if (is.null(ans)) {
+    abort_msg("{.val {condition}} is not a valid check.", .internal = TRUE)
+  }
+  if (form == "sentence") {
+    ans <- paste0("Labels ", ans, ".")
+  }
+  ans
 }
 
 

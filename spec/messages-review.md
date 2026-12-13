@@ -161,6 +161,8 @@ whole dataset." All currently `i`. The last is dropped (decided).
   if each line is short, and the required form is often not simple to
   state). Becomes K5; the eight "must" headers are reworded.
 - **A3.** Keep check names in assertion errors, in all calls.
+  *Superseded 13 December 2026 by `spec/assert-messages.md`: assertion
+  errors describe failed checks in words and never name them.*
 - **A4.** Deferred: no rule yet on literal argument names in headers and
   details; revisit when a dependant can reach one of these messages
   through a user error.

@@ -60,10 +60,16 @@ Recode a period column in \code{data} using classifications in \code{to}.
 The classifications can differ between groups, as specified by \code{by}.
 }
 \details{
-If the target column is a factor, levels of the result follow its
-order; otherwise they follow order of first appearance. Target labels
-not used by \code{data} are dropped. Grouping from \code{dplyr::group_by()} is
-kept in the output but is not used to match groups: only \code{by} is.
+Within each group, labels are matched as in \code{\link[=age_coarsen_to]{age_coarsen_to()}},
+\code{\link[=period_coarsen_to]{period_coarsen_to()}}, and \code{\link[=cohort_coarsen_to]{cohort_coarsen_to()}}. In addition, each
+target label that receives labels from \code{data} must be fully covered
+by them, so that totals are not silently incomplete.
+
+The levels of the result are the target labels for the groups in
+\code{data}. If the target column is a factor, levels follow its
+order; otherwise they follow order of first appearance. Grouping from
+\code{dplyr::group_by()} is kept in the output but is not used to match
+groups: only \code{by} is.
 }
 \section{Source-to-target mappings}{
 

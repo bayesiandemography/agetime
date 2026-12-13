@@ -176,6 +176,8 @@ check_coarsen_open_flags <- function(is_open_left,
 #' @param source Where the new intervals come from: `"breaks"`
 #' (`*_coarsen()` and variants), `"to"` (`*_coarsen_to()`),
 #' or `"set_levels"` (`*_set_levels()`, which also takes `to`).
+#' @param nm_labels,nm_to Names of `labels` and `to`, passed to
+#' `arg_nm()` for messages.
 #' @returns `TRUE`, invisibly, or an error.
 #'
 #' @noRd
@@ -183,7 +185,9 @@ check_m_contains <- function(m_contains,
                              m_new,
                              m_old,
                              label_type,
-                             source = c("breaks", "to", "set_levels")) {
+                             source = c("breaks", "to", "set_levels"),
+                             nm_labels = "labels",
+                             nm_to = "to") {
   source <- match.arg(source)
   is_not_fit <- colSums(m_contains) != 1L
   if (!any(is_not_fit)) {
@@ -199,7 +203,7 @@ check_m_contains <- function(m_contains,
   is_outside <- is_not_fit & !is_special & !is_split
   nm <- label_name(label_type)
   nm_cap <- paste0(toupper(substr(nm, 1L, 1L)), substring(nm, 2L))
-  new_desc <- if (source == "breaks") paste0("the new ", nm, "s") else "the labels in {.arg {arg_nm('to')}}"
+  new_desc <- if (source == "breaks") paste0("the new ", nm, "s") else "the labels in {.arg {arg_nm(nm_to)}}"
   env <- new.env(parent = environment())
   bullets <- character()
   if (source == "set_levels") {
@@ -210,7 +214,8 @@ check_m_contains <- function(m_contains,
       is_outside = is_outside,
       overlaps = overlaps,
       nm_cap = nm_cap,
-      env = env
+      env = env,
+      nm_to = nm_to
     )
   }
   if (source != "set_levels" && any(is_split)) {
@@ -259,7 +264,7 @@ check_m_contains <- function(m_contains,
       }
     }
     if (source == "to") {
-      bullets <- c(bullets, "*" = "Add labels to {.arg {arg_nm('to')}} that cover {cli::qty(outside_n)}{?it/them}?")
+      bullets <- c(bullets, "*" = "Add labels to {.arg {arg_nm(nm_to)}} that cover {cli::qty(outside_n)}{?it/them}?")
     }
   }
   if (any(is_special)) {
@@ -268,13 +273,14 @@ check_m_contains <- function(m_contains,
     env$special_n <- sum(is_special)
     bullets <- c(
       bullets,
-      x = paste0("{.arg {arg_nm('to')}} has no category for {.val {special_labels}}."),
-      "*" = "Add {cli::qty(special_n)}{?it/them} to {.arg {arg_nm('to')}}?"
+      x = paste0("{.arg {arg_nm(nm_to)}} has no category for {.val {special_labels}}."),
+      "*" = "Add {cli::qty(special_n)}{?it/them} to {.arg {arg_nm(nm_to)}}?"
     )
   }
   abort_msg(
-    c(paste0("Can't ", verb_coarsen_to(source), " ", nm, "s in {.arg {arg_nm('labels')}}."), bullets),
+    c(paste0("Can't ", verb_coarsen_to(source), " ", nm, "s in {.arg {arg_nm(nm_labels)}}."), bullets),
     .envir = env,
+    class = "agetime_error_fit",
     call = user_frame()
   )
 }
@@ -304,6 +310,7 @@ verb_coarsen_to <- function(source) {
 #' @param nm_cap Capitalised label name, e.g. `"Age group"`.
 #' @param env Environment in which the message is evaluated.
 #' Values are assigned to it.
+#' @param nm_to Name of `to`, passed to `arg_nm()` for messages.
 #' @returns Character vector of bullets.
 #'
 #' @noRd
@@ -313,7 +320,8 @@ bullets_set_levels_not_in_to <- function(labels_old,
                                          is_outside,
                                          overlaps,
                                          nm_cap,
-                                         env) {
+                                         env,
+                                         nm_to = "to") {
   is_not_in <- is_split | is_outside
   if (!any(is_not_in)) {
     return(character())
@@ -323,7 +331,7 @@ bullets_set_levels_not_in_to <- function(labels_old,
   env$not_in_more <- describe_labels_more(labels_old[is_not_in])
   ans <- c(x = paste0(
     "{cli::qty(not_in_n)}", nm_cap, "{?s} {.val {not_in_labels}}{not_in_more} ",
-    "{cli::qty(not_in_n)}{?is/are} not in {.arg {arg_nm('to')}}."
+    "{cli::qty(not_in_n)}{?is/are} not in {.arg {arg_nm(nm_to)}}."
   ))
   if (any(is_split)) {
     i_first <- which(is_split)[[1L]]
@@ -333,7 +341,7 @@ bullets_set_levels_not_in_to <- function(labels_old,
   }
   if (any(is_outside)) {
     env$outside_n <- sum(is_outside)
-    ans <- c(ans, "*" = "Add {cli::qty(outside_n)}{?it/them} to {.arg {arg_nm('to')}}?")
+    ans <- c(ans, "*" = "Add {cli::qty(outside_n)}{?it/them} to {.arg {arg_nm(nm_to)}}?")
   }
   ans
 }
@@ -376,10 +384,11 @@ describe_labels_more <- function(labels) {
 #'
 #' @param intervals_to Intervals parsed from `to`.
 #' @param label_type Label domain: `"age"`, `"cohort"`, or `"period"`.
+#' @param nm_to Name of `to`, passed to `arg_nm()` for messages.
 #' @returns Return value used internally.
 #'
 #' @noRd
-check_coarsen_to_no_overlap <- function(intervals_to, label_type) {
+check_coarsen_to_no_overlap <- function(intervals_to, label_type, nm_to = "to") {
   if (int_is_empty(intervals_to)) {
     return(invisible(TRUE)) # nocov
   }
@@ -395,8 +404,8 @@ check_coarsen_to_no_overlap <- function(intervals_to, label_type) {
     if (sum(is_category) > 1L) {
       labs <- labels_unique[is_category][1:2]
       abort_msg(c(
-        "{.arg {arg_nm('to')}} has two labels for {nm}, {.val {labs[[1L]]}} and {.val {labs[[2L]]}}.",
-        "*" = "Use one label for {nm} in {.arg {arg_nm('to')}}?"
+        "{.arg {arg_nm(nm_to)}} has two labels for {nm}, {.val {labs[[1L]]}} and {.val {labs[[2L]]}}.",
+        "*" = "Use one label for {nm} in {.arg {arg_nm(nm_to)}}?"
       ), call = user_frame())
     }
   }
@@ -413,8 +422,8 @@ check_coarsen_to_no_overlap <- function(intervals_to, label_type) {
     lab2 <- labels_unique[[i2]]
     ln <- label_name(label_type)
     abort_msg(c(
-      "{.arg {arg_nm('to')}} has overlapping {ln}s {.val {lab1}} and {.val {lab2}}.",
-      "*" = "Supply {ln}s in {.arg {arg_nm('to')}} that do not overlap?"
+      "{.arg {arg_nm(nm_to)}} has overlapping {ln}s {.val {lab1}} and {.val {lab2}}.",
+      "*" = "Supply {ln}s in {.arg {arg_nm(nm_to)}} that do not overlap?"
     ), call = user_frame())
   }
   invisible(TRUE)

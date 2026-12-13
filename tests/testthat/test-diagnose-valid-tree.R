@@ -167,7 +167,7 @@ test_that("assert functions name themselves by default", {
   age <- c("0-4", "5-9", "0-14")
   err <- expect_error(age_df_assert_values(data.frame(age = age), age = "age", valid_tree = TRUE))
   expect_identical(err$call[[1L]], quote(age_df_assert_values))
-  expect_match(conditionMessage(err), "fail check")
+  expect_match(conditionMessage(err), "do not form a reporting tree")
 })
 
 test_that("assert functions use 'x_arg' and 'call' supplied by calling function", {
@@ -177,7 +177,7 @@ test_that("assert functions use 'x_arg' and 'call' supplied by calling function"
   }
   err <- expect_error(foo(data.frame(age = c("0-4", "5-9", "0-14"))))
   expect_identical(err$call, quote(foo(data.frame(age = c("0-4", "5-9", "0-14")))))
-  expect_match(conditionMessage(err), "fail check")
+  expect_match(conditionMessage(err), "do not form a reporting tree")
 })
 
 test_that("assert functions apply 'call' to errors raised while parsing labels", {

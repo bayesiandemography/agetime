@@ -195,8 +195,8 @@ test_that("errors and warnings retain each group's context and wrapper call", {
   data$age <- rep(c("0-4", "0-4"), 2)
   err <- expect_error(age_df_assert_values(data, "age", by = "g",
                                            no_overlap = TRUE, has_total = TRUE), "g = A")
-  expect_match(conditionMessage(err), "no_overlap")
-  expect_match(conditionMessage(err), "has_total")
+  expect_match(conditionMessage(err), "Labels overlap.")
+  expect_match(conditionMessage(err), "Labels have no total.")
   expect_match(conditionMessage(err), "age_df_diagnose_values", fixed = TRUE)
 })
 
@@ -238,4 +238,13 @@ test_that("repeated labels are reported as a fact, without advice", {
                          call = rlang::current_env())
   }
   expect_snapshot(wrapper(dat), error = TRUE)
+})
+
+test_that("age_df_diagnose_values() ignores unused factor levels and keeps NA", {
+  df <- data.frame(
+    age = factor(c("0-4", NA), levels = c("0-4", "0-9"))
+  )
+  ans <- age_df_diagnose_values(df, age, no_overlap = TRUE, no_missing = TRUE)
+  expect_identical(ans[["condition"]], c("no_overlap", "no_missing"))
+  expect_identical(ans[["passed"]], c(TRUE, FALSE))
 })

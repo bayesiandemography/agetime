@@ -67,7 +67,7 @@ inform_interval_brackets <- function(labels_norm, labels_orig, label_type) {
 #' @noRd
 is_first_bracket_message <- function() {
   if (!isTRUE(msg_registry[["active"]])) {
-    return(TRUE)
+    return(TRUE) # nocov
   }
   call <- msg_registry[["call"]]
   ref <- bracket_registry[["ref"]]
