@@ -1057,7 +1057,7 @@ The width of an open interval is `Inf`.
 
 ### Problem
 
-You are writing a function, possibly for your own package, that takes a data frame and uses an `agetime` function to check its age group labels. You want error messages to refer to your function and your user's data frame, not to the `agetime` function and its arguments.
+You are writing a function, possibly for your own package, that takes a data frame and uses an `agetime` function to check its age group labels. You want error messages to refer to your function and your user's data frame. You do not want error messages to refer to `agetime` functions and their arguments, since your users do not interact with these functions directly.
 
 ### Solution
 
@@ -1115,7 +1115,7 @@ deaths |>
 
 ### Discussion
 
-Supplying `call` makes errors name your function, and leaves out hints about `agetime` functions that your users did not call. Supplying `data_arg` makes messages name your user's data frame, rather than `data`.
+When you supply `call`, error messages name your function and omit hints about `agetime` functions. When you supply `data_arg`, error messages name your user's data frame, rather than `data`.
 
 Pass `by` on only when your user supplies it. Writing `by = {{ by }}` when `by` is missing counts as supplying `by`, so groups created with `group_by()` are ignored.
 
@@ -1129,76 +1129,64 @@ Pass `by` on only when your user supplies it. Writing `by = {{ by }}` when `by` 
 
 ### Problem
 
-You are writing a function that carries out a calculation, such as calculating life expectancy from mortality rates. The calculation is only valid if the age groups have a particular structure, and you want your function to check the structure before calculating.
+You are writing a function that carries out a calculation, such as converting mortality rates to probabilities of dying. You want your function to check its inputs before calculating.
 
 ### Solution
 
-Call `age_df_assert_values()` at the start of your function, with the checks that your calculation relies on.
+Call `age_df_assert_values()` to check that the data meet the conditions required by the calculations.
 
 ```{r check-before-calculating}
-life_expectancy <- function(data, age, mx) {
+add_qx <- function(data, age, mx) {
   age_df_assert_values(
     data,
     age = {{ age }},
-    valid_life = TRUE,
     no_total = TRUE,
     no_missing = TRUE,
     data_arg = rlang::caller_arg(data),
     call = rlang::current_env()
   )
-  data <- arrange(data, age_lower({{ age }}))
-  age <- pull(data, {{ age }})
-  mx <- pull(data, {{ mx }})
-  n <- age_width(age)
-  qx <- ifelse(is.finite(n), n * mx / (1 + 0.5 * n * mx), 1)
-  lx <- cumprod(c(1, 1 - qx))[seq_along(qx)]
-  Lx <- ifelse(is.finite(n), n * lx * (1 - 0.5 * qx), lx / mx)
-  sum(Lx)
+  n <- age_width(pull(data, {{ age }}))
+  mutate(
+    data,
+    qx = ifelse(is.finite(n), n * {{ mx }} / (1 + 0.5 * n * {{ mx }}), 1)
+  )
 }
 
-rates <- tibble(
-  age = age_labels_life(lower_last = 85),
-  mx = c(0.005, 0.0003, 0.0001, 0.0001, 0.0004, 0.0006, 0.0007,
-         0.0009, 0.0012, 0.0018, 0.0028, 0.0045, 0.0072, 0.0115,
-         0.0185, 0.0300, 0.0500, 0.0850, 0.1700)
+rates <- tribble(
+     ~age,     ~mx,
+      "0",   0.005,
+    "1-4",  0.0003,
+   "5-64",   0.002,
+    "65+",    0.05
 )
 
-life_expectancy(rates, age, mx)
+add_qx(rates, age, mx)
 ```
 
-If an age group is missing, or the data include a total, `life_expectancy()` gives an error.
+If the data include a total, or a missing value for age, `add_qx()` gives an error.
 
 ```{r check-before-calculating-error, error = TRUE}
-rates_gap <- rates |>
-  filter(age != "1-4")
-life_expectancy(rates_gap, age, mx)
-
 rates_total <- rates |>
-  add_row(age = "Total", mx = 0.008)
-life_expectancy(rates_total, age, mx)
+  add_row(age = "Total", mx = 0.004)
+add_qx(rates_total, age, mx)
 ```
 
 ### Discussion
 
-Without the checks, `life_expectancy()` would return a number in both cases, and nothing would show that the number was wrong.
-
-`valid_life` checks that the age groups are those of a complete or abridged life table. It ignores totals and missing values, so ask for `no_total` and `no_missing` as well if your calculation can't handle them.
-
-Supplying `data_arg` and `call` makes errors refer to `life_expectancy()` and to your user's data frame: see [Check labels inside your own function](#check-in-function).
-
-The calculation here is a simplified one. For full life-table calculations, see the `poputils` package.
+Without the call to `age_df_assert_values()`, `add_qx()` would give the total a probability of dying of 1, and nothing would show that the result was wrong.
 
 ### See Also
 
 - [Check labels inside your own function](#check-in-function)
 - [Check for gaps, overlaps, and other problems](#validate-labels)
 - `age_df_diagnose_values()` reports on every check, without giving an error
+- The `poputils` package does full life-table calculations
 
-## Decide how your function reads period labels {#interpret-in-function}
+## Control how your function reads period labels {#interpret-in-function}
 
 ### Problem
 
-You are writing a function that reads period labels supplied by your users. A label such as `"2015-2019"` can be read in two ways, and you need to decide how your function handles it.
+You are writing a function that reads period labels supplied by users. A label such as `"2015-2019"` can be read in two ways, and you need to decide how your function handles it.
 
 ```{r interpret-in-function-problem}
 annual_average <- function(count, period) {
@@ -1219,13 +1207,14 @@ annual_average(deaths, periods)
 
 ### Solution
 
-If your users' data follow a known convention, fix the reading inside your function.
+If users are guaranteed to follow a particular convention, then build that convention into your function.
 
 ```{r interpret-in-function-fixed}
 annual_average <- function(count, period) {
+  interpret_multi <- "below_upper" # all our data use this convention
   width <- period_width(
     period,
-    interpret_multi = "below_upper",
+    interpret_multi = interpret_multi,
     x_arg = rlang::caller_arg(period),
     call = rlang::current_env()
   )
@@ -1235,7 +1224,7 @@ annual_average <- function(count, period) {
 annual_average(deaths, periods)
 ```
 
-If the convention varies, give your function an `interpret_multi` argument, and pass it on.
+Otherwise, give your function an `interpret_multi` argument, and pass it on to `period_width()`.
 
 ```{r interpret-in-function-pass-on}
 annual_average <- function(count, period, interpret_multi = NULL) {
@@ -1253,9 +1242,7 @@ annual_average(deaths, periods, interpret_multi = "below_upper")
 
 ### Discussion
 
-Because `annual_average()` supplies `call`, the message about `"2015-2019"` leaves out advice about setting `interpret_multi`, since your users may not have an argument with that name. With the second version, they do: users who see the message can set `interpret_multi` in their call to `annual_average()`.
-
-The same choice applies to `interpret_single`, which controls how labels such as `"2020"` are read, and to `interpret_fail`, which controls whether labels that can't be interpreted give an error, a warning, or `NA`s.
+If your users' labels include single years, such as `"2020"`, consider passing on `interpret_single` as well.
 
 ### See Also
 
