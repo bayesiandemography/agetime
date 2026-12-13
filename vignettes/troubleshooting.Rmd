@@ -367,7 +367,8 @@ age_df_diagnose_values(
 ### Problem
 
 `age_df_assert_values()` reports an overlap in a column of a data frame
-where each age group appears once for each sex, region, or year.
+where each age group appears once for each value of another variable,
+such as sex or region.
 
 ```{r repeats-problem, error = TRUE}
 df <- tribble(
