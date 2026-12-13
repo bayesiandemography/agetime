@@ -378,17 +378,34 @@ df <- tribble(
   "5-9",  "M"
 )
 df |>
-  age_df_assert_values(age = age, no_overlap = TRUE)
+  age_df_assert_values(
+    age = age,
+    no_overlap = TRUE
+  )
 ```
 
 ### Solution
 
-Check within groups.
+Check within groups, using `group_by()`.
 
 ```{r repeats-solution}
 df |>
   group_by(sex) |>
-  age_df_assert_values(age = age, no_overlap = TRUE)
+  age_df_diagnose_values(
+    age = age,
+    no_overlap = TRUE
+  )
+```
+
+Alternatively, use the `by` argument.
+
+```{r repeats-solution-by}
+df |>
+  age_df_diagnose_values(
+    age = age,
+    by = sex,
+    no_overlap = TRUE
+  )
 ```
 
 ### See Also
