@@ -17,6 +17,10 @@ knitr::opts_chunk$set(
 )
 ```
 
+This vignette describes common problems with age, period, and cohort labels, and how to solve them.
+
+For an overview of the `agetime` package, see [Get started](agetime.html). For task-oriented recipes, see the [Cookbook](cookbook.html).
+
 ```{r libs}
 library(agetime)
 library(dplyr, warn.conflicts = FALSE)
@@ -551,9 +555,3 @@ group. Calculate midpoints before grouping.
 df |>
   mutate(mid = age_mid(age))
 ```
-
-
-# More information
-
-- [Get started](agetime.html) for a quick start
-- [Cookbook](cookbook.html) for task-oriented recipes

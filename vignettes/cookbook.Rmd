@@ -19,7 +19,7 @@ knitr::opts_chunk$set(
 
 This vignette shows how to use `agetime` to carry out tasks involving age, period, and cohort labels. It consists of a set of recipes, each with a problem and a solution.
 
-For an overview of the `agetime` package, see [Get started](agetime.html).
+For an overview of the `agetime` package, see [Get started](agetime.html). For solutions to common problems, see [Troubleshooting](troubleshooting.html).
 
 ```{r libs}
 library(agetime)
@@ -1057,7 +1057,7 @@ The width of an open interval is `Inf`.
 
 ### Problem
 
-You are writing a function, perhaps for a package, that takes a data frame and an age column. You want the function to check the age labels, and you want any error messages to refer to your function and its arguments.
+You are writing a function, possibly for your own package, that takes a data frame and uses an `agetime` function to check its age group labels. You want error messages to refer to your function and your user's data frame, not to the `agetime` function and its arguments.
 
 ### Solution
 
@@ -1123,9 +1123,3 @@ Pass `by` on only when your user supplies it. Writing `by = {{ by }}` when `by` 
 
 - [Check labels within groups of a data frame](#validate-labels-groups)
 - `age_df_assert_values()`, `period_df_assert_values()`, `cohort_df_assert_values()`
-
-
-# More information
-
-- [Get started](agetime.html) for a quick start
-- [Troubleshooting](troubleshooting.html) for solutions to common problems
