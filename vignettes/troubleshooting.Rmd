@@ -661,5 +661,14 @@ group. Calculate midpoints before grouping.
 
 ```{r mid-solution}
 df |>
-  mutate(mid = age_mid(age))
+  mutate(mid = age_mid(age)) |>
+  group_by(sex)
 ```
+
+### Discussion
+
+When midpoints are calculated before grouping, the midpoint for
+`"85+"` among males is based on the width of `"80-84"` among females,
+the nearest closed age group in the whole column. This is usually
+what you want, since age groups are normally the same for males and
+females.
