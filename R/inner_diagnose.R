@@ -152,16 +152,8 @@ inner_diagnose <- function(labels,
     nm_labels = "labels",
     length_zero_ok = TRUE
   )
-  labels_for_intervals <- labels
-  if (identical(on, "values") && is.factor(labels)) {
-    labels_for_intervals <- droplevels(labels)
-    ## Retain missing values, which need not be listed as factor levels.
-    if (anyNA(labels)) {
-      labels_for_intervals <- addNA(labels_for_intervals)
-    }
-  }
   intervals <- intervals(
-    labels = labels_for_intervals,
+    labels = labels,
     label_type = label_type,
     interpret_single = interpret_single,
     interpret_multi = interpret_multi,

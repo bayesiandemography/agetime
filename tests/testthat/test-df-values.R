@@ -239,3 +239,12 @@ test_that("repeated labels are reported as a fact, without advice", {
   }
   expect_snapshot(wrapper(dat), error = TRUE)
 })
+
+test_that("age_df_diagnose_values() ignores unused factor levels and keeps NA", {
+  df <- data.frame(
+    age = factor(c("0-4", NA), levels = c("0-4", "0-9"))
+  )
+  ans <- age_df_diagnose_values(df, age, no_overlap = TRUE, no_missing = TRUE)
+  expect_identical(ans[["condition"]], c("no_overlap", "no_missing"))
+  expect_identical(ans[["passed"]], c(TRUE, FALSE))
+})
