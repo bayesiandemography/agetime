@@ -838,7 +838,6 @@ deaths <- tribble(
   "10",  6,
   "11",  7
 )
-deaths
 
 deaths |>
   mutate(age = age_coarsen_five(age)) |>
@@ -847,7 +846,7 @@ deaths |>
 
 ### Discussion
 
-For irregular age groups, use `age_coarsen()`. To borrow categories from another set of labels, use `age_coarsen_to()`. To aggregate to (abridged) life-table ages, use `age_coarsen_life()`.
+For irregular age groups, use `age_coarsen()`. To borrow categories from another set of labels, use `age_coarsen_to()`. To aggregate to abridged life table ages, use `age_coarsen_life()`.
 
 ### See Also
 
@@ -861,114 +860,64 @@ For irregular age groups, use `age_coarsen()`. To borrow categories from another
 
 ### Problem
 
-You want to join deaths and population by country, year, sex, and age.
-The population age groups are coarser than, or identical to, the death
-age groups, with classifications that vary between countries. The key
-columns also have different names in the two data frames.
+You have a deaths dataset and a population dataset. You want to join the two datasets by country and age. There are two challenges:
 
-### Solution
-
-Use `age_df_coarsen_to()` to recode the death age groups using each
-country/year/sex combination's population classification. It checks
-compatibility and complete coverage, and returns the original death
-rows with their age labels recoded. Then aggregate and join explicitly.
-
-These example datasets cover ages 0-19. Country A has detailed death
-age groups; country B already uses the population classification.
+1. some of the age groups used in the population data are coarser (wider) than the age groups used in the deaths data, and
+2. age classifications vary across countries.
 
 ```{r coarsen-join-data}
 deaths <- tribble(
-  ~country, ~year, ~sex,     ~age,    ~deaths,
-  "A",      2023,  "Female", "0-4",   1,
-  "A",      2023,  "Female", "5-9",   2,
-  "A",      2023,  "Female", "10-14", 3,
-  "B",      2023,  "Female", "0-9",   4,
-  "B",      2023,  "Female", "10-19", 5
+  ~country,    ~age, ~deaths,
+       "A",   "0-4",       1,
+       "A",   "5-9",       2,
+       "A", "10-14",       3,
+       "A", "15-19",       4,
+       "B",   "0-9",       5,
+       "B", "10-19",       6
 )
+
 population <- tribble(
-  ~code, ~reference_year, ~gender,  ~age_group, ~population,
-  "A",   2023,            "Female", "0-9",     2000,
-  "A",   2023,            "Female", "10-19",   1800,
-  "B",   2023,            "Female", "0-9",     2200,
-  "B",   2023,            "Female", "10-19",   2100
+  ~country,    ~age, ~population,
+       "A",   "0-9",        2000,
+       "A", "10-19",        1800,
+       "B",   "0-9",        2200,
+       "B", "10-19",        2100
 )
 ```
 
-Specify the source-to-target column mappings. Names on the left refer
-to deaths; names on the right refer to population.
+### Solution
 
-```{r coarsen-join-incomplete, error = TRUE}
+Use `age_df_coarsen_to()` to recode the death age groups to match population age groups, within each country. Then aggregate and join.
+
+```{r coarsen-join-solution}
 deaths |>
   age_df_coarsen_to(
     to = population,
-    age = c(age = "age_group"),
-    by = c(country = "code", year = "reference_year", sex = "gender")
-  )
-```
-
-The error identifies country A and incomplete coverage of target
-`"10-19"`: source ages `"15-19"` are missing. Neither classification has
-an internal gap, so separate `no_gap` checks would not detect this
-problem. Recoding without a coverage check would give an incomplete
-count for the population denominator.
-
-Suppose checking the original source reveals an omitted row for ages
-15-19, with four deaths. Restore that row and repeat the coarsening.
-
-```{r coarsen-join-correct}
-deaths <- deaths |>
-  add_row(country = "A", year = 2023, sex = "Female",
-          age = "15-19", deaths = 4)
-
-deaths_recoded <- deaths |>
-  age_df_coarsen_to(
-    to = population,
-    age = c(age = "age_group"),
-    by = c(country = "code", year = "reference_year", sex = "gender")
-  )
-deaths_recoded
-```
-
-The result keeps the source column names, row order, and death counts.
-Only age labels change; country A now has two death rows per target age
-category. Aggregate these rows, then choose the join explicitly.
-
-```{r coarsen-join-aggregate}
-deaths_coarse <- deaths_recoded |>
-  summarise(deaths = sum(deaths), .by = c(country, year, sex, age))
-
-deaths_population <- deaths_coarse |>
+    age = "age",
+    by = "country"
+  ) |>
+  summarise(
+    deaths = sum(deaths),
+    .by = c(country, age)
+  ) |>
   inner_join(
     population,
-    by = c(country = "code", year = "reference_year",
-           sex = "gender", age = "age_group"),
-    relationship = "one-to-one",
-    unmatched = "error"
+    by = c("country", "age")
   )
-deaths_population
 ```
 
 ### Discussion
 
-`by` determines which variables identify the target classification.
-It does not prescribe an aggregation or final join. Here the final
-join requires one row on each side for each matching key combination,
-and errors if either dataset has unmatched rows.
+`age_df_coarsen_to()` checks that, within each country, every death age group lies inside a population age group, and that the death age groups cover each population age group completely, so that, for instance, a missing `"15-19"` row for country A gives an error, not an undercount for `"10-19"`.
 
-Identical classifications pass, as for country B. Every source group
-must have a matching target group. Target-only groups are ignored during
-recoding; handling them in a subsequent join is the user's choice.
-
-The helper checks distinct observed categories within each group.
-Repeated observations are preserved, and unused factor levels are
-ignored. The coverage checks do not establish whether observations are
-complete within any additional dimensions omitted from `by`.
+`age_df_coarsen_to()` changes only the age labels. Death counts are not aggregated until the call to `summarise()`.
 
 ### See Also
 
 - [Adopt coarser age groups from another age variable](#recode-into-classification)
 - [Aggregate to broader age groups](#aggregate-to-broader-age-groups)
 - `period_df_coarsen_to()`, `cohort_df_coarsen_to()` perform the equivalent operations on period and cohort columns
+- `?age_df_coarsen_to` explains how to match columns with different names, such as `"age"` and `"age_group"`
 
 
 ## Build a mapping between age groups
