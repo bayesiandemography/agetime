@@ -1125,6 +1125,75 @@ Pass `by` on only when your user supplies it. Writing `by = {{ by }}` when `by` 
 - `age_df_assert_values()`, `period_df_assert_values()`, `cohort_df_assert_values()`
 
 
+## Check that data suit a calculation {#check-before-calculating}
+
+### Problem
+
+You are writing a function that carries out a calculation, such as calculating life expectancy from mortality rates. The calculation is only valid if the age groups have a particular structure, and you want your function to check the structure before calculating.
+
+### Solution
+
+Call `age_df_assert_values()` at the start of your function, with the checks that your calculation relies on.
+
+```{r check-before-calculating}
+life_expectancy <- function(data, age, mx) {
+  age_df_assert_values(
+    data,
+    age = {{ age }},
+    valid_life = TRUE,
+    no_total = TRUE,
+    no_missing = TRUE,
+    data_arg = rlang::caller_arg(data),
+    call = rlang::current_env()
+  )
+  data <- arrange(data, age_lower({{ age }}))
+  age <- pull(data, {{ age }})
+  mx <- pull(data, {{ mx }})
+  n <- age_width(age)
+  qx <- ifelse(is.finite(n), n * mx / (1 + 0.5 * n * mx), 1)
+  lx <- cumprod(c(1, 1 - qx))[seq_along(qx)]
+  Lx <- ifelse(is.finite(n), n * lx * (1 - 0.5 * qx), lx / mx)
+  sum(Lx)
+}
+
+rates <- tibble(
+  age = age_labels_life(lower_last = 85),
+  mx = c(0.005, 0.0003, 0.0001, 0.0001, 0.0004, 0.0006, 0.0007,
+         0.0009, 0.0012, 0.0018, 0.0028, 0.0045, 0.0072, 0.0115,
+         0.0185, 0.0300, 0.0500, 0.0850, 0.1700)
+)
+
+life_expectancy(rates, age, mx)
+```
+
+If an age group is missing, or the data include a total, `life_expectancy()` gives an error.
+
+```{r check-before-calculating-error, error = TRUE}
+rates_gap <- rates |>
+  filter(age != "1-4")
+life_expectancy(rates_gap, age, mx)
+
+rates_total <- rates |>
+  add_row(age = "Total", mx = 0.008)
+life_expectancy(rates_total, age, mx)
+```
+
+### Discussion
+
+Without the checks, `life_expectancy()` would return a number in both cases, and nothing would show that the number was wrong.
+
+`valid_life` checks that the age groups are those of a complete or abridged life table. It ignores totals and missing values, so ask for `no_total` and `no_missing` as well if your calculation can't handle them.
+
+Supplying `data_arg` and `call` makes errors refer to `life_expectancy()` and to your user's data frame: see [Check labels inside your own function](#check-in-function).
+
+The calculation here is a simplified one. For full life-table calculations, see the `poputils` package.
+
+### See Also
+
+- [Check labels inside your own function](#check-in-function)
+- [Check for gaps, overlaps, and other problems](#validate-labels)
+- `age_df_diagnose_values()` reports on every check, without giving an error
+
 ## Decide how your function reads period labels {#interpret-in-function}
 
 ### Problem
