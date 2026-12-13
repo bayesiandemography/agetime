@@ -315,11 +315,21 @@ labelling convention do not have open intervals.
 ### Problem
 
 `age_df_assert_values()` or `age_df_diagnose_values()` reports an overlap,
-even though the age groups look distinct.
+even though the labels are different.
 
 ```{r synonyms-problem, error = TRUE}
-x <- c("0", "infant", "1-4", "5+")
-age_df_assert_values(tibble(age = x), age = age, no_overlap = TRUE)
+df <- tribble(
+      ~age, ~count,
+       "0",      5,
+  "infant",      3,
+     "1-4",      2,
+      "5+",      6
+)
+age_df_assert_values(
+  df,
+  age = age,
+  no_overlap = TRUE
+)
 ```
 
 ### Solution
@@ -328,12 +338,22 @@ Two different labels, `"0"` and `"infant"`, describe the same age group.
 Standardizing the labels makes this visible.
 
 ```{r synonyms-solution}
-age_standard(x)
+df_std <- df |>
+  mutate(
+    age = age_standard(
+      labels = age
+    )
+  )
+df_std
 ```
 
-You will then need to decide what to do about the repeated
-values. See [Overlaps in a data frame with repeated age
-groups](#overlap-df) for one possible approach.
+To satisfy the `no_overlap` check, combine the rows that now share a
+label.
+
+```{r synonyms-combine}
+df_std |>
+  count(age, wt = count)
+```
 
 
 ## Overlaps in a data frame with repeated age groups {#overlap-df}
