@@ -1123,3 +1123,73 @@ Pass `by` on only when your user supplies it. Writing `by = {{ by }}` when `by` 
 
 - [Check labels within groups of a data frame](#validate-labels-groups)
 - `age_df_assert_values()`, `period_df_assert_values()`, `cohort_df_assert_values()`
+
+
+## Decide how your function reads period labels {#interpret-in-function}
+
+### Problem
+
+You are writing a function that reads period labels supplied by your users. A label such as `"2015-2019"` can be read in two ways, and you need to decide how your function handles it.
+
+```{r interpret-in-function-problem}
+annual_average <- function(count, period) {
+  width <- period_width(
+    period,
+    x_arg = rlang::caller_arg(period),
+    call = rlang::current_env()
+  )
+  count / width
+}
+
+deaths <- c(500, 520)
+periods <- c("2015-2019", "2020-2024")
+
+## four-year periods, or five-year periods?
+annual_average(deaths, periods)
+```
+
+### Solution
+
+If your users' data follow a known convention, fix the reading inside your function.
+
+```{r interpret-in-function-fixed}
+annual_average <- function(count, period) {
+  width <- period_width(
+    period,
+    interpret_multi = "below_upper",
+    x_arg = rlang::caller_arg(period),
+    call = rlang::current_env()
+  )
+  count / width
+}
+
+annual_average(deaths, periods)
+```
+
+If the convention varies, give your function an `interpret_multi` argument, and pass it on.
+
+```{r interpret-in-function-pass-on}
+annual_average <- function(count, period, interpret_multi = NULL) {
+  width <- period_width(
+    period,
+    interpret_multi = interpret_multi,
+    x_arg = rlang::caller_arg(period),
+    call = rlang::current_env()
+  )
+  count / width
+}
+
+annual_average(deaths, periods, interpret_multi = "below_upper")
+```
+
+### Discussion
+
+Because `annual_average()` supplies `call`, the message about `"2015-2019"` leaves out advice about setting `interpret_multi`, since your users may not have an argument with that name. With the second version, they do: users who see the message can set `interpret_multi` in their call to `annual_average()`.
+
+The same choice applies to `interpret_single`, which controls how labels such as `"2020"` are read, and to `interpret_fail`, which controls whether labels that can't be interpreted give an error, a warning, or `NA`s.
+
+### See Also
+
+- [Check labels inside your own function](#check-in-function)
+- [See the intervals implied by a set of labels](#see-intervals)
+- Troubleshooting: [Labels that can't be interpreted end up as "Missing"](troubleshooting.html#unparsed-missing)
