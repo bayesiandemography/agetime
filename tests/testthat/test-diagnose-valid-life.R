@@ -60,8 +60,8 @@ test_that("valid_life rejects incomplete and overlapping classifications", {
       expect_identical(report$passed, FALSE)
       expect_match(report$comment, case$comment)
     }
-    expect_error(age_assert_levels(fac, valid_life = TRUE), "valid_life")
-    expect_error(age_df_assert_values(data, age, valid_life = TRUE), "valid_life")
+    expect_error(age_assert_levels(fac, valid_life = TRUE), "not valid for a life table")
+    expect_error(age_df_assert_values(data, age, valid_life = TRUE), "not valid for a life table")
   }
 })
 
@@ -85,7 +85,7 @@ test_that("valid_life uses observed groups and declared factor levels appropriat
   expect_identical(report$passed, c(TRUE, FALSE))
   expect_match(report$comment[[2L]], "gap")
   expect_error(age_df_assert_values(data, age, by = country,
-                                    valid_life = TRUE), "valid_life")
+                                    valid_life = TRUE), "not valid for a life table")
 })
 
 test_that("valid_life ignores totals and missing labels but needs age intervals", {
@@ -101,8 +101,8 @@ test_that("valid_life ignores totals and missing labels but needs age intervals"
     data <- data.frame(age = age)
     expect_false(diagnostic_ok(age_diagnose_levels(fac, valid_life = TRUE)))
     expect_false(age_df_diagnose_values(data, age, valid_life = TRUE)$passed)
-    expect_error(age_assert_levels(fac, valid_life = TRUE), "valid_life")
-    expect_error(age_df_assert_values(data, age, valid_life = TRUE), "valid_life")
+    expect_error(age_assert_levels(fac, valid_life = TRUE), "not valid for a life table")
+    expect_error(age_df_assert_values(data, age, valid_life = TRUE), "not valid for a life table")
   }
 
   empty <- data.frame(age = character(), country = character())

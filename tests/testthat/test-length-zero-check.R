@@ -51,15 +51,15 @@ test_that("universal checks pass on empty factor input", {
 test_that("has_* asserts fail cleanly on length-0 input", {
   expect_error(
     age_df_assert_values(data.frame(age = character(0)), age = "age", has_zero = TRUE),
-    "has_zero"
+    "do not start at 0"
   )
   expect_error(
     age_df_assert_values(data.frame(age = character(0)), age = "age", has_open_right = TRUE),
-    "has_open_right"
+    "have no age group open on the right"
   )
   expect_error(
     cohort_df_assert_values(data.frame(cohort = character(0)), cohort = "cohort", has_open_left = TRUE),
-    "has_open_left"
+    "have no cohort open on the left"
   )
 })
 

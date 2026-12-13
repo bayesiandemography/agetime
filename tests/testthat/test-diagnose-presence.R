@@ -37,7 +37,8 @@ for (domain in c("age", "period", "cohort")) {
         expect_false(diagnostic_ok(val))
         expect_identical(diagnostic_details(val)$passed, FALSE)
         expect_match(diagnostic_details(val)$comment, paste("among", on))
-        expect_error(do.call(assert, c(list(fail), args)), condition)
+        expect_error(do.call(assert, c(list(fail), args)),
+                     describe_check(condition, domain), fixed = TRUE)
       }
     })
 
@@ -48,7 +49,8 @@ for (domain in c("age", "period", "cohort")) {
       for (condition in c("has_total", "has_subtotal", "has_missing")) {
         args <- setNames(list(TRUE), condition)
         expect_false(diagnostic_ok(do.call(diagnose, c(list(empty), args))))
-        expect_error(do.call(assert, c(list(empty), args)), condition)
+        expect_error(do.call(assert, c(list(empty), args)),
+                     describe_check(condition, domain), fixed = TRUE)
       }
     })
 
@@ -136,5 +138,5 @@ test_that("new checks preserve caller and argument names in assertion errors", {
   }
   err <- expect_error(check_age(c("0-4", "5-9", "0-9")), "data\\$age")
   expect_identical(err$call[[1L]], quote(check_age))
-  expect_match(conditionMessage(err), "no_subtotal")
+  expect_match(conditionMessage(err), "include a subtotal")
 })

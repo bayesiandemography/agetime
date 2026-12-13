@@ -1,6 +1,6 @@
 # Specification: assertion errors that describe the problem
 
-Status: approved, not implemented.
+Status: approved and implemented (life-expectancy recipe to follow).
 Date: 13 December 2026.
 
 ## Purpose

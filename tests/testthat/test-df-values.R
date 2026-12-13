@@ -195,8 +195,8 @@ test_that("errors and warnings retain each group's context and wrapper call", {
   data$age <- rep(c("0-4", "0-4"), 2)
   err <- expect_error(age_df_assert_values(data, "age", by = "g",
                                            no_overlap = TRUE, has_total = TRUE), "g = A")
-  expect_match(conditionMessage(err), "no_overlap")
-  expect_match(conditionMessage(err), "has_total")
+  expect_match(conditionMessage(err), "Labels overlap.")
+  expect_match(conditionMessage(err), "Labels have no total.")
   expect_match(conditionMessage(err), "age_df_diagnose_values", fixed = TRUE)
 })
 

@@ -2,6 +2,10 @@
 
 - Initial CRAN release.
 
+- Errors from the assert functions, such as `age_df_assert_values()`,
+  now describe what is wrong ("Age group labels in `x` are not valid
+  for a life table.") instead of naming the check (`valid_life`), so
+  that they make sense to users of functions that call them.
 - `age_df_coarsen_to()`, `period_df_coarsen_to()`, and
   `cohort_df_coarsen_to()` now match labels within each group exactly as
   `age_coarsen_to()`, `period_coarsen_to()`, and `cohort_coarsen_to()`
