@@ -1,9 +1,12 @@
 ## Draw the agetime hex sticker.
 ##
 ## Run from the package root:
-##   Rscript man/figures/sticker/sticker.R
+##   Rscript dev/sticker/sticker.R
 ##
-## Writes agetime_sticker.png and agetime_sticker.svg to man/figures/sticker/.
+## Writes:
+## - man/figures/logo.png, used in the README and on every pkgdown page
+## - dev/sticker/agetime_sticker.png, a large copy (1039 x 1200 pixels)
+## - dev/sticker/agetime_sticker.svg, a scalable copy
 ## Requires the 'ragg' package, R built with Cairo support (for the SVG),
 ## and the font "Avenir Next".
 
@@ -64,17 +67,22 @@ draw_sticker <- function() {
   popViewport()
 }
 
-dir <- file.path("man", "figures", "sticker")
-
-## PNG for the README and pkgdown: 1039 x 1200 pixels
-ragg::agg_png(file.path(dir, "agetime_sticker.png"),
+## Large PNG: 1039 x 1200 pixels
+ragg::agg_png(file.path("dev", "sticker", "agetime_sticker.png"),
               width = width_in, height = height_in, units = "in", res = 300,
               background = "transparent")
 draw_sticker()
 invisible(dev.off())
 
+## Logo for the README and pkgdown: 240 x 278 pixels, the size usethis::use_logo() uses
+ragg::agg_png(file.path("man", "figures", "logo.png"),
+              width = width_in, height = height_in, units = "in", res = 278 / height_in,
+              background = "transparent")
+draw_sticker()
+invisible(dev.off())
+
 ## SVG, with text converted to outlines, so no fonts are needed to view it
-grDevices::svg(file.path(dir, "agetime_sticker.svg"),
+grDevices::svg(file.path("dev", "sticker", "agetime_sticker.svg"),
                width = width_in, height = height_in, bg = "transparent")
 draw_sticker()
 invisible(dev.off())
