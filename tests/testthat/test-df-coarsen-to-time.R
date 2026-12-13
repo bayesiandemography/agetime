@@ -22,7 +22,7 @@ for (domain in c("period", "cohort")) {
     expect_error(run("2000-2005", "<2005"), "<2000")
     expect_error(run("<2000", "<2005"), "2000-2005")
     expect_error(run("2000-2005", "2000+"), "2005\\+")
-    expect_error(run(c("2000-2007", "2007+"), c("2000-2010", "2010+")), "crosses a boundary")
+    expect_error(run(c("2000-2007", "2007+"), c("2000-2010", "2010+")), "would be split")
     expect_error(run("2000-2005", c("2000-2005", "2000 to 2005")), "overlap")
   })
 
@@ -32,7 +32,8 @@ for (domain in c("period", "cohort")) {
     expect_identical(as.character(run(c(2001, 2002), "2000-2002",
                                        interpret_single = "upper")[[domain]]),
                      rep("2000-2002", 2))
-    expect_error(run(c(2000, 2001), "2000-2002", interpret_single = "upper"), "outside")
+    expect_error(run(c(2000, 2001), "2000-2002", interpret_single = "upper"),
+                 "not fully covered by the labels")
     expect_error(run("2001", "2000-2002", interpret_single = "upper"), "2002")
     expect_identical(as.character(run(c("2000-2004", "2005-2009"), "2000-2009",
                                        interpret_multi = "below_upper")[[domain]]),
@@ -75,7 +76,7 @@ for (domain in c("period", "cohort")) {
     expect_match(conditionMessage(err), paste0("events$", domain), fixed = TRUE)
     expect_match(conditionMessage(err), "target$years", fixed = TRUE)
     expect_error(run("young", "2000+"), "Can't interpret")
-    expect_error(run("2000+", "young", interpret_fail = "silent"), "does not describe an interval")
+    expect_error(run("2000+", "young", interpret_fail = "silent"), "not fully covered by the labels")
     expect_false(msg_registry$active)
   })
 }

@@ -908,7 +908,7 @@ deaths |>
 
 ### Discussion
 
-`age_df_coarsen_to()` checks that, within each country, every death age group lies inside a population age group, and that the death age groups cover each population age group completely, so that, for instance, a missing `"15-19"` row for country A gives an error, not an undercount for `"10-19"`.
+`age_df_coarsen_to()` checks that, within each country, every death age group lies inside a population age group, and that the death age groups within each population age group cover it completely, so that, for instance, a missing `"15-19"` row for country A gives an error, not an undercount for `"10-19"`.
 
 `age_df_coarsen_to()` changes only the age labels. Death counts are not aggregated until the call to `summarise()`.
 

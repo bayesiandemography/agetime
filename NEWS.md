@@ -2,6 +2,13 @@
 
 - Initial CRAN release.
 
+- `age_df_coarsen_to()`, `period_df_coarsen_to()`, and
+  `cohort_df_coarsen_to()` now match labels within each group exactly as
+  `age_coarsen_to()`, `period_coarsen_to()`, and `cohort_coarsen_to()`
+  do, with the same error messages. Totals, missing values (including
+  `NA` in the target column), and overlapping labels in `data` are now
+  accepted, and target labels that receive no labels from `data` no
+  longer need to be covered.
 - All functions that read labels now accept interval notation, such
   as `"[0, 5)"`, `"[85, Inf)"`, or `"(-Inf, 2000)"`, including the
   output of `age_interval()`, `period_interval()`, and

@@ -69,11 +69,12 @@ inner_df_coarsen_to <- function(data, to, column, by, label_type,
         df_coarsen_classification(
           source_labels[[i]], target_labels[[i]],
           label_type, interpret_single, interpret_multi, interpret_fail,
-          source_arg, target_arg
+          source_arg, target_arg, data_arg
         ),
         error = function(cnd) {
           group <- df_coarsen_group(groups_data$key, i)
-          hint_by <- if (length(group)) {
+          ## 'by' helps only when the classifications don't fit together
+          hint_by <- if (length(group) || !inherits(cnd, "agetime_error_fit")) {
             character()
           } else {
             c(i = "Use {.arg by} to coarsen each group with its own classification?")
@@ -91,8 +92,12 @@ inner_df_coarsen_to <- function(data, to, column, by, label_type,
     levels_output <- unique(c(levels_output, mapped$levels))
   }
   ## Retain target factor ordering, but not unused levels or target-only groups.
+  ## Levels not among the target's levels (such as "Missing", from NA)
+  ## go last.
   if (is.factor(targets)) {
-    levels_output <- levels(targets)[levels(targets) %in% levels_output]
+    levels_target <- levels(targets)
+    levels_output <- c(levels_target[levels_target %in% levels_output],
+                       setdiff(levels_output, levels_target))
   }
   data[[column$data]] <- factor(recoded, levels = levels_output,
                                 ordered = is.ordered(labels))
@@ -214,117 +219,120 @@ df_coarsen_group <- function(keys, i) {
 }
 
 #' Check and Recode One Source Classification
+#'
+#' Uses `match_labels_to()`, as `*_coarsen_to()` does, so that each
+#' group gets the same interpretation, checks, and messages, then checks
+#' that every target interval receiving source labels is fully covered.
+#'
 #' @param labels,to Distinct observed source and target labels.
 #' @param label_type Label domain.
 #' @param interpret_single,interpret_multi Interpretation rules.
 #' @param interpret_fail How to handle uninterpretable labels.
-#' @param source_arg,target_arg Names used in messages.
+#' @param source_arg,target_arg Names of the columns, used in messages.
+#' @param data_arg Name of the source data frame, used in messages.
 #' @returns Source labels, recoded values, and target levels.
 #' @noRd
 df_coarsen_classification <- function(labels, to, label_type, interpret_single,
-                                        interpret_multi, interpret_fail,
-                                        source_arg, target_arg) {
+                                      interpret_multi, interpret_fail,
+                                      source_arg, target_arg, data_arg) {
   if (label_type != "age") {
     interpret_multi <- resolve_interpret_multi(interpret_multi, labels, to,
                                                label_type, interpret_single)
   }
-  source <- intervals(labels, label_type, interpret_single, interpret_multi,
-                       interpret_fail, nm_labels = source_arg)
-  target <- intervals(to, label_type, interpret_single, interpret_multi,
-                       interpret_fail, nm_labels = target_arg)
-  m_source <- get_m(source)[get_i_xun_to_xunu(source), , drop = FALSE]
-  m_target <- get_m(target)[get_i_xun_to_xunu(target), , drop = FALSE]
-  for (side in c("source", "target")) {
-    m <- if (side == "source") m_source else m_target
-    labs <- if (side == "source") labels else to
-    arg <- if (side == "source") source_arg else target_arg
-    bad <- which(is.na(m[, 1L]) | is.na(m[, 2L]))
-    if (length(bad)) {
-      label <- labs[[bad[[1L]]]]
-      abort_msg(c(
-        "Label {.val {label}} in {.arg {arg}} does not describe an interval.",
-        "*" = "Totals and missing categories can't be coarsened."
-      ), call = user_frame())
-    }
-  }
-  ## Repeated source observations and synonymous source labels describe a
-  ## single category. Target synonyms would leave the output label ambiguous.
-  unique_source <- !duplicated(as.data.frame(m_source))
-  distinct_source <- m_source[unique_source, , drop = FALSE]
-  check_df_coarsen_overlap(distinct_source, labels[unique_source], source_arg)
-  check_df_coarsen_overlap(m_target, to, target_arg)
-  contained <- outer(m_source[, 1L], m_target[, 1L], `>=`) &
-    outer(m_source[, 2L], m_target[, 2L], `<=`)
-  bad <- which(rowSums(contained) != 1L)
-  if (length(bad)) {
-    label <- labels[[bad[[1L]]]]
-    abort_msg(c(
-      "Source {.val {label}} does not fit inside a single interval in {.arg {target_arg}}.",
-      x = "{.val {label}} crosses a boundary or lies outside the target classification."
-    ), call = user_frame())
-  }
-  assignment <- max.col(contained, ties.method = "first")
-  check_df_coarsen_coverage(distinct_source, m_target, assignment[unique_source], to,
-                            label_type, interpret_single, interpret_multi,
-                            source_arg, target_arg)
-  list(labels = labels, values = to[assignment], levels = to)
-}
-
-#' Check That Distinct Intervals Do Not Overlap
-#' @param m Matrix of intervals.
-#' @param labels Labels corresponding to its rows.
-#' @param arg Column name used in messages.
-#' @returns `NULL`, invisibly, or an error.
-#' @noRd
-check_df_coarsen_overlap <- function(m, labels, arg) {
-  ord <- order(m[, 1L], m[, 2L])
-  n <- length(ord)
-  if (n > 1L) {
-    bad <- which(m[ord[-1L], 1L] < cummax(m[ord, 2L])[-n])
-    if (length(bad)) {
-      pair <- labels[ord[c(bad[[1L]], bad[[1L]] + 1L)]]
-      abort_msg("Intervals {.val {pair}} in {.arg {arg}} overlap or describe the same interval.",
-                      call = user_frame())
-    }
-  }
-  invisible(NULL)
+  matched <- match_labels_to(
+    labels = labels,
+    to = to,
+    label_type = label_type,
+    interpret_single = interpret_single,
+    interpret_multi = interpret_multi,
+    interpret_fail = interpret_fail,
+    source = "to",
+    nm_labels = source_arg,
+    nm_to = target_arg
+  )
+  levels <- matched[["levels"]]
+  check_df_coarsen_coverage(
+    m_source = matched[["m_old"]],
+    m_target = matched[["m_new"]],
+    assignment = matched[["i_new"]],
+    to = levels,
+    label_type = label_type,
+    interpret_single = interpret_single,
+    interpret_multi = interpret_multi,
+    source_arg = source_arg,
+    target_arg = target_arg,
+    data_arg = data_arg
+  )
+  values <- levels[matched[["i_new"]]][matched[["i_x_to_xu"]]]
+  list(labels = labels, values = values, levels = levels)
 }
 
 #' Check Complete Coverage of Every Target Interval
+#'
+#' Each target interval that receives source intervals must be covered
+#' by their union. Source intervals can overlap. Totals and missing
+#' values (rows of `NA`) are skipped.
+#'
 #' @param m_source,m_target Matrices of source and target intervals.
 #' @param assignment Target index for each source interval.
-#' @param to Target labels.
+#' @param to Target labels, one per row of `m_target`.
 #' @param label_type Label domain.
 #' @param interpret_single,interpret_multi Interpretation rules.
 #' @param source_arg,target_arg Column names used in messages.
+#' @param data_arg Name of the source data frame, used in messages.
 #' @returns `NULL`, invisibly, or an error.
 #' @noRd
 check_df_coarsen_coverage <- function(m_source, m_target, assignment, to,
-                                       label_type, interpret_single, interpret_multi,
-                                       source_arg, target_arg) {
+                                      label_type, interpret_single, interpret_multi,
+                                      source_arg, target_arg, data_arg) {
+  is_interval_source <- !is.na(m_source[, 1L])
   for (j in seq_len(nrow(m_target))) {
-    children <- m_source[assignment == j, , drop = FALSE]
+    if (is.na(m_target[j, 1L])) next
+    children <- m_source[is_interval_source & assignment == j, , drop = FALSE]
+    if (!nrow(children)) next
     children <- children[order(children[, 1L]), , drop = FALSE]
-    lower <- c(m_target[j, 1L], children[, 2L])
-    upper <- c(children[, 1L], m_target[j, 2L])
-    bad <- which(lower < upper)
-    if (!length(bad)) next
-    i <- bad[[1L]]
-    gap <- if (is.infinite(lower[[i]])) {
-      paste0("<", upper[[i]])
-    } else if (is.infinite(upper[[i]])) {
-      paste0(lower[[i]], "+")
-    } else if (upper[[i]] - lower[[i]] == 1) {
-      as.character(if (interpret_single == "lower") lower[[i]] else upper[[i]])
-    } else {
-      end <- if (interpret_multi == "below_upper") upper[[i]] - 1 else upper[[i]]
-      paste0(lower[[i]], "-", end)
+    ## 'reached' is the upper limit of the union of the children so far
+    reached <- m_target[j, 1L]
+    gap <- NULL
+    for (k in seq_len(nrow(children))) {
+      if (children[k, 1L] > reached) {
+        gap <- c(reached, children[k, 1L])
+        break
+      }
+      reached <- max(reached, children[k, 2L])
     }
+    if (is.null(gap) && reached < m_target[j, 2L]) {
+      gap <- c(reached, m_target[j, 2L])
+    }
+    if (is.null(gap)) next
+    gap <- format_df_coarsen_gap(gap[[1L]], gap[[2L]],
+                                 interpret_single, interpret_multi)
     label <- to[[j]]
+    nm <- label_name(label_type)
+    nm_cap <- paste0(toupper(substr(nm, 1L, 1L)), substring(nm, 2L))
     abort_msg(c(
-      "Target {.val {label}} in {.arg {target_arg}} is not fully covered.",
-      x = "Source {label_type}s {.val {gap}} are missing from {.arg {source_arg}}."
-    ), call = user_frame())
+      paste0(nm_cap, " {.val {label}} in {.arg {target_arg}} is not fully covered by {.arg {source_arg}}."),
+      x = "{.val {gap}} is missing from {.arg {source_arg}}.",
+      "*" = "Are rows missing from {.arg {data_arg}}?"
+    ), class = "agetime_error_fit", call = user_frame())
   }
   invisible(NULL)
+}
+
+#' Label for a Gap in Coverage
+#' @param lower,upper Limits of the gap.
+#' @param interpret_single,interpret_multi Interpretation rules.
+#' @returns A label, such as `"15-19"`.
+#' @noRd
+format_df_coarsen_gap <- function(lower, upper, interpret_single, interpret_multi) {
+  if (is.infinite(lower)) {
+    paste0("<", upper)
+  } else if (is.infinite(upper)) {
+    paste0(lower, "+")
+  } else if (upper - lower == 1) {
+    as.character(if (interpret_single == "lower") lower else upper)
+  } else {
+    end <- if (interpret_multi == "below_upper") upper - 1 else upper
+    paste0(lower, "-", end)
+  }
 }

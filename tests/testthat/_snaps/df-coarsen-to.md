@@ -7,8 +7,9 @@
       ! Can't coarsen `x$age` to `to$age`.
       i Use `by` to coarsen each group with its own classification?
       Caused by error in `age_df_coarsen_to()`:
-      ! Source "0-4" does not fit inside a single interval in `to$age`.
-      x "0-4" crosses a boundary or lies outside the target classification.
+      ! Can't coarsen age groups in `x$age`.
+      x Age group "0-4" would be split by the labels in `to$age`.
+      x "0-4" overlaps "0-2" and "3-9".
 
 ---
 
@@ -18,6 +19,7 @@
       Error in `f()`:
       ! Can't coarsen `x$age` to `to$age`.
       Caused by error in `f()`:
-      ! Source "0-4" does not fit inside a single interval in `to$age`.
-      x "0-4" crosses a boundary or lies outside the target classification.
+      ! Can't coarsen age groups in `x$age`.
+      x Age group "0-4" would be split by the labels in `to$age`.
+      x "0-4" overlaps "0-2" and "3-9".
 

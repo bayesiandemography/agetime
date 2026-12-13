@@ -1,6 +1,6 @@
 # Specification: share checks between `coarsen_to` and `df_coarsen_to`
 
-Status: approved, not implemented.
+Status: approved and implemented.
 Date: 13 December 2026.
 
 ## Purpose
@@ -63,7 +63,10 @@ anticipate.
 no diagnose function can see. Every interval in the target that receives
 at least one source label must be fully covered by the union of the
 source labels assigned to it. Target intervals that receive no source
-labels are ignored, as now. Totals and missing values are skipped.
+labels are ignored, as in `age_coarsen_to()`, so that data with
+zero-count rows left out can still be coarsened. (This is a change: the
+old code required every target interval in a group to be covered.)
+Totals and missing values are skipped.
 `age_coarsen_to()` has no equivalent check: this is the one remaining
 difference between the vector and data-frame versions. Without it,
 aggregating would silently give a count for `"10-19"` that covers only
@@ -136,9 +139,10 @@ labels that can't be interpreted or overlaps within the target, where
    union of source intervals and skipping totals and missing values.
 4. Restrict the `by` hint in `inner_df_coarsen_to()` to
    classification-fit errors (e.g. by condition class).
-5. Help: no change. The help for `*_df_coarsen_to()` does not mention
-   totals or missing values now, and users who meet them get the same
-   behaviour as with `*_coarsen_to()`.
+5. Help: the details section of `?age_df_coarsen_to` (inherited by
+   period and cohort) says labels are matched as in `*_coarsen_to()`,
+   describes the coverage check, and says levels are the target labels
+   for the groups in `data`.
 6. Tests: for each label type, the same split, not-covered and
    special-value cases give the same inner message from
    `*_coarsen_to()` and `*_df_coarsen_to()`; totals and missing values

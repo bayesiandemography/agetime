@@ -21,10 +21,16 @@
 #' `"gender"` column of `to`.
 #'
 #' @details
-#' If the target column is a factor, levels of the result follow its
-#' order; otherwise they follow order of first appearance. Target labels
-#' not used by `data` are dropped. Grouping from `dplyr::group_by()` is
-#' kept in the output but is not used to match groups: only `by` is.
+#' Within each group, labels are matched as in [age_coarsen_to()],
+#' [period_coarsen_to()], and [cohort_coarsen_to()]. In addition, each
+#' target label that receives labels from `data` must be fully covered
+#' by them, so that totals are not silently incomplete.
+#'
+#' The levels of the result are the target labels for the groups in
+#' `data`. If the target column is a factor, levels follow its
+#' order; otherwise they follow order of first appearance. Grouping from
+#' `dplyr::group_by()` is kept in the output but is not used to match
+#' groups: only `by` is.
 #'
 #' @param data A source data frame or tibble.
 #' @param to A data frame supplying target classifications.

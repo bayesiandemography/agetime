@@ -339,6 +339,10 @@ inner_coarsen_to <- function(labels,
 #' @inheritParams inner_coarsen_to
 #' @param source `"to"` for `*_coarsen_to()` or `"set_levels"`
 #' for `*_set_levels()`. Used in error messages.
+#' @param nm_labels,nm_to Names of `labels` and `to` used in messages.
+#' Passed to `arg_nm()`, so the defaults give the names registered by the
+#' user-facing function. `*_df_coarsen_to()` passes column names
+#' such as `"data$age"`.
 #' @returns A list with `levels` (levels of the result),
 #' `i_new` (for each unique label, its position in `levels`),
 #' `i_x_to_xu` (for each label, its position among unique labels),
@@ -353,17 +357,19 @@ match_labels_to <- function(labels,
                             interpret_single,
                             interpret_multi,
                             interpret_fail,
-                            source) {
+                            source,
+                            nm_labels = "labels",
+                            nm_to = "to") {
   is_factor <- is.factor(labels)
   is_ordered <- is_factor && is.ordered(labels)
   labels <- to_character_or_factor(
     labels = labels,
-    nm_labels = "labels",
+    nm_labels = nm_labels,
     length_zero_ok = TRUE
   )
   to <- to_character_or_factor(
     labels = to,
-    nm_labels = "to",
+    nm_labels = nm_to,
     length_zero_ok = TRUE
   )
   to <- na_to_missing(to)
@@ -380,7 +386,7 @@ match_labels_to <- function(labels,
     if (mapping_has_no_labels(labels)) {
       return(empty)
     }
-    msg <- c("{.arg {arg_nm('to')}} has no labels.")
+    msg <- c("{.arg {arg_nm(nm_to)}} has no labels.")
     if (source == "to") {
       msg <- c(msg, "*" = "Supply at least one label to coarsen to?")
     } else {
@@ -394,11 +400,12 @@ match_labels_to <- function(labels,
     interpret_single = interpret_single,
     interpret_multi = interpret_multi,
     interpret_fail = interpret_fail,
-    nm_labels = "to"
+    nm_labels = nm_to
   )
   check_coarsen_to_no_overlap(
     intervals_to = intervals_to,
-    label_type = label_type
+    label_type = label_type,
+    nm_to = nm_to
   )
   empty$levels <- get_labels_unique(intervals_to)
   if (mapping_has_no_labels(labels)) {
@@ -409,7 +416,8 @@ match_labels_to <- function(labels,
     label_type = label_type,
     interpret_single = interpret_single,
     interpret_multi = interpret_multi,
-    interpret_fail = interpret_fail
+    interpret_fail = interpret_fail,
+    nm_labels = nm_labels
   )
   m_contains <- construct_coarsen_to_mapping(
     intervals_labels = intervals_labels,
@@ -422,7 +430,9 @@ match_labels_to <- function(labels,
     m_new = m_new,
     m_old = m_old,
     label_type = label_type,
-    source = source
+    source = source,
+    nm_labels = nm_labels,
+    nm_to = nm_to
   )
   list(
     levels = get_labels_unique(intervals_to),

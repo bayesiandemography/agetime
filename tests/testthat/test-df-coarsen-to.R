@@ -75,33 +75,127 @@ test_that("incomplete coverage and crossings report the source group", {
                "5-9")
   expect_error(age_df_coarsen_to(data.frame(age = c("0-6", "7+")),
                                  data.frame(age = c("0-9", "10+")), age = "age", by = NULL),
-               "crosses a boundary")
+               "would be split")
   expect_error(age_df_coarsen_to(data.frame(age = "10+"), data.frame(age = "0-9"),
-                                 age = "age", by = NULL), "outside")
+                                 age = "age", by = NULL), "not fully covered by the labels")
   expect_error(age_df_coarsen_to(data.frame(age = "0-4"), data.frame(age = "0+"),
                                  age = "age", by = NULL), "5\\+")
-  expect_error(age_df_coarsen_to(data.frame(age = c("0-4", "3-7")), data.frame(age = "0-7"),
-                                 age = "age", by = NULL), "overlap")
+  expect_identical(
+    as.character(age_df_coarsen_to(data.frame(age = c("0-4", "3-7")), data.frame(age = "0-7"),
+                                   age = "age", by = NULL)$age),
+    c("0-7", "0-7")
+  )
   expect_true(is.data.frame(age_df_coarsen_to(
     data.frame(age = c("0-4", "5-9", "20+")), data.frame(age = c("0-9", "20+")),
     age = "age", by = NULL)))
 })
 
-test_that("non-interval labels fail even with suppressed parse messages", {
-  for (bad in c("Total", "Missing", NA_character_)) {
-    expect_error(age_df_coarsen_to(data.frame(age = c("0+", bad)), data.frame(age = "0+"),
-                                   age = "age", by = NULL), "does not describe an interval")
-    expect_error(age_df_coarsen_to(data.frame(age = "0+"), data.frame(age = bad),
-                                   age = "age", by = NULL), "does not describe an interval")
+test_that("totals and missing values are handled as in age_coarsen_to()", {
+  for (special in c("Total", "Missing")) {
+    x <- data.frame(age = c("0-4", special, "5-9"))
+    to <- data.frame(age = c("0-9", special))
+    expect_identical(
+      as.character(age_df_coarsen_to(x, to, age = "age", by = NULL)$age),
+      as.character(age_coarsen_to(x$age, to$age))
+    )
+    expect_error(age_df_coarsen_to(x, data.frame(age = "0-9"), age = "age", by = NULL),
+                 "has no category for")
+    expect_error(age_df_coarsen_to(data.frame(age = "0+"), data.frame(age = special),
+                                   age = "age", by = NULL),
+                 "not fully covered by the labels")
   }
+  ## NA in the target column is read as "Missing"
+  ans <- age_df_coarsen_to(data.frame(age = c("0-9", NA)), data.frame(age = c("0-9", NA)),
+                           age = "age", by = NULL)
+  expect_identical(as.character(ans$age), c("0-9", "Missing"))
+  ## ... including in a factor, where "Missing" goes after the target's levels
+  ans <- age_df_coarsen_to(data.frame(age = c("0-9", NA, "0-9")),
+                           data.frame(age = factor(c("0-9", NA))),
+                           age = "age", by = NULL)
+  expect_identical(levels(ans$age), c("0-9", "Missing"))
+  expect_error(age_df_coarsen_to(data.frame(age = "0-4"),
+                                 data.frame(age = c("0-9", "Total", "All ages")),
+                                 age = "age", by = NULL),
+               "two labels for totals")
+  ## totals and missing values don't need covering
+  expect_silent(age_df_coarsen_to(data.frame(age = "0-9"),
+                                  data.frame(age = c("0-9", "Total")),
+                                  age = "age", by = NULL))
+})
+
+test_that("labels that can't be interpreted are handled as in age_coarsen_to()", {
   expect_error(age_df_coarsen_to(data.frame(age = "young"), data.frame(age = "0+"),
                                  age = "age", by = NULL), "Can't interpret")
   expect_error(age_df_coarsen_to(data.frame(age = "young"), data.frame(age = "0+"),
                                  age = "age", by = NULL, interpret_fail = "silent"),
-               "does not describe an interval")
+               "has no category for")
   expect_warning(expect_error(age_df_coarsen_to(
     data.frame(age = "young"), data.frame(age = "0+"), age = "age", by = NULL,
-    interpret_fail = "warn"), "does not describe an interval"), "young")
+    interpret_fail = "warn"), "has no category for"), "young")
+})
+
+test_that("messages within a group are the same as from age_coarsen_to()", {
+  inner_message <- function(expr) {
+    err <- tryCatch(expr, error = function(e) e)
+    if (!is.null(err[["parent"]])) err <- err[["parent"]]
+    cli::ansi_strip(conditionMessage(err))
+  }
+  cases <- list(
+    split = list(c("0-4", "5-14"), c("0-9", "10-19")),
+    outside = list(c("0-4", "20+"), c("0-9", "10-19")),
+    special = list(c("0-4", "Total"), c("0-9")),
+    to_overlap = list("0-4", c("0-9", "5-14"))
+  )
+  for (case in cases) {
+    labels <- case[[1L]]
+    to <- case[[2L]]
+    msg_vec <- inner_message(age_coarsen_to(labels, to, x_arg = "d$age", to_arg = "p$age"))
+    msg_df <- inner_message(age_df_coarsen_to(data.frame(age = labels), data.frame(age = to),
+                                              age = "age", by = NULL,
+                                              data_arg = "d", to_arg = "p"))
+    expect_identical(msg_df, msg_vec)
+  }
+})
+
+test_that("overlapping source labels don't fool the coverage check", {
+  ans <- age_df_coarsen_to(data.frame(age = c("0-9", "0-4", "5-9", "10-19")),
+                           data.frame(age = c("0-9", "10-19")),
+                           age = "age", by = NULL)
+  expect_identical(as.character(ans$age), c("0-9", "0-9", "0-9", "10-19"))
+  expect_silent(age_df_coarsen_to(data.frame(age = c("10-14", "0-14", "15-19")),
+                                  data.frame(age = "0-19"), age = "age", by = NULL))
+  expect_error(age_df_coarsen_to(data.frame(age = c("0-9", "0-4", "15-19")),
+                                 data.frame(age = "0-19"), age = "age", by = NULL),
+               "\"10-14\" is missing")
+})
+
+test_that("coverage message names the gap and the data", {
+  err <- tryCatch(
+    age_df_coarsen_to(data.frame(country = "A", age = c("0-4", "5-9", "10-14")),
+                      data.frame(country = "A", age = c("0-9", "10-19")),
+                      age = "age", by = "country", data_arg = "deaths", to_arg = "popn"),
+    error = function(e) e
+  )
+  msg <- cli::ansi_strip(conditionMessage(err[["parent"]]))
+  expect_match(msg, "Age group \"10-19\" in `popn$age` is not fully covered by `deaths$age`.", fixed = TRUE)
+  expect_match(msg, "\"15-19\" is missing from `deaths$age`.", fixed = TRUE)
+  expect_match(msg, "Are rows missing from `deaths`?", fixed = TRUE)
+})
+
+test_that("the by hint appears only for errors about fit, when by is NULL", {
+  hint <- "Use `by` to coarsen each group"
+  msg <- function(expr) cli::ansi_strip(tryCatch(expr, error = conditionMessage))
+  expect_match(msg(age_df_coarsen_to(data.frame(age = "0-4"), data.frame(age = "0-9"),
+                                     age = "age", by = NULL)), hint, fixed = TRUE)
+  expect_match(msg(age_df_coarsen_to(data.frame(age = "0-14"), data.frame(age = c("0-9", "10-19")),
+                                     age = "age", by = NULL)), hint, fixed = TRUE)
+  expect_no_match(msg(age_df_coarsen_to(data.frame(age = "young"), data.frame(age = "0+"),
+                                        age = "age", by = NULL)), hint, fixed = TRUE)
+  expect_no_match(msg(age_df_coarsen_to(data.frame(age = "0-4"), data.frame(age = c("0-9", "5-14")),
+                                        age = "age", by = NULL)), hint, fixed = TRUE)
+  expect_no_match(msg(age_df_coarsen_to(data.frame(g = "A", age = "0-4"),
+                                        data.frame(g = "A", age = "0-9"),
+                                        age = "age", by = "g")), hint, fixed = TRUE)
 })
 
 test_that("column mappings and data frames are validated", {
@@ -191,9 +285,17 @@ test_that("an earlier valid classification does not hide a later incomplete grou
   err <- expect_error(age_df_coarsen_to(x, to, age = "age", by = "country"), "5-9")
   expect_match(conditionMessage(err), "country = B", fixed = TRUE)
   x <- data.frame(country = rep(c("A", "B"), each = 2), age = rep(c("0-4", "5-9"), 2))
-  to <- data.frame(country = c("A", "B", "B"), age = c("0-9", "0-9", "10-14"))
+  to <- data.frame(country = c("A", "B", "B"), age = c("0-9", "0-4", "5-14"))
   err <- expect_error(age_df_coarsen_to(x, to, age = "age", by = "country"), "10-14")
   expect_match(conditionMessage(err), "country = B", fixed = TRUE)
+})
+
+test_that("target intervals that receive no source labels need no covering", {
+  x <- data.frame(age = c("0-4", "5-9"))
+  to <- data.frame(age = c("0-9", "10-19"))
+  ans <- age_df_coarsen_to(x, to, age = "age", by = NULL)
+  expect_identical(as.character(ans$age), c("0-9", "0-9"))
+  expect_identical(levels(ans$age), c("0-9", "10-19"))
 })
 
 test_that("classification reuse is confined to one call", {
