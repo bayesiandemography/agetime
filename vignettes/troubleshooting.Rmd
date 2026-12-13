@@ -219,8 +219,8 @@ period_standard("2020-2021")
 
 By default, period and cohort functions read `"2020-2021"` as the
 interval from the start of 2020 to the start of 2021, which is a single
-year. `agetime` expects single years to be written as `"2020"`.
-If `"2020-2021"` denotes the two-year period consisting of
+year. `agetime` expects single years to be written as one number,
+such as `"2020"`. If `"2020-2021"` denotes the two-year period consisting of
 the years 2020 and 2021, then set `interpret_multi`
 to `"below_upper"`.
 
@@ -240,7 +240,7 @@ period_standard("2020-2021", interpret_multi = "below_upper")
 Financial and academic years that start part way
 through the calendar year are sometimes described
 using labels such as `"2019/20"` or `"2019-20"`.
-`agetime` currently does not know how to interpret these
+`agetime` does not currently know how to interpret these
 labels. For instance, it interprets `"2019/20"`
 as describing a period that starts in the year 2019
 and ends in the year 20.
@@ -282,7 +282,7 @@ appears to overlap with the label `"2020+"`.
 ### Solution
 
 Although they look strange, series such as `"2019", "2020", "2020+"`
-are in fact valid, if they use the upper-limit convention.
+are in fact valid, provided they are using the upper-limit convention.
 To see what is going on, use `period_interval()`.
 
 ```{r noncalendar-intervals}
@@ -296,8 +296,9 @@ at midnight on 1 July 2020.
 
 ### Discussion
 
-Series that use the upper-limit labelling convention and that
-have open periods or cohorts are rare.
+The problem of single-year periods that appear to overlap with open
+intervals is rare in practice, since most data that use the upper-limit
+labelling convention do not have open intervals.
 
 ### See Also
 
