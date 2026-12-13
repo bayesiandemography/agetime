@@ -338,21 +338,27 @@ Two different labels, `"0"` and `"infant"`, describe the same age group.
 Standardizing the labels makes this visible.
 
 ```{r synonyms-solution}
-df_std <- df |>
-  mutate(
-    age = age_standard(
-      labels = age
-    )
-  )
-df_std
+df |>
+  mutate(age = age_standard(age))
 ```
 
 To satisfy the `no_overlap` check, combine the rows that now share a
 label.
 
 ```{r synonyms-combine}
-df_std |>
-  count(age, wt = count)
+df <- df |>
+  mutate(age = age_standard(age)) |>
+  count(
+    age,
+    wt = count,
+    name = "count"
+  )
+
+age_df_diagnose_values(
+  df,
+  age = age,
+  no_overlap = TRUE
+)
 ```
 
 
